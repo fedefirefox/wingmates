@@ -1,9 +1,24 @@
 """Check repository boundaries, derived files and cross-host skill discovery."""
-import json, re, subprocess
+import argparse, json, re, subprocess
+from urllib.request import urlopen
 from pathlib import Path
 from build import outputs, ROOT, SITE, PLUGIN, read
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--build', help='Game build tag expected in the journal')
+    parser.add_argument('--stage', choices=['checkpoint','trial','development','playtest'])
+    parser.add_argument('--live', action='store_true', help='Verify deployed site against local files')
+    args = parser.parse_args()
+    if args.stage and not args.build:
+        parser.error('--stage requires --build')
+    if args.build:
+        rows = [r for r in read(ROOT/'editorial/journal.json') if r[0] == args.build]
+        if len(rows) != 1:
+            parser.error('Expected one journal entry for '+args.build)
+        if args.stage and rows[0][1] != args.stage:
+            parser.error('Unexpected stage for '+args.build+': '+rows[0][1])
+        print('Journal:',args.build,rows[0][1])
     for name, text in outputs().items():
         assert (SITE/name).read_text(encoding="utf8")==text, "Run tools/build.py"
     tree=read(SITE/'tree.json')
@@ -48,4 +63,12 @@ def main():
         assert not re.search(r'(?i)(?:\b[a-z]:[\\/](?!/)|file:/{2}|(?:gh[pousr]_|github_pat_)[a-zA-Z0-9_]{20,}|BEGIN [A-Z ]*PRIVATE KEY|[\w.-]+@[\w.-]+\.[a-z]{2,})',text),name
         if path.suffix=='.json': json.loads(text)
     print(len(files)-1,"files,",total,"bytes,",len(tree["skills"]),"skills,",len(read(ROOT/'editorial/journal.json')),"journal entries")
+    if args.live:
+        for name in ('index.html','content.js','tree.json','app.js','site.css'):
+            local=(SITE/name).read_bytes().replace(b'\r\n',b'\n')
+            with urlopen('https://fedefirefox.github.io/wingmates/'+name,timeout=20) as response:
+                deployed=response.read().replace(b'\r\n',b'\n')
+            if deployed!=local:
+                raise SystemExit('Live site differs: '+name)
+        print('Live Pages matches the journal, skill tree, HTML, JavaScript and CSS.')
 if __name__=='__main__': main()

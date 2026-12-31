@@ -37,6 +37,8 @@ The plugin supplies instructions and an optional local task ledger. It installs 
 
 ## Maintain the guide
 
+Every new build gets a journal update and a review of what both agents learned. Use `python tools/verify.py --build A23 --stage development` with the current tag and stage. After publishing, add `--live` to compare GitHub Pages with the reviewed site.
+
 Use [AGENTS.md](AGENTS.md) for the publication boundary. Run `python tools/build.py` to regenerate the web data from reviewed editorial JSON and skill headers. Run `python tools/verify.py` and `python tools/test_board.py`. Serve `docs/` locally or open its index offline. GitHub Pages uses `main /docs`. The journal is a reviewed snapshot. No private tracker is synchronized automatically.
 
 ## Rights
