@@ -179,6 +179,7 @@ body:has(#viewer[open]){overflow:hidden}
 .reel-story .kicker{margin-bottom:9px}
 .reel-story h4{margin:20px 0 0;color:var(--gold);font:500 18px/1.2 var(--book)}
 .reel-story p,.face-story p,.skill-lead p,.instruction p,.instruction li{color:#d0dbd3;margin-top:10px;font-size:clamp(16px,1.14vw,18px)}
+.reel-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}
 .reel-story .line,.face-story .line{margin-top:18px}
 .branch-heading{margin:10px 0 22px}
 .branch-heading button{padding-block:10px}
@@ -269,7 +270,8 @@ body:has(#viewer[open]){overflow:hidden}
  .reel-switch img{aspect-ratio:2.6}
  .reel-story h3,.branch-heading h3,.face-story h3{font-size:28px}
  .reel-story h4{margin-top:12px}
- .reel-story .line{margin-top:12px}
+ .reel-story .line{margin-top:12px;min-height:34px}
+ .reel-links{column-gap:14px}
  .branch-heading{margin-top:20px}
  .task-main{grid-template-columns:29% 1fr}
  .task-main i{display:none}
