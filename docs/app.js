@@ -49,7 +49,7 @@ $('#total').textContent=all.length+' skills across '+data.tree.branches.length+'
 const filters=['All tools','Python','Blender','Unreal','C++17'];
 const isMatch=(tool,filter)=>filter==='All tools'||(filter==='Python'?tool.name.endsWith('.py'):tool.host.includes(filter));
 const toolID=tool=>tool.name.split('.')[0];
-const previews={guide:[['Start a game','references/start.md'],['Team protocol','references/team.md']],
+const previews={guide:[['Start a game','references/start.md'],['Team protocol','references/team.md'],['3D asset walkthrough','references/asset-workflow.md']],
   'asset-intake':[['Art direction','references/art-direction.md']],
   flight:[['Flight tests','references/motion.md']], 'faces-hair':[['Portrait diagnosis','references/portrait.md']]};
 for(const filter of filters){

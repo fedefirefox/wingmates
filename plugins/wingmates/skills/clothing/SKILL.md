@@ -12,3 +12,5 @@ description: "Fit layered clothing, armor and equipment to a moving Unreal chara
 5. Require no tears at the waist or throat, no limb breakthrough and readable weapons in side and trailing views. Repeat during a live transition.
 
 Save matching vertex arrays and integer triangles with `numpy.savez("outfit.npz", rest=rest, pose=pose, faces=triangles)`. Run [cloth_strain.py](scripts/cloth_strain.py) on each pose. Inspect the reported edge indices and angle changes. Recheck lining and skin separately.
+
+Use [layer_gap.py](scripts/layer_gap.py) on matched garment regions. Inspect the closest signed gap on both meshes. Check which vertices lay outside the search radius.

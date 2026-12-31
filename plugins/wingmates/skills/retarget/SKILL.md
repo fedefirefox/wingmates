@@ -11,3 +11,5 @@ description: "Transfer locomotion from a compatible animation source to an Unrea
 4. Transfer only validated clips. Test walk to sprint, sudden stop and side step across slopes. Check foot contacts and hand sockets after compression in the packaged game.
 
 Check [FBX timing](scripts/fbx_timing.py) for compatible single-take exports. Compare [joint positions](scripts/compare_rig.py) in sampled poses after converting axes and units.
+
+For a sculpt revision, [carry loose details](scripts/follow_skin.py) using corresponding vertices. Mask rigid attachments. Check socket positions, seams and motion before transferring any animation.

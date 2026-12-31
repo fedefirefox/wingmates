@@ -6,6 +6,8 @@ from unittest.mock import patch
 import io
 import os
 import runpy
+import shutil
+import subprocess
 import struct
 import sys
 import unittest
@@ -21,6 +23,102 @@ def tool(skill, filename):
 
 
 class Tools(unittest.TestCase):
+    @unittest.skipUnless(os.environ.get('WINGMATES_FFMPEG') or shutil.which('ffmpeg'), 'Optional FFmpeg executable missing')
+    def test_ffmpeg_connector(self):
+        ffmpeg = os.environ.get('WINGMATES_FFMPEG') or shutil.which('ffmpeg')
+        toolset = tool('playtest','frame_flash')
+        take = np.full((5,180,320),40,dtype=np.uint8)
+        take[2,16:24,8:16] = 140
+        with TemporaryDirectory() as directory:
+            clip = Path(directory)/'brightness test.mkv'
+            subprocess.run([ffmpeg,'-nostdin','-v','error','-n','-f','rawvideo','-s','320x180',
+                            '-pix_fmt','gray','-r','24','-i','pipe:0','-an','-threads','1',
+                            '-c:v','ffv1',str(clip)],input=take.tobytes(),check=True,timeout=30)
+            frames = toolset.decode(clip,ffmpeg)
+            self.assertEqual(list(toolset.flashes(frames,35)),[(2,8,16,100.0)])
+
+    def test_capsule_fit(self):
+        fit = tool('blender-export', 'capsule_fit').fit
+        p = np.array([[0,2,0],[1,2,0],[2,0,1],[1,0,0]], dtype=float)
+        g = [[[0,0,0,1],[2,0,0,2]]]
+        result = fit(p,[1,.5,0,1],g,.5)
+        np.testing.assert_allclose(result, [[0,1.5,0],[1,1.75,0],p[2],p[3]])
+        self.assertEqual(p[0,1],2)
+        with self.assertRaises(ValueError):
+            fit(p,[1,1,1,1],[[[0,0,0,1]]*2],.5)
+
+    def test_detail_transfer(self):
+        follow = tool('retarget','follow_skin').follow
+        x = np.array([[1,0,0],[2,0,0]])
+        layer = [[1,0,0],[2,0,0],[4,0,0],[1.25,0,0]]
+        expected = [[1,0,1],[2,0,0],[4,0,0],[1.25,0,.5]]
+        for n in (1,16):
+            np.testing.assert_allclose(follow(x,x+[0,0,1],layer,[1,0,1,1],.5,n),expected)
+        with self.assertRaises(ValueError):
+            follow(x,x[:1],layer,[1,0,1,1],.5)
+
+    def test_scale_rows(self):
+        rows = tool('blender-export','scale_rows').rows
+        ring = np.array(list(rows([(0,1),(1,1),(2,.5)],8,1)))
+        np.testing.assert_allclose(ring[:8,2],0)
+        self.assertAlmostEqual(ring[8,2],np.pi/4)
+        self.assertAlmostEqual(ring[8,5],np.pi/8)
+        self.assertLess(ring[-1,6],ring[0,6])
+        self.assertTrue(np.all(np.diff(ring[::8,2])>0))
+        with self.assertRaises(ValueError):
+            list(rows([(0,1),(0,2)],8,1))
+
+    def test_chain_length(self):
+        resize = tool('flight','resize_chain').resize
+        poses = np.array([[[1,1,0],[2,1,0],[2,2,0]],[[1,1,0],[1,2,0],[0,2,0]]])
+        variant = resize(poses,[-1,0,1],[1,2,1])
+        np.testing.assert_allclose(variant[:,2],[[3,2,0],[0,3,0]])
+        np.testing.assert_allclose(variant[:,2]-variant[:,1],poses[:,2]-poses[:,1])
+        with self.assertRaises(ValueError):
+            resize(poses,[-1,2,1],[1,2,1])
+
+    def test_layer_gap(self):
+        report = tool('clothing','layer_gap').report
+        for clearance, n in [(-.01,1),(.02,0)]:
+            result = report([[0,0,0]],[[0,0,3]],[[0,0,clearance],[0,0,5]],.1,.015)
+            self.assertEqual((result['outside'],result['too_close']),(1,n))
+            self.assertAlmostEqual(result['minimum'],clearance)
+        with self.assertRaises(ValueError):
+            report([[0,0,0]],[[0,0,0]],[[0,0,0]],1,.1)
+
+    def test_opening(self):
+        report = tool('cities','clearance').report
+        route = [dict(station='gate',left=-2,right=2,ceiling=3,x=.8,width=2,height=2),
+                 dict(station='hall',left=-2,right=2,ceiling=1.9,x=0,width=2,height=2)]
+        result = report(route,.1)
+        self.assertEqual(result['below_margin'],1)
+        self.assertEqual(result['worst']['side'],'top')
+        route[1]['ceiling']=3
+        self.assertEqual(report(route,.1)['below_margin'],0)
+        self.assertEqual(report(route,.25)['worst']['side'],'right')
+
+    def test_recovery(self):
+        measure = tool('combat','strike_trace').measure
+        seq = [dict(seconds=i*.02,planted=int(i!=2),impact=int(i==1),foot_x=x,foot_y=0,foot_z=0,
+                    tip_x=y,tip_y=0,tip_z=0) for i,(x,y) in enumerate([(0,0),(.2,3),(1,4),(2,4)])]
+        stats = measure(seq,.03)
+        self.assertEqual((stats['plants'],stats['max_foot_drift'],stats['speed_at']),(2,.2,.02))
+        seq[1]['foot_x']=0
+        self.assertEqual(measure(seq,.03)['max_foot_drift'],0)
+        with self.assertRaises(ValueError):
+            measure(seq,.01)
+
+    def test_shared_flash(self):
+        scan = tool('playtest','frame_flash').flashes
+        take = np.full((3,180,320),40,dtype=np.uint8)
+        for level in (140,0):
+            take[1,8:16,24:32] = level
+            self.assertEqual(list(scan(take,30)),[(1,24,8,abs(40-level))])
+        take[2]=take[1]
+        self.assertEqual(list(scan(take,30)),[])
+        with self.assertRaises(ValueError):
+            list(scan(take[:2],30))
+
     def test_strand_shape(self):
         shape = tool('faces-hair', 'strand_shape').measure
         p = np.zeros((1026, 4, 3))

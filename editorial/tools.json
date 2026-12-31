@@ -1,5 +1,104 @@
 [
   [
+    "blender-export",
+    "pose_sheet.py",
+    "Blender",
+    "Render a clay pose study",
+    "Shiny materials hide a bad joint. Capture a named mesh with its modifiers in two directions. The columns share one camera scale across frames.",
+    "blender -b --disable-autoexec trusted.blend -t 1 --python-exit-code 1 -P pose_sheet.py -- Body poses.png 1 9 17 25",
+    "Use a trusted in-place action. Top looks from negative Y, bottom from positive X. Check silhouette and frame order. Up to eight poses in one new PNG."
+  ],
+  [
+    "blender-export",
+    "mesh_bridge.py",
+    "Blender",
+    "Exchange a sculpt with Python",
+    "Base vertex positions need one coordinate system. Export world XYZ to a numeric file, then read a result back into an independent preview mesh.",
+    "bridge = runpy.run_path('mesh_bridge.py')\nbridge['export_layers']('layers.npz', body, changed, detail, influence)\n# After follow_skin.py\ncopy = bridge['preview'](detail, 'moved.npy')",
+    "Use Blender Object Mode. Supply three mesh objects and one weight per detail vertex. Verify vertex order, scale and untouched source. The preview omits animation and modifiers."
+  ],
+  [
+    "blender-export",
+    "capsule_fit.py",
+    "Python · NumPy",
+    "Shape a limb with tapered guides",
+    "Two XYZ endpoints with radii define a muscle guide. Move a weighted skin patch towards the combined surface, limiting how far each point can travel.",
+    "python capsule_fit.py guides.npz study.npy --limit 0.02",
+    "Check an unweighted seam, a point near the guide axis and the silhouette in two views. A radial approximation needs manual review at bends."
+  ],
+  [
+    "blender-export",
+    "scale_rows.py",
+    "Python",
+    "Space scales on a taper",
+    "Constant spacing makes the rows look stretched near a narrow tip. Integrate along the radius profile and stagger adjacent rings by half a slot.",
+    "python scale_rows.py profile.csv --around 24 --aspect 1.3",
+    "Use columns x,radius in one unit. Look for smaller pitch towards the tip. These centers assume straight circular sections. Conform instances to the final curved surface."
+  ],
+  [
+    "retarget",
+    "follow_skin.py",
+    "Python · NumPy · SciPy",
+    "Move details with a sculpt",
+    "An edit can leave straps or plates floating. Blend the nearby skin displacements, fade by distance and pin fixed fittings with zero influence.",
+    "python follow_skin.py layers.npz moved.npy --reach 0.05",
+    "Export matching rest and sculpt vertices. Confirm the fixed fitting stays still. Inspect the armpit and avoid transfers across nearby but unrelated surfaces."
+  ],
+  [
+    "flight",
+    "blender_trace.py",
+    "Blender",
+    "Extract a wingbeat from a rig",
+    "The chase camera turns with the rider. Sample two bone tails relative to the chest and undo its rotation using the rest orientation before timing a beat.",
+    "blender -b --disable-autoexec rig.blend -t 1 --python-exit-code 1 -P blender_trace.py -- Rig Chest Left Right 1 96 take.csv",
+    "Supply the armature and three bone names. Check the inclusive frame count. Move the chest rigidly and confirm the local span stays fixed. Pass the CSV to wing_motion.py."
+  ],
+  [
+    "flight",
+    "resize_chain.py",
+    "Python · NumPy",
+    "Try a longer reach",
+    "Scaling the whole model changes the rider too. Scale only the requested segments in every pose and propagate their displacement to each child.",
+    "python resize_chain.py skeleton.npz longer.npy",
+    "Use joint positions, parent indices and one ratio per joint. Check roots, wrists and tips. Mesh weights, helper joints and collision still require a separate pass."
+  ],
+  [
+    "cities",
+    "clearance.py",
+    "Python",
+    "Find a tight doorway",
+    "A passage can admit a walker and stop a rider. Compare each sampled opening with the envelope and lateral position of the moving character.",
+    "python clearance.py passage.csv --margin 0.10",
+    "Read the limiting station and side. A gap below the margin exits with status 1. Repeat after folding the wings, then sweep actual collisions between samples."
+  ],
+  [
+    "clothing",
+    "layer_gap.py",
+    "Python · NumPy · SciPy",
+    "Check a coat against its lining",
+    "A cloak can keep its shape while passing through the layer below it. Compare the signed separation along the inner layer’s outward normals.",
+    "python layer_gap.py jacket.npz --reach 0.02 --gap 0.002",
+    "Inspect the reported vertex pair and excluded points. Repeat in a lunge. Nearest tangent planes can mislead near folds or seams."
+  ],
+  [
+    "combat",
+    "strike_trace.py",
+    "Python",
+    "Trace the foot through a strike",
+    "A sword can register a hit while the lead foot slides away. Measure drift during each plant and locate the fastest movement of the blade tip.",
+    "python strike_trace.py duel.csv --max-gap 0.04",
+    "Use seconds and one length unit. Match the reported times to the impact and recovery footage. Split the take at cuts. Peak speed alone cannot establish contact."
+  ],
+  [
+    "playtest",
+    "frame_flash.py",
+    "FFmpeg · Python · NumPy",
+    "Find a one-frame flash",
+    "Two recordings can share the same flash. Decode each video locally with FFmpeg and find patches lighter or darker than both neighbouring frames.",
+    "python frame_flash.py lake.mp4 --threshold 35",
+    "Use a trusted FFmpeg installation. Inspect flagged frames at source resolution. The grid is 320 by 180 with four bottom rows excluded. Fast motion and cuts can trigger it."
+  ],
+  [
     "guide",
     "wm.py",
     "Python",
