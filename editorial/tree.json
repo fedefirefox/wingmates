@@ -36,8 +36,8 @@
           "materials",
           "Materials & textures",
           "How should a surface respond to light?",
-          "Decide which details belong to the silhouette, which need relief and which can be painted. A stylized metal panel might use a few broad highlights. Realistic metal needs reflections, changes in roughness and edges that catch light.",
-          "Move a light across a known ridge. Check that the highlight travels the right way and that detail survives at playing distance."
+          "Some details need a shaped edge. Others need surface relief or a change in roughness. Move a light across a known ridge to check the result. If a shader needs the fourth color channel, verify that the connection carries alpha too.",
+          "A saved material can still fail to compile. Check the packaged surface in motion at playing distance, including grazing light."
         ],
         [
           "retarget",
@@ -97,8 +97,8 @@
           "terrain-water",
           "Terrain & water",
           "How do you connect a landscape?",
-          "Shape ridges and drainage together. Recalculate slopes and water paths after terrain changes, then align roads and vegetation with the resulting heights.",
-          "Follow a river downstream across tile boundaries. Check lake levels, bridge clearance and map markers."
+          "Shape ridges and drainage together. After erosion, follow the river across tile boundaries. A lake hidden by a ridge may still cost a second render. Try skipping hidden water and capturing just the visible area at the same detail.",
+          "Check the banks, bridge clearance and map pins. Fly low, then bank sharply. Watch the far edges for clipped reflections, flashes or water showing an earlier view."
         ],
         [
           "cities",
@@ -152,15 +152,15 @@
           "playtest",
           "Gameplay tests",
           "How do you prove a change reached the player?",
-          "Confirm the game entered the intended scene and is drawing the expected components. Replay a precise action and compare a frame with the test result.",
-          "Check the start state, the response to input and the final pose. Retest in a standalone build."
+          "Start in a known state and repeat the same action in a standalone build. For visual comparisons, record both modes with the same time step and camera path. Check that neither clip lost frames.",
+          "Look for differences in small areas. A one-frame flash near a corner can disappear in a whole-screen average. Inspect the frames before and after it at full size."
         ],
         [
           "performance",
           "Performance",
           "Where is the frame time going?",
-          "Repeat a fixed route. Measure the game thread, rendering, GPU timing, memory and disk use separately. Toggle a single expensive feature and compare visual quality with the same camera.",
-          "Run with and without recording. Check the slowest frames, peak memory and minimum free storage."
+          "A faster run can finish its first thousand frames before it reaches the busy street. Pair the same camera views at the same internal resolution, even if the screen size never changes. Check time on the CPU and GPU, memory use and storage separately.",
+          "Compare the full trip and the shared views. Look at slow frames when a face enters or leaves the shot. Repeat with recording off."
         ],
         [
           "release",

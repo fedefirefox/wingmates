@@ -12,3 +12,5 @@ description: "Verify a packaged Unreal change with an isolated cook, resource li
 5. Test action, pose, reload and exit. Report distinct cases separately from retries, stale tests separately from regressions. Keep packaged proof and visual approval separate.
 
 Check the isolated process record, ordered events, terminal result and fatal markers with [check_run.py](scripts/check_run.py). Keep logs outside the public repository.
+
+Record both modes at a fixed time step. Check motion samples and dropped frames. Whole-frame averages can hide a brief flash. Compare smaller regions, then inspect outliers and adjacent frames at native size. Allow for compression noise.

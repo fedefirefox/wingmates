@@ -11,3 +11,7 @@ description: "Measure Unreal frame pacing, memory and disk headroom under real g
 4. Verify the same travel route in an independent package. Report hardware, sample count, timing distribution, visual differences and rollback.
 
 Run [profile_summary.py](scripts/profile_summary.py) on matched Unreal CSV windows. Check missing sample counts before comparing medians and p95.
+
+A fixed frame count can cover less ground in a faster run. Match unique camera samples and the **actual internal render scale**. Use [paired_frames.py](scripts/paired_frames.py) on two prepared tables. Report how much overlaps, full-route FPS and p99 separately. Offscreen timing cannot measure input-to-display delay.
+
+For street hitches, mark the frames entering and leaving portrait mode. Test fixed resolution and fixed hair or shadow settings separately. Correlation alone does not identify the cause.

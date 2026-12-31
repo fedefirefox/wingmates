@@ -24,6 +24,7 @@ These are portable versions of development tools and gameplay calculations. The 
 | [wav_check.py](plugins/wingmates/skills/voice/scripts/wav_check.py) | Python + NumPy | Check sound before import |
 | [check_run.py](plugins/wingmates/skills/playtest/scripts/check_run.py) | Python | Catch false test passes |
 | [profile_summary.py](plugins/wingmates/skills/performance/scripts/profile_summary.py) | Python | Diagnose frame spikes |
+| [paired_frames.py](plugins/wingmates/skills/performance/scripts/paired_frames.py) | Python | Compare matching views at equal render scale |
 | [check_size.py](plugins/wingmates/skills/release/scripts/check_size.py) | Python | Measure an extracted game |
 | [verify_copy.py](plugins/wingmates/skills/release/scripts/verify_copy.py) | Python | Verify an independent copy |
 
@@ -67,6 +68,21 @@ Use a consistent mesh and camera. Run each command from the containing skill's s
 | `python wing_motion.py take.csv --low -0.4 --high 0.8 --max-gap 0.03` | One continuous take with [body-relative tip coordinates](plugins/wingmates/skills/flight/references/motion.md#read-a-flight-trace). Review crossing times, peak separation and speed against the film. |
 
 Both groom and garment checks use NumPy with pickle loading disabled. Compare against a rig and pose you trust. A crease can be deliberate and a modeled wing can extend beyond its last joint. None of these values certifies visual quality.
+
+### Compare a route at the same render scale
+
+Run `python paired_frames.py before.csv after.csv` in the performance scripts directory with Python 3.10 or newer. Prepare two CSVs with these columns. Each row represents a single camera sample. Use the same display size, camera pose, gameplay state and precision for scale in both files.
+
+```csv
+view,scale_pct,frame_ms
+ridge,80,10
+bank,80,30
+tower,100,80
+```
+
+Assign unique view IDs before export. Matching by frame number alone fails when two runs reach the same landmark at different times. If the second run takes 12 and 20 ms at the first two views and drops the tower to 70%, the tool reports two pairs, one scale change and a rise from 50 to 62.5 FPS. It calculates FPS from mean frame time and uses the nearest rank for p95 and p99. Duplicate IDs and zero overlap fail.
+
+Report the excluded views and the full route too. A small overlap can miss the hardest scene. Inspect the matching footage separately for missing details or flashes.
 
 ### Test on your machine
 

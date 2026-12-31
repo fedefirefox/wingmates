@@ -141,6 +141,28 @@ class Tools(unittest.TestCase):
         self.assertEqual(stats['gpu'],dict(samples=2,missing=1,median=2,p95=3))
         with self.assertRaises(ValueError): measure(io.StringIO('gpu\n2\n'),0,2,['gpu'])
 
+    def test_paired_frames(self):
+        compare = tool('performance','paired_frames').compare
+        head = 'view,scale_pct,frame_ms\n'
+        a = 'ridge,80,10\nbank,80,30\ntower,100,80\nout,100,30\n'
+        b = 'bank,80,20\nin,100,10\ntower,70,5\nridge,80,12\n'
+        result = compare(io.StringIO(head+a), io.StringIO(head+b))
+        self.assertEqual((result['pairs'],result['changed_scale']), (2,1))
+        self.assertEqual((result['only_before'],result['only_after']), (1,1))
+        self.assertEqual(result['before']['fps'], 50)
+        self.assertEqual(result['after']['p95_ms'], 20)
+        self.assertEqual(result['before']['p99_ms'], 30)
+        self.assertEqual(result['gain_fps'], 12.5)
+
+    def test_paired_frames_rejects_bad_controls(self):
+        compare = tool('performance','paired_frames').compare
+        head = 'view,scale_pct,frame_ms\n'
+        valid = 'bridge,80,20\n'
+        for bad in ('bridge,60,5\n', 'lake,80,18\n', valid*2, 'bridge,80,nan\n',
+                    'bridge,80,0\n', 'bridge,inf,20\n', 'bridge,80\n', ',80,20\n'):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                compare(io.StringIO(head+valid), io.StringIO(head+bad))
+
     def test_wave(self):
         probe = tool('voice','wav_check')
         self.assertTrue(probe.measure(np.linspace(0,.8,100).reshape(-1,1),48000)['review_loop'])
