@@ -13,3 +13,5 @@ Check silhouette and expression against the art target. For realistic skin use t
 4. Test a continuous approach, head turn, blink and speech. Inspect temples, hairline gaps, lashes, teeth and neck seam. Repeat in the packaged renderer at two quality levels. Record the first failing distance.
 
 Compare aligned skin or hair patches with [portrait_metrics.py](scripts/portrait_metrics.py). Use matched sRGB frames and review motion separately.
+
+If a groom looks fuzzy, run [strand_shape.py](scripts/strand_shape.py) at matched point spacing. Inspect the worst strand under one broad light before changing sheen. Count skipped strands.

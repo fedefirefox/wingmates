@@ -41,7 +41,12 @@ def main():
         if url.startswith('#'): assert 'id="'+url[1:]+'"' in page,url
         elif not url.startswith('https://'): assert (SITE/url).is_file(),url
     for path in re.findall(r'\]\(([^)]+)\)',(ROOT/'README.md').read_text(encoding='utf8')):
-        if not path.startswith("https://"): assert (ROOT/path).exists(),path
+        if not path.startswith("https://"):
+            target, marker, fragment = path.partition('#')
+            assert (ROOT/target).exists(),path
+            if marker:
+                headings = re.findall(r"^#+ (.+)$", (ROOT/target).read_text(encoding='utf8'), re.M)
+                assert fragment in {re.sub(r'[^\w -]', '', s.lower()).replace(' ', '-') for s in headings}, path
     for path in (ROOT/'editorial').glob("*.json"):
         for value in re.findall(r'"((?:[^"\\]|\\.)*)"',path.read_text(encoding='utf8')):
             assert not re.search(r'https?://|[<>]|[/\\]Users[/\\]',value),value[:18]

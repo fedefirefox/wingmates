@@ -13,6 +13,9 @@ These are portable versions of development tools and gameplay calculations. The 
 | [check_mesh.py](plugins/wingmates/skills/unreal-import/scripts/check_mesh.py) | Unreal + Python | Catch a broken import |
 | [material_children.py](plugins/wingmates/skills/materials/scripts/material_children.py) | Unreal | Find missing shader updates |
 | [portrait_metrics.py](plugins/wingmates/skills/faces-hair/scripts/portrait_metrics.py) | Python + Pillow | Match two portraits |
+| [strand_shape.py](plugins/wingmates/skills/faces-hair/scripts/strand_shape.py) | Python + NumPy | Find kinks in a groom |
+| [cloth_strain.py](plugins/wingmates/skills/clothing/scripts/cloth_strain.py) | Python + NumPy | Locate stretched edges and new creases |
+| [wing_motion.py](plugins/wingmates/skills/flight/scripts/wing_motion.py) | Python | Measure wingbeats and reach |
 | [fbx_timing.py](plugins/wingmates/skills/retarget/scripts/fbx_timing.py) | Python | Check animation timing |
 | [compare_rig.py](plugins/wingmates/skills/retarget/scripts/compare_rig.py) | Python | Trace drifting joints |
 | [chase.hpp](plugins/wingmates/skills/flight/scripts/chase.hpp) | C++17 | Keep the horizon readable |
@@ -52,6 +55,18 @@ Save the printed object as `engine.json`. Compare in a terminal. Set the number 
 ```sh
 python check_mesh.py source.json engine.json --hulls 1
 ```
+
+### Check a moving character
+
+Use a consistent mesh and camera. Run each command from the containing skill's scripts folder. Record the output beside the source take.
+
+| Command | Input and interpretation |
+|---|---|
+| `python strand_shape.py groom.npy --limit 0.44` | Numeric XYZ coordinates ordered from root to tip, shape (strands, points, 3). Match sample spacing. Inspect the flagged four-point windows and invalid strands. The score is dimensionless. |
+| `python cloth_strain.py outfit.npz --fold-degrees 45` | Numeric arrays `rest` and `pose` of shape (vertices, 3), plus `faces` of shape (triangles, 3) with zero-based integer indices. A ratio of 1 means unchanged edge length. Fold changes compare adjacent triangle normals. Split seams need a visual check. |
+| `python wing_motion.py take.csv --low -0.4 --high 0.8 --max-gap 0.03` | One continuous take with [body-relative tip coordinates](plugins/wingmates/skills/flight/references/motion.md#read-a-flight-trace). Review crossing times, peak separation and speed against the film. |
+
+Both groom and garment checks use NumPy with pickle loading disabled. Compare against a rig and pose you trust. A crease can be deliberate and a modeled wing can extend beyond its last joint. None of these values certifies visual quality.
 
 ### Test on your machine
 

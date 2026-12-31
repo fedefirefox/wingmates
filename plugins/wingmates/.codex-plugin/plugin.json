@@ -1,6 +1,6 @@
 {
   "name": "wingmates",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Shared workflows, Python tools and C++ helpers for building games with Blender and Unreal Engine.",
   "author": {
     "name": "WingMates"

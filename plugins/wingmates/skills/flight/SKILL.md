@@ -14,3 +14,5 @@ For a flying creature use the [wing and body tests](references/motion.md). Separ
 5. Compare a wide lane, narrow gap, canopy and stone wall against baseline at matched speed. Log unintended breakage, forced recovery and the worst continuous-frame jump.
 
 For a banked chase camera, sample [chase.hpp](scripts/chase.hpp) each frame. Tune for the vehicle or creature, reset on cuts and test with tilt disabled.
+
+Measure a continuous take with [wing_motion.py](scripts/wing_motion.py). Check the timing of complete strokes, then inspect the rendered outline separately.

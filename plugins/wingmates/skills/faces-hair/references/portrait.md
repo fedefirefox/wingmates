@@ -17,3 +17,9 @@
 ## Acceptance
 
 Use aligned, high-quality frames in sun, shade and interior. Compare cheek brightness, red/green ratio, lit-to-shadow ratio, sclera brightness and highlight clipping. Derive tolerances from the approved reference and shot. Check motion, expression and cost separately. Leave approval open if the player view still looks wrong.
+
+## Fuzzy strands
+
+Save root-to-tip coordinates with NumPy as a numeric array of shape (strands, points, 3). Separate groups with different point counts. For each four-point window compare the change in direction on either side of its middle segment. A zigzag scores higher than a smooth arc. Run `python strand_shape.py groom.npy --limit 0.44` from the scripts folder. The example threshold is dimensionless. Calibrate it on an approved groom with similar curl and spacing.
+
+Compare flagged percentages and inspect the zero-based worst strand and first point. Repeated points invalidate the entire strand. Report skipped counts before comparing. Recheck the groom and cards under a single light, then outdoors at noon. A clean curve cannot rule out excessive highlights or sparse coverage.

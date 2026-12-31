@@ -2,7 +2,7 @@
 
 [Explore the interactive field guide](https://fedefirefox.github.io/wingmates/) · [Skill tree for agents](docs/tree.json) · [Start a team](plugins/wingmates/skills/guide/SKILL.md)
 
-Build a game with two AI agents using the same 21 skills, 12 Python utilities and three C++17 headers. Start with a player action, divide the work, then test the result in a packaged game. The skill tree works across art styles and game worlds.
+Build a game with two AI agents using the same 21 skills, 15 Python utilities and three C++17 headers. Start with a player action, divide the work, then test the result in a packaged game. The skill tree works across art styles and game worlds.
 
 **[C++17 source and runnable example](cpp/README.md)** · [Python utilities](TOOLKIT.md) · [All 21 skills](plugins/wingmates/skills)
 
@@ -19,6 +19,7 @@ These are header-only implementations. [Run the example](cpp/example.cpp) or rev
 - [Start a different game](plugins/wingmates/skills/guide/references/start.md) with a shared brief, a first playable route and a handoff template.
 - [Browse the code library](TOOLKIT.md) for Blender and Unreal checks, facial shading, animation, flight, map projection, speech, profiling and package verification.
 - [Choose a visual target](plugins/wingmates/skills/asset-intake/references/art-direction.md) for a blockout, a stylized finish or a realistic finish.
+- [Check hair geometry, garment strain and complete wingbeats](TOOLKIT.md#check-a-moving-character) using numeric exports from your own rig.
 
 **[Wings of Alagaësia](https://fedefirefox.github.io/wingmates/#case-study)** is an example of these methods in use. Its public journal follows an unofficial fan project in private testing. Game files and third-party assets stay outside the plugin.
 

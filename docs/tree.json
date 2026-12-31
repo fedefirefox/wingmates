@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "repository": "https://github.com/fedefirefox/wingmates",
   "root": "guide",
   "branches": [
@@ -109,7 +109,8 @@
       "file": "plugins/wingmates/skills/faces-hair/SKILL.md",
       "resources": [
         "plugins/wingmates/skills/faces-hair/references/portrait.md",
-        "plugins/wingmates/skills/faces-hair/scripts/portrait_metrics.py"
+        "plugins/wingmates/skills/faces-hair/scripts/portrait_metrics.py",
+        "plugins/wingmates/skills/faces-hair/scripts/strand_shape.py"
       ]
     },
     "clothing": {
@@ -117,7 +118,9 @@
       "title": "Clothing & equipment",
       "description": "Fit layered clothing, armor and equipment to a moving Unreal character using Blender pose tests.",
       "file": "plugins/wingmates/skills/clothing/SKILL.md",
-      "resources": []
+      "resources": [
+        "plugins/wingmates/skills/clothing/scripts/cloth_strain.py"
+      ]
     },
     "locomotion": {
       "name": "locomotion",
@@ -187,7 +190,8 @@
       "file": "plugins/wingmates/skills/flight/SKILL.md",
       "resources": [
         "plugins/wingmates/skills/flight/references/motion.md",
-        "plugins/wingmates/skills/flight/scripts/chase.hpp"
+        "plugins/wingmates/skills/flight/scripts/chase.hpp",
+        "plugins/wingmates/skills/flight/scripts/wing_motion.py"
       ]
     },
     "controls": {
@@ -276,6 +280,36 @@
       "usage": "python portrait_metrics.py studio.png game.png --point cheek 122 88 140 92",
       "check": "Supply paired pixel coordinates in two sRGB images. Positive delta means gameplay measured higher. Evaluate the face in motion too.",
       "file": "plugins/wingmates/skills/faces-hair/scripts/portrait_metrics.py"
+    },
+    {
+      "skill": "faces-hair",
+      "name": "strand_shape.py",
+      "host": "Python + NumPy",
+      "title": "Find kinks in a groom",
+      "problem": "Hair can look fuzzy even with a good shader. Trace abrupt bends along each strand and find the exact points to inspect under one light.",
+      "usage": "python strand_shape.py groom.npy --limit 0.44",
+      "check": "Use evenly spaced XYZ points from root to tip. Compare with a similar hairstyle and check how many strands were skipped.",
+      "file": "plugins/wingmates/skills/faces-hair/scripts/strand_shape.py"
+    },
+    {
+      "skill": "clothing",
+      "name": "cloth_strain.py",
+      "host": "Python + NumPy",
+      "title": "Locate stretched seams",
+      "problem": "A cloak that fits while standing can stretch during a lunge. Compare the same edges at rest and in motion, then inspect the largest changes.",
+      "usage": "python cloth_strain.py outfit.npz --fold-degrees 45",
+      "check": "Supply rest, pose and faces arrays in the same vertex order. Review the marked edges in the rig. Check body intersections separately.",
+      "file": "plugins/wingmates/skills/clothing/scripts/cloth_strain.py"
+    },
+    {
+      "skill": "flight",
+      "name": "wing_motion.py",
+      "host": "Python",
+      "title": "Measure a wingbeat",
+      "problem": "A camera turn can make a steady stroke look uneven. Follow the tips relative to the body and time complete beats between two heights.",
+      "usage": "python wing_motion.py take.csv --low -0.4 --high 0.8 --max-gap 0.03",
+      "check": "Use a continuous flight segment with the same landmarks on both sides. Check crossings against the film and measure the visible outline separately.",
+      "file": "plugins/wingmates/skills/flight/scripts/wing_motion.py"
     },
     {
       "skill": "retarget",

@@ -21,6 +21,58 @@ def tool(skill, filename):
 
 
 class Tools(unittest.TestCase):
+    def test_strand_shape(self):
+        shape = tool('faces-hair', 'strand_shape').measure
+        p = np.zeros((1026, 4, 3))
+        p[:, :, 0] = np.arange(4)
+        self.assertEqual(shape(p, .4)['flagged'], 0)
+        p[0, 0] = p[0, 1]
+        p[1025, 2, 1] = 1.
+        stats = shape(p, .4)
+        self.assertEqual((stats['flagged'], stats['worst_strand'], stats['skipped_strands']),
+                         (1, 1025, 1))
+        self.assertAlmostEqual(stats['peak'], shape(p*3+4, .4)['peak'])
+        for bad in (p[:1], p[:, :3], p*np.nan):
+            with self.assertRaises(ValueError):
+                shape(bad, .4)
+
+    def test_cloth_strain(self):
+        check = tool('clothing', 'cloth_strain').measure
+        rest = np.array([[0,0,0], [1,0,0], [0,1,0], [0,-1,0]])
+        triangles = [[0,1,2], [0,3,1]]
+        rigid = check(rest, rest[:, [1,2,0]]+2, triangles)
+        self.assertEqual((rigid['edges'], rigid['stretch_p95'], rigid['changed_folds']), (5,1,0))
+        bend = rest.copy()
+        bend[3] = [0,0,-1]
+        report = check(rest, bend, triangles)
+        self.assertEqual((report['changed_folds'], report['worst_fold_edge']), (1, [0,1]))
+        self.assertAlmostEqual(report['max_fold_change'], 90.)
+        self.assertEqual(check(rest, rest*2, triangles)['max_ratio'], 2.)
+        self.assertIsNone(check(rest, rest, triangles[:1])['max_fold_change'])
+        for faces in ([[0,1,-1]], [[0,1,4]], [[0,1,1]], triangles+[[2,1,0]]):
+            with self.assertRaises(ValueError):
+                check(rest, rest, faces)
+
+    def test_wing_motion(self):
+        wing = tool('flight', 'wing_motion')
+        rows = [(i*.25, -2,0,z, 2,0,z) for i,z in enumerate((-1,0,1,.45,.6,-1,0,1))]
+        report = wing.measure(rows, -.5, .5, .25)
+        self.assertEqual(report['span_max'], 4)
+        self.assertEqual(report['mean_tip_range'], 2)
+        self.assertEqual(report['crossings_s'], [.375, 1.625])
+        self.assertAlmostEqual(report['median_period_s'], 1.25)
+        self.assertIsNone(wing.measure(rows[:4], -.5, .5, .25)['median_period_s'])
+        for bad in (rows+rows, rows[::2], [], [rows[0], (1,0,0,0,0,0,np.nan)]):
+            with self.assertRaises(ValueError):
+                wing.measure(bad, -.5, .5, .25)
+        with TemporaryDirectory() as d:
+            csv = Path(d)/'take.csv'
+            csv.write_text(','.join(wing.FIELDS)+'\n'+'\n'.join(','.join(map(str,r)) for r in rows))
+            self.assertEqual(wing.measure(wing.read(csv), -.5, .5, .25), report)
+            csv.write_text('seconds,lx\n1,2\n')
+            with self.assertRaises(ValueError):
+                list(wing.read(csv))
+
     def test_mesh_diff(self):
         match = tool('unreal-import', 'check_mesh').check
         base = dict(cm=[10,20,15], uv=1, slots=['wood'], used=[0], tris=32)

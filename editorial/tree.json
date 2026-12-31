@@ -57,13 +57,13 @@
           "Faces & hair",
           "How do you preserve a face from Blender or MetaHuman in Unreal?",
           "Confirm which mesh, skin and hair the camera actually sees. Match the reference lens and lighting before changing the sculpt. For stylized faces, preserve the expression and graphic shapes. For realistic faces, check skin response, eyelids, reflected light and hair density.",
-          "Compare front and three-quarter views, a blink and a head turn. Back away slowly and watch for a sudden change of hairstyle."
+          "Compare a blink and a head turn under one light. If the hair looks fuzzy, inspect the sharpest strand bends. Back away slowly and look for a sudden change of hairstyle."
         ],
         [
           "clothing",
           "Clothing & equipment",
           "How do you keep clothing attached through a bend?",
-          "Check which joints pull neighboring points on the fabric. Keep the lining and outer layer moving together. Test accessories against the body during transitions.",
+          "A fold that appears only during a lunge can reveal neighboring vertices pulled by different joints. Compare edge lengths in both poses, inspect the worst crease and adjust the weights on both lining and outer fabric.",
           "Crouch, sit, reach and change outfits. Look for gaps at the waist, neck and shoulders."
         ],
         [
@@ -139,7 +139,7 @@
           "Flight & camera",
           "How do you make a dive feel fast and stay readable?",
           "Control the flight path, body angle and camera separately. A glider, a flying creature and an aircraft can follow the same path with different silhouettes and responses. Blend the recovery without a sudden change in speed.",
-          "Watch the chase view through takeoff, a bank, a steep dive and recovery. Check the horizon and clearance at the widest point."
+          "Time full strokes relative to the moving chest. Check the chase view through takeoff, a bank, a steep dive and recovery. Measure clearance at the widest point of the visible wings."
         ],
         [
           "controls",

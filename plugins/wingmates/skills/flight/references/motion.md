@@ -12,3 +12,11 @@
 Choose a permitted motion reference and count complete cycles over a timed interval. Measure travel per beat, wrist reach, tip excursion, duration of glide and how much of the screen the wings occupy. Compare powered flight, coasting and acceleration at equal forward speeds. Record the camera height and field of view.
 
 Start with a clear power stroke and a folded recovery. Delay tip flex behind the wrist. Blend into the glide at the same pose and velocity. Test the launch and braking transitions independently. A wider span changes the swept volume, close-camera framing and obstacle margins. Remeasure those after every scale change.
+
+## Read a flight trace
+
+Export one uninterrupted, powered take to CSV with header `seconds,lx,ly,lz,rx,ry,rz`. Track corresponding left and right landmarks. Subtract the moving chest position and undo the body's world rotation so a bank cannot masquerade as a stroke. Use Z up and one length unit. Split at cuts, teleports and glides. At 60 Hz try `python wing_motion.py take.csv --low -0.4 --high 0.8 --max-gap 0.03` with distances in metres. Choose two heights the mean of the tips crosses on every complete stroke.
+
+The low gate arms the next upward high crossing. Check the timestamps against the film. Long intervals can indicate a glide or missed crossing. No period is reported without two such crossings. Tip speed is relative to the body. Joint separation can underestimate the wing surface. Track deformed outer vertices for collision and framing.
+
+Look for a wrist leading the recovery, fingers drawing inward, tips bending back under load, and a quieter head than chest. A hard speed cap can stop the wrist in one frame. Preserve velocity when blending into a glide and compare the same dive at two frame rates.

@@ -10,3 +10,5 @@ description: "Fit layered clothing, armor and equipment to a moving Unreal chara
 3. Pose crouch, long stride, seated, both arms raised and weapon draw. Inspect hidden intersections from below. Mask covered skin only for that equipped outfit. Unequip and swap to verify restoration.
 4. Separate broad folds from fine tiling weave. Place wear on exposed edges and damp low on the garment. Check metal against a lit environment before repainting it.
 5. Require no tears at the waist or throat, no limb breakthrough and readable weapons in side and trailing views. Repeat during a live transition.
+
+Save matching vertex arrays and integer triangles with `numpy.savez("outfit.npz", rest=rest, pose=pose, faces=triangles)`. Run [cloth_strain.py](scripts/cloth_strain.py) on each pose. Inspect the reported edge indices and angle changes. Recheck lining and skin separately.
