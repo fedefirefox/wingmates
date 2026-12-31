@@ -1,5 +1,7 @@
 # WingMates code library
 
+[C++17 quick start](cpp/README.md) · [Runnable example](cpp/example.cpp) · [C++ tests](tools/test_motion.cpp) · [Python tests](tools/test_tools.py)
+
 Choose a practical problem in the [interactive library](https://fedefirefox.github.io/wingmates/#toolkit). Each entry includes its inputs, a sample call and a verification step. Agents can read the same information under `tools` in [tree.json](docs/tree.json) and open only the relevant skill. The [project brief](plugins/wingmates/skills/guide/references/start.md) and [two-agent protocol](plugins/wingmates/skills/guide/references/team.md) explain how to start from an empty checkout.
 
 These are portable versions of development tools and gameplay calculations. The task board packages the workflow in one local helper. Original project paths, game state, host-specific types, private records, vendor scripts and asset data are excluded. The tools need your own inputs. Numeric examples are starting points.

@@ -32,6 +32,9 @@
 !/tools/test_motion.cpp
 !/tools/test_blender.py
 !/TOOLKIT.md
+!/cpp/
+!/cpp/README.md
+!/cpp/example.cpp
 !/docs/
 !/docs/.nojekyll
 !/docs/index.html

@@ -4,6 +4,18 @@
 
 Build a game with two AI agents using the same 21 skills, 12 Python utilities and three C++17 headers. Start with a player action, divide the work, then test the result in a packaged game. The skill tree works across art styles and game worlds.
 
+**[C++17 source and runnable example](cpp/README.md)** · [Python utilities](TOOLKIT.md) · [All 21 skills](plugins/wingmates/skills)
+
+| C++ source | What to reuse |
+|---|---|
+| [chase.hpp](plugins/wingmates/skills/flight/scripts/chase.hpp) | A damped flight camera with bank, stunt and comfort controls |
+| [atlas.hpp](plugins/wingmates/skills/terrain-water/scripts/atlas.hpp) | World coordinates, north-up map pins and zoom at the edges |
+| [mouth.hpp](plugins/wingmates/skills/voice/scripts/mouth.hpp) | Four facial animation weights sampled from the audio clock |
+
+These are header-only implementations. [Run the example](cpp/example.cpp) or review the [C++ regression tests](tools/test_motion.cpp). No Unreal installation is needed for either.
+
+## Plan a game
+
 - [Start a different game](plugins/wingmates/skills/guide/references/start.md) with a shared brief, a first playable route and a handoff template.
 - [Browse the code library](TOOLKIT.md) for Blender and Unreal checks, facial shading, animation, flight, map projection, speech, profiling and package verification.
 - [Choose a visual target](plugins/wingmates/skills/asset-intake/references/art-direction.md) for a blockout, a stylized finish or a realistic finish.
