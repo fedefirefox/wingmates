@@ -144,6 +144,15 @@
     "Choose the same route and window for each pass. Check missing samples. Use --column to select a custom timing heading."
   ],
   [
+    "performance",
+    "paired_frames.py",
+    "Python",
+    "Compare the same views",
+    "A faster run can miss the expensive part of a route or lower the resolution. Compare each shared view at the same render scale and count what was excluded.",
+    "python paired_frames.py before.csv after.csv",
+    "Prepare unique view, scale_pct and frame_ms columns. Match the camera and gameplay first. Inspect coverage, FPS and slow frames alongside the full trip."
+  ],
+  [
     "release",
     "check_size.py",
     "Python",

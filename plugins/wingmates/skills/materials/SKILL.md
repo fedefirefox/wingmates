@@ -12,3 +12,5 @@ description: "Set up an Unreal PBR material from Blender maps, distinguish color
 5. Reload the saved instance. Confirm the visible component's parent, parameters and textures after cooking. Compare near and far at grazing angles.
 
 For hard seams after a patch, use [material_children.py](scripts/material_children.py) in Unreal. Review descendants with static switches or overrides and recook affected instances with their parent.
+
+An Unreal vector parameter can supply only RGB by default. Reading alpha then fails during shader compilation despite a successful save. Connect RGBA or route alpha separately. Cook for the target renderer and check for fallback materials.

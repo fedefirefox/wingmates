@@ -12,3 +12,5 @@ description: "Diagnose terrain seams, repetitive mountains, river discontinuitie
 5. Capture low, middle and high passes plus one continuous ground route. Log the worst seam coordinate, frame time and affected tile before repair.
 
 For a north-up survey use [atlas.hpp](scripts/atlas.hpp) for world coordinates, map pixels and zoom. Test a landmark outside the calibration set and a pin at each edge.
+
+A lake behind a ridge can still trigger a second render. Count capture requests, then test terrain occlusion and a cropped reflection separately. Adjust the projection and texture coordinates together to preserve pixel density. Compare against a full capture through a fast bank. Reject stale water, flashes and clipped shorelines.
