@@ -143,7 +143,7 @@ dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 $('#next').onclick=()=>choose('skill',all[(active+1)%all.length][0],true);
 followHash();
 let ascending=false,expanded=false;
-const statuses={playtest:'Private playtest',checkpoint:'Checkpoint',trial:'Trial',development:'In development'};
+const statuses={public:'Public playtest',playtest:'Private playtest',checkpoint:'Checkpoint',trial:'Trial',development:'In development'};
 const plain=str=>str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'');
 function journal(){
   const term=plain($('#query').value.trim()),status=$('#status').value;

@@ -7,7 +7,7 @@ from build import outputs, ROOT, SITE, PLUGIN, read
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--build', help='Game build tag expected in the journal')
-    parser.add_argument('--stage', choices=['checkpoint','trial','development','playtest'])
+    parser.add_argument('--stage', choices=['checkpoint','trial','development','playtest','public'])
     parser.add_argument('--live', action='store_true', help='Verify deployed site against local files')
     args = parser.parse_args()
     if args.stage and not args.build:

@@ -21,7 +21,7 @@ These are header-only implementations. [Run the example](cpp/example.cpp) or rev
 - [Choose a visual target](plugins/wingmates/skills/asset-intake/references/art-direction.md) for a blockout, a stylized finish or a realistic finish.
 - [Check hair geometry, garment strain and complete wingbeats](TOOLKIT.md#check-a-moving-character) using numeric exports from your own rig.
 
-**[Wings of Alagaësia](https://fedefirefox.github.io/wingmates/#case-study)** is an example of these methods in use. Its public journal follows an unofficial fan project in private testing. Game files and third-party assets stay outside the plugin.
+**[Wings of Alagaësia](https://fedefirefox.github.io/wingmates/#case-study)** is an unofficial fan game built with these methods. [Play Build 22 free on Windows](https://fedefirefox96.itch.io/wings-of-alagaesia) or follow the [build journal](https://fedefirefox.github.io/wingmates/#journal). Game files and third-party assets stay outside the plugin.
 
 ## Start here
 

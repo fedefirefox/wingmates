@@ -32,7 +32,7 @@ def outputs():
                      "file":file.relative_to(ROOT).as_posix(),"resources":refs}
     assert set(skills)=={p.parent.name for p in (PLUGIN/'skills').glob('*/SKILL.md')}
     assert len(journal)==len(set(row[0] for row in journal))
-    assert all(len(row)==6 and row[1] in ('checkpoint','development','playtest','trial') for row in journal)
+    assert all(len(row)==6 and row[1] in ('checkpoint','development','playtest','public','trial') for row in journal)
     tree=dict(version=read(PLUGIN/'plugin.json')['version'],repository='https://github.com/fedefirefox/wingmates',
               root=nodes[0][0],branches=[dict(title=g['title'],skills=[s[0] for s in g['skills']]) for g in groups],skills=skills)
     cases=read(ROOT/'editorial/examples.json')

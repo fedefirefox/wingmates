@@ -9,11 +9,11 @@
   ],
   [
     "A22",
-    "playtest",
+    "public",
     "Exploration",
     "Into the mountain",
     "Caves connect the dwarven cities underneath the mountains. A new landscape follows the map, with a black peak at Helgrind.",
-    "Aberon reaches the sea and new bridges cross the river at Urû’baen. The private Windows build passed 168 of 172 distinct tests."
+    "Aberon reaches the sea and new bridges cross the river at Urû’baen. The Windows playtest passed 168 of 172 checks. All 51 files downloaded from itch.io matched the release by SHA-256."
   ],
   [
     "A21",
