@@ -1,13 +1,7 @@
 /* The game journal. All screenshots retain a direct link to the full frame. */
 .journal{background:radial-gradient(ellipse at 90% 0,#18302e 0,transparent 22%),#081516}
-.journal-title,.contents,.film-legend,.viewer-head,.viewer-controls,.media-actions{display:flex;align-items:center}
-.journal-title,.film-legend,.media-actions{justify-content:space-between;gap:12px}
-.journal-title{flex-wrap:wrap;gap:4px 18px;padding:12px 0 22px}
-.journal-title h2{font:500 clamp(31px,4.8vw,69px)/1.08 var(--title);letter-spacing:-.025em;margin:0}
-.journal-cover{position:relative;isolation:isolate;padding:clamp(35px,5.4vw,85px) 3.5%;background:#071718;overflow:hidden;border-radius:8px}
-.journal-cover .cover-bank{position:absolute;inset:0 0 0 auto;width:72%;height:100%;object-fit:cover;object-position:center 51%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#0006 30%,#000 60%)}
-.journal-cover .journal-title h2{font-size:clamp(33px,4.1vw,60px);color:#fff8e8;text-shadow:0 2px 14px #0009}
-.journal-cover .play-line span{color:#e0e7dc;text-shadow:0 1px 3px #000}
+ .film-legend,.viewer-head,.viewer-controls,.media-actions{display:flex;align-items:center}
+.film-legend,.media-actions{justify-content:space-between;gap:12px}
 .recipe,.workshop-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
 .workshop-links{gap:10px 24px;margin-top:24px}
 .journal .workshop-links .line{margin:0}
@@ -17,21 +11,6 @@
 .fieldbook video{width:100%;display:block;aspect-ratio:16/9}
 .fieldbook figure>div{min-width:0}
 .fieldbook figure a[data-plate] img[src$="plate.jpg"]{max-height:340px}
-@media(max-width:870px){
- .journal-cover{padding:0 5% 22px}
- .journal-cover .cover-bank{position:relative;display:block;width:112%;height:auto;margin:-1% -6% -3%;aspect-ratio:2.25;mask-image:linear-gradient(0deg,transparent,#000 28%)}
- .journal-cover .journal-title h2{font-size:clamp(26px,6.1vw,42px)}
- .journal-cover .kicker{letter-spacing:.11em;font-size:10px}
- .journal-cover .play-line{gap:12px}
-}
-.play-line,#journal-pager{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.play-line span{font-size:13px;line-height:1.55;color:var(--muted)}
-.archive-away{display:none!important}
-#journal-pager{justify-content:space-between;margin-top:22px}
-.contents.interactive{margin-top:30px;gap:5px 6px;padding:11px 0}
-.contents.interactive a{color:#d1e0d8;padding:9px clamp(9px,1.07vw,17px);font-size:14px;border-radius:5px;white-space:nowrap}
-.contents.interactive a:hover{background:#234341;text-decoration:none}
-.contents.interactive a[aria-current=true]{background:#e9cd97;color:#112421;font-weight:650}
 .journal .method{background:transparent;border-block:1px solid #39524b;padding:10px 0;margin-top:18px}
 .method summary{color:var(--gold);font-size:14px}
 .method summary::after{content:'+';float:right;font-size:18px;line-height:1}
@@ -44,9 +23,7 @@
 .comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
 .comparison figcaption{font-size:13px;padding-top:6px;color:#cad8cf}
 .journal .comparison a[data-plate]:has(img):after{font-size:16px;width:23px;height:23px;top:6px;right:6px}
-.contents{flex-wrap:wrap;border-block:1px solid #d0b47444;gap:0 clamp(15px,2.6vw,44px);padding-block:7px}
-.contents a{font-size:14px;color:var(--gold);padding:6px 0}
-.contents a:hover,.film-legend a:hover,.media-actions a:hover{color:white;text-decoration:underline}
+.film-legend a:hover,.media-actions a:hover{color:white;text-decoration:underline}
 .journal-intro{font:normal clamp(19px,1.52vw,23px)/1.55 var(--book);max-width:89ch;color:#d1dbd3;margin:26px 0}
 .journal strong{color:var(--text)}
 .pipeline{margin:26px 0 0;display:grid;grid-template-columns:repeat(5,1fr);background:#102626;border-radius:6px;padding:22px 0}
@@ -147,12 +124,6 @@ body:has(#viewer[open]){overflow:hidden}
  .prose{max-width: 70ch}
 }
 @media(max-width:740px){
- .contents.interactive{margin-top:20px;column-gap:3px}
- .contents.interactive a{padding:9px 8px;font-size:13px}
- .play-line{gap:8px}
- .journal-title{gap:9px}
- .contents{column-gap:18px}
- .contents a{font-size:13px}
  .pipeline{grid-template-columns:1fr;padding:12px 16px}
  .pipeline div{grid-template-columns:30px 1fr 1.2fr;column-gap:8px;align-items:center;justify-items:start;padding-block:9px}
  .pipeline div+div{border-top:1px solid #36514d}
@@ -173,3 +144,149 @@ body:has(#viewer[open]){overflow:hidden}
 }
 @media(max-height:510px){#plate-caption{display:none}.viewer-foot,.viewer-head{padding-block:4px}.viewer-foot{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.journal a[data-plate] img{transition:none}}
+
+/* The share link opens the skill branches and a playable field test together. */
+#journal.section{padding-top:23px}
+.tree-intro,.tree-access,.edition-head,.branch-heading,.topic-line,.chapter-pager,.play-foot{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.tree-intro :is(h1,h2),.edition-head h2{font:500 clamp(32px,3.2vw,49px)/1.1 var(--title);letter-spacing:-.028em;margin:6px 0 0}
+.tree-intro :is(h1,h2){font:normal clamp(30px,2.5vw,42px)/1.05 var(--book)}
+.tree-access a{min-height:39px}
+.skill-branches,.reel,.reel-switch,.task-tree,.skill-directory,.instruction,.skill-lead,.face-story{display:grid}
+.skill-branches{grid-template-columns:repeat(4,minmax(0,1fr));margin:15px 0 0;border-block:1px solid #486157}
+.skill-branches details,.topic-menu{position:relative}
+.skill-branches summary,.task-group summary,.topic-menu summary{display:flex;align-items:center;list-style:none;font-weight:500}
+.journal summary::-webkit-details-marker{display:none}
+.skill-branches summary{gap:10px;font-size:15px;min-height:52px;padding:9px 7%}
+.skill-branches details+details summary{border-left:1px solid #385049}
+.skill-branches i,.skill-directory i{color:var(--gold);font-size:18px}
+.skill-branches summary:after,.task-group summary:after,.topic-menu summary:after{content:'+';margin-left:auto;padding-left:5px;font:20px var(--book);color:var(--gold)}
+.skill-branches [open] summary:after,.task-group[open] summary:after,.topic-menu[open] summary:after{content:'−'}
+.skill-branches [open] summary,.skill-branches summary:hover,.skill-branches a:hover,.topic-menu a:hover{color:var(--gold);background:#203932}
+.skill-branches details>div,.topic-menu>div{position:absolute;z-index:4;background:#122926;border:1px solid #486157;box-shadow:0 18px 42px #0009;min-width:100%;width:max-content;left:0;max-width:85vw;padding-block:5px}
+.skill-branches details:last-child>div,.topic-menu>div{left:auto;right:0}
+.skill-branches details a,.topic-menu a{display:block;padding:10px 18px;font-size:15px}
+.edition{padding-block:clamp(23px,2.5vw,40px)}
+.edition-head{margin-bottom:19px}
+.edition-head .btn{min-height:43px;padding-inline:18px}
+.reel,.face-story{grid-template-columns:minmax(0,1.67fr) minmax(0,1fr);align-items:center;gap:clamp(24px,3.7vw,64px)}
+#reel-player,.face-story .take>*{width:100%;aspect-ratio:16/9;display:block;object-fit:cover;background:#030c0c;border-radius:5px}
+.reel-switch{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,.7vw,12px);margin-top:10px}
+.reel-switch button{color:var(--muted);font-size:clamp(12px,.97vw,15px);line-height:1.4;padding:0 0 6px;border-bottom:2px solid transparent}
+.reel-switch img{display:block;aspect-ratio:2.1;width:100%;object-fit:cover;margin-bottom:6px;opacity:.78;border-radius:3px}
+.reel-switch button:hover,.reel-switch button[aria-pressed=true]{color:var(--gold);border-color:currentColor}
+.reel-switch button:hover img,.reel-switch button[aria-pressed=true] img{opacity:1}
+.reel-story h3,.branch-heading h3,.face-story h3,.process-title{font:normal clamp(31px,2.8vw,46px)/1.12 var(--book)}
+.reel-story .kicker{margin-bottom:9px}
+.reel-story h4{margin:20px 0 0;color:var(--gold);font:500 18px/1.2 var(--book)}
+.reel-story p,.face-story p,.skill-lead p,.instruction p,.instruction li{color:#d0dbd3;margin-top:10px;font-size:clamp(16px,1.14vw,18px)}
+.reel-story .line,.face-story .line{margin-top:18px}
+.branch-heading{margin:10px 0 22px}
+.branch-heading button{padding-block:10px}
+.task-tree,.skill-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(28px,4vw,65px)}
+.task-group{border-top:1px solid #577064}
+.task-group summary{padding-block:13px;color:var(--gold);font:normal 23px/1.3 var(--book)}
+.task-group ul{list-style:none;padding:0;margin:0 0 0 6px}
+.task-group li{position:relative;padding:6px 0 15px 23px}
+.task-group li:before,.task-group li:after{content:'';position:absolute;left:0;top:0;height:100%;border-left:1px solid #486157}
+.task-group li:after{width:16px;top:42px;height:0;border-bottom:1px solid #486157}
+.task-group li:last-child:before{height:42px}
+.task-main{display:grid;grid-template-columns:clamp(106px,10vw,145px) 1fr auto;align-items:center;gap:14px}
+.task-main img{width:100%;height:auto;object-fit:cover;aspect-ratio:16/9;border-radius:3px}
+.task-main b{display:block;font:normal clamp(21px,1.7vw,27px)/1.12 var(--book);letter-spacing:-.01em}
+.task-main small{display:block;color:var(--muted);font-size:14px;line-height:1.48;margin-top:5px}
+.task-main i,.task-main:hover,.journal article .kicker a:hover{color:var(--gold)}
+.task-links,.face-story .choices{display:flex;gap:0 15px;flex-wrap:wrap;margin-top:9px}
+.task-links a{font-size:14px;display:inline-flex;align-items:center;color:#dac294;min-height:32px}
+.task-links a:hover,.topic-line a:hover,.chapter-pager a:hover,.play-foot a:hover,.skill-lead a:hover,.skill-directory a:hover{text-decoration:underline;text-underline-offset:4px}
+.face-story{padding-block:clamp(32px,4vw,62px);border-bottom:1px solid #34534f}
+.face-story h3,.face-story .choices{margin-top:14px}
+#face-note{font-size:15px;color:var(--muted)}
+.process-title{margin-top:36px}
+.topic-line,.chapter-pager,.play-foot{font-size:15px;color:var(--gold);padding:20px 0;border-bottom:1px solid #385049}
+.topic-line span{color:var(--muted)}
+.topic-menu summary{gap:6px;min-height:36px}
+.chapter h1,.skill-lead h1,.skill-index h1{font:normal clamp(34px,3.4vw,54px)/1.12 var(--book);letter-spacing:-.025em;margin:13px 0 19px}
+.chapter .journal article{padding-top:clamp(23px,3.4vw,52px)}
+.play-foot{padding-bottom:40px;border:0}
+.skill-index,.skill-page{padding-bottom:54px}
+.skill-index{padding-top:30px}
+.skill-directory{margin-top:38px}
+.skill-directory h2,.instruction h2{display:flex;align-items:center;gap:12px;font-size:clamp(28px,2vw,34px)}
+.skill-directory a{color:var(--gold);display:flex;justify-content:space-between;gap:16px;padding-block:10px;border-top:1px solid var(--line)}
+.skill-directory a:after{content:'→'}
+.skill-lead,.instruction{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,5vw,80px);padding-block:36px}
+.skill-lead{align-items:center;border-bottom:1px solid #385049}
+.skill-lead p{font:normal clamp(19px,1.75vw,26px)/1.5 var(--book)}
+.skill-lead a{color:var(--gold);font-size:15px}
+.skill-lead img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;margin-bottom:10px}
+.instruction{overflow-wrap:anywhere}
+.instruction ol{padding-left:23px}
+.instruction li{padding:0 0 8px 10px}
+.instruction li::marker,.instruction code{color:var(--gold)}
+.instruction code{font-size:.9em}
+.instruction aside p+h2{margin-top:25px}
+.skill-files{display:grid;justify-items:start;gap:12px;padding-top:22px;margin-top:23px;border-top:1px solid #385049}
+@media(max-width:1050px){
+ .skill-branches summary{padding-inline:10px;gap:7px;font-size:14px}
+ .reel{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}
+ .reel-switch{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .reel-switch button{font-size:13px}
+ .reel-switch img{aspect-ratio:2.5}
+ .task-tree{gap:20px}
+ .task-main{gap:10px;grid-template-columns:100px 1fr}
+ .task-main i{display:none}
+}
+@media(max-width:870px){
+ .reel,.face-story,.skill-lead,.instruction{grid-template-columns:1fr;gap:22px}
+ .reel-switch{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .reel-switch img{aspect-ratio:1.8}
+ .skill-branches{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .skill-branches details:nth-child(odd) summary{border-left:none}
+ .skill-branches details:nth-child(n+3){border-top:1px solid #385049}
+ .skill-branches details:nth-child(even)>div{right:0;left:auto}
+ .skill-branches summary{min-height:45px}
+ .topic-line span{display:none}
+ .task-tree{grid-template-columns:1fr}
+ .task-main{grid-template-columns:clamp(112px,24vw,158px) 1fr auto}
+ .task-main i{display:block}
+ .edition-head .btn{font-size:13px;min-height:38px;padding-inline:10px}
+}
+@media(max-width:650px){
+ #journal.section{padding-top:12px}
+ .tree-intro,.edition-head{gap:7px}
+ .tree-intro :is(h1,h2){font-size:clamp(25px,7vw,30px)}
+ .tree-access{width:100%;gap:3px 12px}
+ .tree-access .line{font-size:13px;gap:5px;min-height:34px}
+ .tree-intro .kicker,.edition-head .kicker{font-size:10px;letter-spacing:.11em}
+ .skill-branches{margin-top:5px}
+ .skill-branches summary{font-size:13px;padding-inline:5px;gap:6px}
+ .skill-branches i{font-size:14px}
+ .skill-branches summary:after{padding:0}
+ .edition-head h2{font-size:clamp(24px,6.5vw,34px)}
+ .edition-head .btn{font-size:13px;padding:0;min-height:29px;background:transparent;border:none;color:var(--gold)}
+ .edition-head{margin-bottom:10px}
+ .reel-switch{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .reel-switch img{aspect-ratio:2.6}
+ .reel-story h3,.branch-heading h3,.face-story h3{font-size:28px}
+ .reel-story h4{margin-top:12px}
+ .reel-story .line{margin-top:12px}
+ .branch-heading{margin-top:20px}
+ .task-main{grid-template-columns:29% 1fr}
+ .task-main i{display:none}
+ .task-main small{font-size:13px}
+ .task-group li{padding-left:14px}
+ .task-group li:after{width:10px}
+ .task-links{gap:0 12px}
+ .task-links a{font-size:13px;min-height:37px}
+ .topic-line,.chapter-pager,.play-foot{font-size:14px;gap:12px;padding-block:13px}
+ .skill-directory{grid-template-columns:1fr}
+ .skill-lead,.instruction{padding-block:23px}
+ .face-story .choices{gap:1px}
+}
+@media(max-width:390px){
+ .tree-access .line{font-size:12px}
+ .tree-access i[data-i=external],.skill-branches i{display:none}
+ .tree-access{gap:2px}
+ .skill-branches summary{font-size:12px}
+ .reel-switch button{font-size:12px}
+}

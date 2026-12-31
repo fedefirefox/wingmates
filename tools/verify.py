@@ -19,7 +19,8 @@ def main():
         if args.stage and rows[0][1] != args.stage:
             parser.error('Unexpected stage for '+args.build+': '+rows[0][1])
         print('Journal:',args.build,rows[0][1])
-    for name, text in outputs().items():
+    generated=outputs()
+    for name, text in generated.items():
         assert (SITE/name).read_text(encoding="utf8")==text, "Run tools/build.py"
     tree=read(SITE/'tree.json')
     historical=re.compile(r"(?i)\b(?:Wings of Alaga[eë]sia|build [0-9]+|the (?:old|older|new|newer) (?:face|head|body|model|style)|in our trial)\b")
@@ -36,10 +37,27 @@ def main():
         if isinstance(src,dict): src=src['path']
         assert entry['name']=='wingmates' and (ROOT/src).resolve()==PLUGIN
         assert entry.get('version',tree['version'])==tree['version']
-    page=(SITE/'index.html').read_text(encoding='utf8')
-    for url in re.findall(r'(?:src|href)="([^"]+)"',page):
-        if url.startswith('#'): assert 'id="'+url[1:]+'"' in page,url
-        elif not url.startswith('https://'): assert (SITE/url).is_file(),url
+    pages={(SITE/name).resolve():html for name,html in generated.items() if name.endswith('.html')}
+    assert set(pages)=={p.resolve() for p in SITE.rglob('*.html')}, 'Check for stale pages'
+    page=generated['index.html']
+    tool_ids={Path(t['name']).stem for t in tree['tools']}
+    for path, html in pages.items():
+        ids=re.findall(r'\sid="([^"]+)"',html)
+        assert len(set(ids))==len(ids),(path,[x for x in set(ids) if ids.count(x)>1])
+        assert set(re.findall('data-tool="([^"]+)"',html)) <= tool_ids, path
+        assert set(re.findall('data-skill="([^"]+)"',html)) <= set(tree['skills']), path
+        for url in re.findall(r'\s(?:src|href|poster|data-clip)="([^"]+)"',html):
+            if url.startswith('https://'): continue
+            name, marker, fragment=url.partition('#')
+            dest=(path.parent/name).resolve() if name else path
+            assert dest.is_relative_to(SITE) and dest.is_file(),(path,url)
+            if marker:
+                assert 'id="'+fragment+'"' in pages[dest],(path,url)
+    for _,poster,clip,route,*_ in read(ROOT/'editorial/showcase.json'):
+        assert (SITE/'assets/journal'/poster).is_file() and (SITE/'assets/journal'/(clip+'.mp4')).is_file()
+        assert 'journal/'+route+'/index.html' in generated
+    assert all('skills/'+skill+'/index.html' in generated for skill in tree['skills'])
+    print(len(pages),'linked pages checked')
     for path in re.findall(r'\]\(([^)]+)\)',(ROOT/'README.md').read_text(encoding='utf8')):
         if not path.startswith("https://"):
             target, marker, fragment = path.partition('#')
@@ -53,8 +71,8 @@ def main():
     shots={"city","duel","flight","portrait","sunrise","voice"}
     assert {p.stem for p in (SITE/'assets').glob('*.webp')}==shots
     stills={'saphira','glaedr','shruikan','parry','eragon','arya','durza','water','ceris','library'}
-    clips=stills-{'saphira'}|{'flight','turn'}
-    plates=stills|{'early-legs','new-legs','early-durza'}
+    clips=stills-{'saphira'}|{'flight','turn','bow'}
+    plates=stills|{'early-legs','new-legs','early-durza','home','inn','bank','bow'}
     plates.update(f'{view}-{frame}' for view in ('early','revised','full') for frame in (168,175,222))
     gallery={'assets/journal/'+stem+'.webp' for stem in plates}|{'assets/journal/'+stem+'.mp4' for stem in clips}
     studies={'airborne','cathedral','cavern','daylight','dive','expressions','eyes','fire',
@@ -62,8 +80,6 @@ def main():
     gallery.update('assets/journal/'+name+'.jpg' for name in studies)
     gallery.update('assets/journal/'+name+'.jpg' for name in
                    ('body','claw','plate','door','collar','groom','outfit','smoke','bridge'))
-    assert set(re.findall('data-tool="([^"]+)"',page)) <= {Path(t['name']).stem for t in tree['tools']}
-    assert set(re.findall('data-skill="([^"]+)"',page)) <= set(tree['skills'])
     assert set(re.findall(r'assets/journal/[a-z0-9.-]+',page))==gallery, 'Check journal links'
     assert {p.relative_to(SITE).as_posix() for p in (SITE/'assets/journal').iterdir()}==gallery
     assert 'sunrise.webp' in page and 'In-game capture' in page
@@ -99,6 +115,8 @@ def main():
     published=set(files)
     assert {'docs/'+name for name in gallery}<=published
     assert {'docs/journal.js','docs/journal.css'}<=published
+    assert {'docs/'+path for path in generated} <= published
+    assert {p.relative_to(ROOT).as_posix() for p in (ROOT/'editorial').rglob('*.html')} <= published
     for item in tree['tools']:
         assert item['file'] in published and item['name'] in (ROOT/'TOOLKIT.md').read_text(encoding='utf8'), item
     for p in (PLUGIN/'skills').rglob('*'):
@@ -107,7 +125,8 @@ def main():
     print(len(tree['tools']),'portable tools')
     print(len(files)-1,"files,",total,"bytes,",len(tree["skills"]),"skills,",len(read(ROOT/'editorial/journal.json')),"journal entries")
     if args.live:
-        for name in ('index.html','content.js','tree.json','app.js','site.css','journal.js','journal.css'):
+        for name in ('index.html','content.js','tree.json','app.js','site.css','journal.js','journal.css',
+                     'journal/index.html','journal/flight/index.html','journal/workshop/index.html','skills/index.html','skills/flight/index.html'):
             local=(SITE/name).read_bytes().replace(b'\r\n',b'\n')
             with urlopen('https://fedefirefox.github.io/wingmates/'+name,timeout=20) as response:
                 deployed=response.read().replace(b'\r\n',b'\n')

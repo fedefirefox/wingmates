@@ -38,6 +38,14 @@
 !/docs/
 !/docs/.nojekyll
 !/docs/index.html
+!/docs/journal/
+!/docs/journal/index.html
+!/docs/journal/*/
+!/docs/journal/*/index.html
+!/docs/skills/
+!/docs/skills/index.html
+!/docs/skills/*/
+!/docs/skills/*/index.html
 !/docs/site.css
 !/docs/journal.css
 !/docs/journal.js
@@ -121,4 +129,7 @@
 !/tools/build.py
 !/tools/verify.py
 !/editorial/
+!/editorial/index.html
+!/editorial/journal/
+!/editorial/journal/*.html
 !/editorial/*.json

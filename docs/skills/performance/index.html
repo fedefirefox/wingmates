@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081718">
+  <meta name="description" content="Where is the frame time going?">
+  <title>Performance · WingMates</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+  <link rel="preload" href="../../assets/Cinzel.ttf" as="font" type="font/ttf" crossorigin>
+  <meta property="og:title" content="Performance · WingMates">
+  <meta property="og:description" content="Where is the frame time going?">
+  <meta property="og:image" content="https://fedefirefox.github.io/wingmates/assets/journal/water.webp">
+  <meta property="og:url" content="https://fedefirefox.github.io/wingmates/skills/performance/">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../../journal.css">
+  <script defer src="../../content.js"></script>
+  <script defer src="../../app.js"></script>
+  <script defer src="../../journal.js"></script>
+  <link rel="canonical" href="https://fedefirefox.github.io/wingmates/skills/performance/">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="../../index.html#top"><img src="../../assets/mark.svg" width="48" height="48" alt="">WingMates</a>
+    <button class="menubtn" aria-expanded="false" aria-controls="navlinks" aria-label="Toggle navigation"><i data-i="menu"></i></button>
+    <nav id="navlinks" aria-label="Main">
+      <a href="../../index.html#skills">Skill tree</a><a href="../../index.html#toolkit">Code library</a><a href="../../index.html#workflow">Workflow</a><a href="../../index.html#journal">Game journal</a><a href="../../index.html#install">Install</a><a class="channel" href="https://www.youtube.com/@fedephysics8100"><i data-i="play"></i>YouTube</a>
+    </nav>
+    <a class="github btn" href="https://github.com/fedefirefox/wingmates"><i data-i="github"></i> GitHub <i data-i="external"></i></a>
+  </div>
+</header>
+<main class="skill-page wrap" id="main"><div class="topic-line"><a href="../index.html">← All 21 skills</a><a href="../../journal/index.html">Game journal →</a></div><div class="skill-lead"><div><div class="kicker">Performance</div><h1>Where is the frame time going?</h1><p>A faster run can finish its first thousand frames before it reaches the busy street. Pair the same camera views at the same internal resolution, even if the screen size never changes. Check time on the CPU and GPU, memory use and storage separately.</p></div><a href="../../journal/land-water/index.html"><img src="../../assets/journal/water.webp" alt="">Open the land and water study →</a></div><div class="instruction"><div><h2>Working method</h2><ol><li>Keep camera, scene, weather, preset and resolution fixed. Warm caches, record frame times and distinguish game thread, render thread, GPU and recording stalls. Compare median and slow frames with and without capture.</li><li>Toggle one suspect pass in a duplicate run. Check screen percentage, streaming, hair lighting, reflection captures and fill rate separately. Preserve the original preset. Reject a faster variant that loses the defining detail at the target distance.</li><li>Log RAM, VRAM, allocated and used page file, and minimum free storage throughout. Capture can grow the page file faster than the recorded files. Do not delete or disable the page file. Split large jobs and stop your own process at the agreed floor.</li><li>Verify the same travel route in an independent package. Report hardware, sample count, timing distribution, visual differences and rollback.</li></ol></div><aside><h2>What to check</h2><p>Compare the full trip and the shared views. Look at slow frames when a face enters or leaves the shot. Repeat with recording off.</p><h2>Run a check</h2><div class="recipe"><button data-tool="profile_summary">profile_summary.py</button><button data-tool="paired_frames">paired_frames.py</button></div><div class="skill-files"><a class="line" href="https://github.com/fedefirefox/wingmates/blob/main/plugins/wingmates/skills/performance/SKILL.md">Read SKILL.md on GitHub ↗</a></div></aside></div></main><footer><div class="wrap">
+  <a class="wordmark" href="#top"><img width="34" height="34" src="../../assets/mark.svg" alt="">WingMates</a>
+  <p>Wings of Alagaësia is an unofficial fan project inspired by Christopher Paolini’s Inheritance Cycle. No affiliation or endorsement implied. <a href="../../assets/OFL.txt">Cinzel license</a></p>
+  <a class="line" href="#top">Back to top ↑</a>
+</div></footer>
+<dialog aria-labelledby="dialogtitle" id="lesson">
+  <div class="sheet">
+    <button aria-label="Close lesson" class="close"><i data-i="x"></i></button>
+    <div class="kicker" id="lessonbranch"></div>
+    <h2 id="dialogtitle"></h2>
+    <p id="story"></p>
+    <div class="proof"><strong>What to check</strong><p id="check"></p></div>
+    <div id="resources"></div>
+    <div class="dialoglinks"><a id="readskill" class="line">Open SKILL.md <i data-i="external"></i></a><button class="line" id="next">Next skill <i data-i="arrow"></i></button></div>
+  </div>
+</dialog>
+<dialog id="viewer" aria-labelledby="plate-title">
+  <div class="viewer-head"><span id="plate-count"></span><h2 id="plate-title" aria-live="polite"></h2>
+    <button id="plate-close" aria-label="Close image" autofocus><i data-i="x"></i></button>
+  </div>
+  <div id="glass" tabindex="0" role="group" aria-label="Zoomable image. Tap to zoom, drag to pan, or use plus and minus.">
+    <img id="plate-image" alt="" draggable="false">
+  </div>
+  <div class="viewer-foot">
+    <div class="viewer-controls">
+      <button id="plate-prev" aria-label="Previous image">←</button>
+      <button id="plate-less" aria-label="Zoom out">−</button>
+      <button id="plate-reset" aria-label="Fit image to screen">100%</button>
+      <button id="plate-more" aria-label="Zoom in">+</button>
+      <button id="plate-next" aria-label="Next image">→</button>
+    </div>
+    <div id="plate-compare" role="group" aria-label="Compare at the same zoom" hidden>
+      <button>Early</button><button>Revised</button><button>Full</button>
+    </div>
+    <p id="plate-caption"></p>
+  </div>
+</dialog>
+</body>
+</html>

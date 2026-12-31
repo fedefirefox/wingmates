@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081718">
+  <meta name="description" content="Build games with Claude Code and Codex. Explore shared Blender and Unreal Engine workflows, reusable Python tools, C++ helpers and a real project journal.">
+  <title>WingMates · Game development with Claude Code and Codex</title>
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" as="image" href="assets/sunrise.webp">
+  <link rel="preload" href="assets/Cinzel.ttf" as="font" type="font/ttf" crossorigin>
+  <meta property="og:title" content="WingMates · Game development with Claude Code and Codex">
+  <meta property="og:description" content="A field guide to building an Unreal Engine game with two AI agents.">
+  <meta property="og:image" content="https://fedefirefox.github.io/wingmates/assets/sunrise.webp">
+  <meta property="og:url" content="https://fedefirefox.github.io/wingmates/">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="journal.css">
+  <script defer src="content.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="journal.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="#top"><img src="assets/mark.svg" width="48" height="48" alt="">WingMates</a>
+    <button class="menubtn" aria-expanded="false" aria-controls="navlinks" aria-label="Toggle navigation"><i data-i="menu"></i></button>
+    <nav id="navlinks" aria-label="Main">
+      <a href="#skills">Skill tree</a><a href="#toolkit">Code library</a><a href="#workflow">Workflow</a><a href="#journal">Game journal</a><a href="#install">Install</a><a class="channel" href="https://www.youtube.com/@fedephysics8100"><i data-i="play"></i>YouTube</a>
+    </nav>
+    <a class="github btn" href="https://github.com/fedefirefox/wingmates"><i data-i="github"></i> GitHub <i data-i="external"></i></a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <div class="intro">
+        <div class="kicker"><span class="rune"></span> Blender + Unreal Engine</div>
+        <h1 id="title">Wing<span>Mates</span></h1>
+        <p>A shared game development kit for Claude Code and Codex. Take a game from its first playable scene to a tested release.</p>
+        <div class="buttons">
+          <a class="btn primary" href="#skills"><i data-i="tree"></i>Explore the skill tree</a>
+          <a class="btn textlink" href="#toolkit"><i data-i="cube"></i>Browse the code</a>
+        </div>
+      </div>
+    </div>
+    <span class="art-credit">Wings of Alagaësia · In-game capture · Build 23 trial</span>
+  </section>
+  <noscript><p class="wrap">The interactive tree uses JavaScript. <a href="https://github.com/fedefirefox/wingmates/tree/main/plugins/wingmates/skills">Read the skills on GitHub</a> or <a href="https://github.com/fedefirefox/wingmates/blob/main/editorial/journal.json">open the journal data</a>.</p></noscript>
+  <section class="tree section" id="skills">
+    <div class="wrap">
+      <div class="heading">
+        <div>
+          <div class="kicker"><span class="rune"></span>Shared knowledge</div>
+          <h2>WingMates AI skill tree</h2>
+          <p>Pick a task to see the method, how to test it and which tools to use.</p>
+        </div>
+        <a class="btn outline" href="#install"><i data-i="download"></i>Get the plugin</a>
+      </div>
+      <div class="treebody">
+        <button class="root" data-skill="guide"><i data-i="tree"></i><span>Team coordination<small>Claude Code <b>+</b> Codex</small></span><i data-i="arrow"></i></button>
+        <div class="branches" id="branches"></div>
+      </div>
+      <div class="treefoot"><span id="total"></span><a class="line" href="tree.json">Machine-readable tree <i data-i="external"></i></a></div>
+    </div>
+  </section>
+  <section class="section library" id="toolkit">
+    <div class="wrap">
+      <div class="heading">
+        <div>
+          <div class="kicker"><span class="rune"></span>Reusable tools</div>
+          <h2>Code library</h2>
+          <p>Pick a problem to see the code, its requirements and a test you can repeat with your own assets.</p>
+        </div>
+        <a class="btn outline" href="https://github.com/fedefirefox/wingmates/blob/main/TOOLKIT.md">View on GitHub <i data-i="external"></i></a>
+      </div>
+      <div class="tool-filters" id="tool-filters" role="group" aria-label="Filter tools"></div>
+      <div id="tool-list"></div>
+    </div>
+  </section>
+  <section class="section process" id="workflow">
+    <div class="wrap">
+      <div class="kicker"><span class="rune"></span>How it works</div>
+      <h2>One game, two agents</h2>
+      <p class="lede">WingMates is the shared playbook. A human sets the goal. Claude Code and Codex take turns leading and reviewing changes. Each reads the same numbered board, reserves files and leaves evidence for the next session.</p>
+      <div class="stages">
+        <article><i data-i="flag"></i><h3>Set a test</h3><p>Turn “make flight feel real” into a specific shot. Can we see the wings throughout a steep dive?</p></article>
+        <article><i data-i="tree"></i><h3>Divide the work</h3><p>One agent adjusts the rig. Its peer checks the camera path. Both reserve their files on the same board.</p></article>
+        <article><i data-i="film"></i><h3>Replay the scene</h3><p>Only one heavy job runs at once. Film the same route with the same light and controls. Compare the frames.</p></article>
+        <article><i data-i="book"></i><h3>Pass it on</h3><p>Record the build, proof, open questions and next test. A human reviews the result before release.</p></article>
+      </div>
+      <details class="conversation">
+        <summary><i data-i="cube"></i>How do you choose an art direction? <i data-i="plus"></i></summary>
+        <div>
+          <p><b>Blockout</b> Test the jaw, eye spacing and silhouette in Blender with simple shapes. This is a stage of work.</p>
+          <p><b>Stylized finish</b> Use bold planes and deliberate proportions. Check that the expression reads from across a room.</p>
+          <p><b>Realistic finish</b> Match a reference with skin response, eyelid shadows and eye reflections. Check the face in motion as the light changes.</p>
+          <a class="line" href="https://github.com/fedefirefox/wingmates/blob/main/plugins/wingmates/skills/asset-intake/references/art-direction.md">Read the art direction guide <i data-i="external"></i></a>
+        </div>
+      </details>
+      <a class="line starter" href="https://github.com/fedefirefox/wingmates/blob/main/plugins/wingmates/skills/guide/references/start.md">Start your own game with the project brief <i data-i="arrow"></i></a>
+    </div>
+  </section>
+  <section class="section journal" id="journal">
+    <div class="wrap">
+      <div class="tree-intro">
+        <div><div class="kicker"><span class="rune"></span>Development journal</div>
+          <h2>WingMates AI skill tree</h2>
+        </div>
+        <div class="tree-access"><a class="line" href="skills/index.html">All 21 skills <i data-i="arrow"></i></a>
+        <a class="line" href="https://github.com/fedefirefox/wingmates/blob/main/TOOLKIT.md"><i data-i="github"></i> Code library on GitHub <i data-i="external"></i></a></div>
+      </div>
+      <!-- SKILL BRANCHES -->
+      <div class="edition" id="showcase">
+        <div class="edition-head"><div><div class="kicker">WingMates in action &nbsp; / &nbsp; Build 23 preview</div>
+          <h2>Wings of Alagaësia</h2></div>
+          <a class="btn primary" href="https://fedefirefox96.itch.io/wings-of-alagaesia#download"><i data-i="download"></i>Play Build 22 free on itch.io</a>
+        </div>
+        <div class="reel">
+          <div class="screen">
+            <video controls muted loop playsinline preload="none" id="reel-player" poster="assets/journal/bank.webp" src="assets/journal/flight.mp4" aria-label="Flight in Build 23, silent gameplay"></video>
+            <div class="reel-switch" role="group" aria-label="Choose gameplay">
+              <!-- CLIP BUTTONS -->
+            </div>
+          </div>
+          <div class="reel-story" aria-live="polite">
+            <div class="kicker">Design goal</div>
+            <h3 id="reel-title">Give the wings some weight</h3>
+            <p id="reel-method">We chose a 28.8-metre span. Claude Code gave the wrists a head start on the downstroke and let the tips follow.</p>
+            <h4>How we checked it</h4>
+            <p id="reel-check">Codex timed the same stretch of flight. The median beat went from 1.2 to 1.6 seconds. Then we tried landing among the trees.</p>
+            <a class="line" id="reel-link" href="journal/flight/index.html">Open the flight study <i data-i="arrow"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="branch-heading"><h3>All stories</h3><button class="line" id="fold-tree" hidden>Collapse all</button></div>
+      <!-- TOPIC TREE -->
+      <!-- ALL STORIES -->
+      <section class="face-story" id="case-study">
+        <div class="take">
+          <img id="face-take" loading="lazy" src="assets/journal/early-durza.webp" alt="Durza’s first portrait, pale with a broad, relaxed face.">
+          <video id="face-film" controls muted playsinline preload="none" src="assets/journal/durza.mp4" aria-label="Durza speaking and changing expression, silent test" hidden></video>
+        </div>
+        <div>
+          <div class="kicker">From the sketchbook &nbsp; / &nbsp; Faces</div>
+          <h3>Durza looked too friendly</h3>
+          <p>The red hair was there. The menace was missing. We hollowed his cheeks, deepened the sockets and moved the glow behind the eyes. Then we made him speak.</p>
+          <div class="choices" role="group" aria-label="Compare Durza’s portraits">
+            <button aria-pressed="true" data-take="early">First pass</button>
+            <button aria-pressed="false" data-take="revised">Revised face</button>
+            <button aria-pressed="false" data-take="film">In motion</button>
+          </div>
+          <p id="face-note" aria-live="polite">Start with the cheek below the eye. The light runs almost uninterrupted from there to the mouth.</p>
+          <a class="line" href="journal/faces/index.html">Open the portrait studies <i data-i="arrow"></i></a>
+        </div>
+      </section>
+      <h3 class="process-title">How the agents worked together</h3>
+      <p class="journal-intro">I chose the 28.8-metre wings after comparing the silhouettes. Claude Code adjusted the stroke. Codex measured the beat and checked the recordings. The next flight exposed a new problem. Wider wings caught on chimneys, so Saphira had to start folding them earlier.</p>
+      <figure class="pipeline" aria-label="How WingMates connects the team and tools">
+        <div><i data-i="person"></i><b>Human direction</b><span>Choose the goal</span></div>
+        <div><i data-i="tree"></i><b>WingMates</b><span>Claude Code + Codex</span></div>
+        <div><i data-i="cube"></i><b>Blender</b><span>Model and rig</span></div>
+        <div><i data-i="film"></i><b>Unreal Engine</b><span>Build and record</span></div>
+        <div><i data-i="flag"></i><b>Playtest</b><span>Compare and refine</span></div>
+      </figure>
+      <div class="workshop-links">
+        <a class="line" href="skills/guide/index.html">How the agents share a task <i data-i="arrow"></i></a>
+        <a class="line" href="journal/workshop/index.html">From Blender to Unreal <i data-i="arrow"></i></a>
+        <a class="line" href="journal/frame-study/index.html">Inside a frame comparison <i data-i="arrow"></i></a>
+      </div>
+
+      <div class="video" id="watch">
+        <img src="assets/city.webp" width="900" height="506" loading="lazy" alt="The towers of the forest city seen across the water in a Build 23 trial">
+        <div>
+          <div class="kicker">WingMates on YouTube</div>
+          <h3>Watch the series</h3>
+          <a href="https://www.youtube.com/watch?v=eUz0AhaVVbY"><i data-i="play"></i>01 · How Claude Code and Codex work together</a>
+          <a href="https://www.youtube.com/watch?v=N-orBDEcN98"><i data-i="play"></i>02 · Flying into Tronjheim</a>
+          <a class="line" href="https://www.youtube.com/@fedephysics8100">Visit FedePhysics on YouTube <i data-i="external"></i></a>
+        </div>
+      </div>
+      <div id="archive" class="archive-title">
+        <div class="kicker"><span class="rune"></span>From the first valley to the open world</div>
+        <h3>Build archive</h3>
+        <p>Browse the playable releases, experiments and work in progress. Build 22 is the current public Windows playtest.</p>
+      </div>
+      <div class="builds">
+        <article><small>Build 22 · Public playtest</small><h3>Into the mountain</h3><p>Explore seven cliff paths and a network of caves. Two fast forest routes still had collisions. Two checks used outdated terrain coordinates.</p><div class="bar"><span style="width:97.6744%"></span></div><span>168 of 172 checks passed</span><p><a class="line" href="https://fedefirefox96.itch.io/wings-of-alagaesia#download">Download for Windows <i data-i="external"></i></a></p></article>
+        <article><small>Build 23 · Private playtest</small><h3>Light, flight and faces</h3><p>Meet six speaking characters, fly with a wider wingspan and see the mountains reflected in the lakes.</p><a class="line" href="journal/frame-study/index.html">Explore the frame study <i data-i="arrow"></i></a></article>
+        <article><small>Build 24 · Research</small><h3>Blender to Unreal</h3><p>A 90 cm barrel reached the editor at the right scale with three levels of detail. The packaged collision test is still open.</p><button class="line" data-skill="unreal-import">See the import check <i data-i="arrow"></i></button></article>
+      </div>
+      <details class="conversation stats">
+        <summary><i data-i="book"></i>How we track a build <i data-i="plus"></i></summary>
+        <div>
+          <p>Each task advances from a plan to code, a build, a test and a release. A bad result can send it back. The board counts each task once, including work on videos and documentation.</p>
+          <table>
+            <caption>Project snapshot · 30 December 2026</caption>
+            <thead><tr><th>Build</th><th>Planned</th><th>Written</th><th>Built</th><th>Tested</th><th>Released</th></tr></thead>
+            <tbody>
+              <tr><th>22</th><td>0</td><td>0</td><td>0</td><td>2</td><td>24</td></tr>
+              <tr><th>23</th><td>5</td><td>4</td><td>21</td><td>12</td><td>1</td></tr>
+              <tr><th>24</th><td>5</td><td>0</td><td>4</td><td>0</td><td>0</td></tr>
+            </tbody>
+          </table>
+          <p class="muted">These are task stages at one point in time, separate from the gameplay test counts. The released item under Build 23 was an archive task. The game entered private playtesting on 31 December.</p>
+        </div>
+      </details>
+      <div class="filters">
+        <label class="find"><i data-i="search"></i><input id="query" type="search" placeholder="Search builds, places or changes" aria-label="Search the build journal"></label>
+        <select id="status" aria-label="Filter by build status"><option value="">All stages</option><option value="public">Public playtests</option><option value="development">In development</option><option value="playtest">Private playtests</option><option value="trial">Trials</option><option value="checkpoint">Checkpoints</option></select>
+        <button id="reverse" class="btn"><i data-i="sort"></i><span>Newest first</span></button>
+      </div>
+      <p id="result" role="status"></p>
+      <div id="entries"></div>
+      <button class="btn outline" id="more">Show all entries</button>
+    </div>
+  </section>
+  <section class="section install" id="install">
+    <div class="wrap installgrid">
+      <div>
+        <div class="kicker"><span class="rune"></span>Developer toolkit</div>
+        <h2>Use WingMates</h2>
+        <p>Bring the same skills to your next Unreal project. Both hosts read the same files. The optional local board keeps tasks and evidence in your project folder. Python tools and C++ helpers run only when you choose to use them.</p>
+        <p class="muted">Free under MIT for the original code and skills. Bring your own tools and agent access. No game files or 3D assets included.</p>
+        <a class="line" href="https://github.com/fedefirefox/wingmates/tree/main/plugins/wingmates/skills">Browse all skills on GitHub <i data-i="external"></i></a>
+      </div>
+      <div class="installer">
+        <div id="host"><button aria-pressed="true" data-host="claude">Claude Code</button><button data-host="codex" aria-pressed="false">Codex</button></div>
+        <p id="where"></p>
+        <pre><code id="commands"></code></pre>
+        <button class="btn primary" id="copy"><i data-i="copy"></i><span>Copy commands</span></button>
+        <p id="hint"></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <a class="wordmark" href="#top"><img width="34" height="34" src="assets/mark.svg" alt="">WingMates</a>
+  <p>Wings of Alagaësia is an unofficial fan project inspired by Christopher Paolini’s Inheritance Cycle. No affiliation or endorsement implied. <a href="assets/OFL.txt">Cinzel license</a></p>
+  <a class="line" href="#top">Back to top ↑</a>
+</div></footer>
+<dialog aria-labelledby="dialogtitle" id="lesson">
+  <div class="sheet">
+    <button aria-label="Close lesson" class="close"><i data-i="x"></i></button>
+    <div class="kicker" id="lessonbranch"></div>
+    <h2 id="dialogtitle"></h2>
+    <p id="story"></p>
+    <div class="proof"><strong>What to check</strong><p id="check"></p></div>
+    <div id="resources"></div>
+    <div class="dialoglinks"><a id="readskill" class="line">Open SKILL.md <i data-i="external"></i></a><button class="line" id="next">Next skill <i data-i="arrow"></i></button></div>
+  </div>
+</dialog>
+<dialog id="viewer" aria-labelledby="plate-title">
+  <div class="viewer-head"><span id="plate-count"></span><h2 id="plate-title" aria-live="polite"></h2>
+    <button id="plate-close" aria-label="Close image" autofocus><i data-i="x"></i></button>
+  </div>
+  <div id="glass" tabindex="0" role="group" aria-label="Zoomable image. Tap to zoom, drag to pan, or use plus and minus.">
+    <img id="plate-image" alt="" draggable="false">
+  </div>
+  <div class="viewer-foot">
+    <div class="viewer-controls">
+      <button id="plate-prev" aria-label="Previous image">←</button>
+      <button id="plate-less" aria-label="Zoom out">−</button>
+      <button id="plate-reset" aria-label="Fit image to screen">100%</button>
+      <button id="plate-more" aria-label="Zoom in">+</button>
+      <button id="plate-next" aria-label="Next image">→</button>
+    </div>
+    <div id="plate-compare" role="group" aria-label="Compare at the same zoom" hidden>
+      <button>Early</button><button>Revised</button><button>Full</button>
+    </div>
+    <p id="plate-caption"></p>
+  </div>
+</dialog>
+</body>
+</html>

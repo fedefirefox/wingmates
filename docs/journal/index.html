@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081718">
+  <meta name="description" content="Fly over the Beors, cross swords with Brom and see how Claude Code and Codex tested Build 23.">
+  <title>Wings of Alagaësia · WingMates development journal</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="preload" href="../assets/Cinzel.ttf" as="font" type="font/ttf" crossorigin>
+  <meta property="og:title" content="Wings of Alagaësia · WingMates development journal">
+  <meta property="og:description" content="Fly over the Beors, cross swords with Brom and see how Claude Code and Codex tested Build 23.">
+  <meta property="og:image" content="https://fedefirefox.github.io/wingmates/assets/journal/bank.webp">
+  <meta property="og:url" content="https://fedefirefox.github.io/wingmates/journal/">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../journal.css">
+  <script defer src="../content.js"></script>
+  <script defer src="../app.js"></script>
+  <script defer src="../journal.js"></script>
+  <link rel="canonical" href="https://fedefirefox.github.io/wingmates/journal/">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="../index.html#top"><img src="../assets/mark.svg" width="48" height="48" alt="">WingMates</a>
+    <button class="menubtn" aria-expanded="false" aria-controls="navlinks" aria-label="Toggle navigation"><i data-i="menu"></i></button>
+    <nav id="navlinks" aria-label="Main">
+      <a href="../index.html#skills">Skill tree</a><a href="../index.html#toolkit">Code library</a><a href="../index.html#workflow">Workflow</a><a href="#journal">Game journal</a><a href="../index.html#install">Install</a><a class="channel" href="https://www.youtube.com/@fedephysics8100"><i data-i="play"></i>YouTube</a>
+    </nav>
+    <a class="github btn" href="https://github.com/fedefirefox/wingmates"><i data-i="github"></i> GitHub <i data-i="external"></i></a>
+  </div>
+</header>
+<main id="main"><section class="section journal" id="journal">
+    <div class="wrap">
+      <div class="tree-intro">
+        <div><div class="kicker"><span class="rune"></span>Development journal</div>
+          <h1>WingMates AI skill tree</h1>
+        </div>
+        <div class="tree-access"><a class="line" href="../skills/index.html">All 21 skills <i data-i="arrow"></i></a>
+        <a class="line" href="https://github.com/fedefirefox/wingmates/blob/main/TOOLKIT.md"><i data-i="github"></i> Code library on GitHub <i data-i="external"></i></a></div>
+      </div>
+      <div class="skill-branches">
+      <details><summary><i data-i="cube"></i>Blender &amp; assets</summary><div><a href="../skills/asset-intake/index.html">Asset selection</a><a href="../skills/blender-export/index.html">Blender export</a><a href="../skills/unreal-import/index.html">Unreal import</a><a href="../skills/materials/index.html">Materials &amp; textures</a><a href="../skills/retarget/index.html">Animation retargeting</a></div></details>
+      <details><summary><i data-i="person"></i>Characters</summary><div><a href="../skills/faces-hair/index.html">Faces &amp; hair</a><a href="../skills/clothing/index.html">Clothing &amp; equipment</a><a href="../skills/locomotion/index.html">Character movement</a><a href="../skills/combat/index.html">Combat animation</a><a href="../skills/voice/index.html">Voice &amp; expression</a></div></details>
+      <details><summary><i data-i="mountain"></i>World building</summary><div><a href="../skills/terrain-water/index.html">Terrain &amp; water</a><a href="../skills/cities/index.html">Settlements &amp; crowds</a><a href="../skills/tunnels/index.html">Interior transitions</a><a href="../skills/lighting/index.html">Lighting &amp; exposure</a><a href="../skills/effects/index.html">Visual effects</a></div></details>
+      <details><summary><i data-i="sword"></i>Gameplay &amp; QA</summary><div><a href="../skills/flight/index.html">Flight &amp; camera</a><a href="../skills/controls/index.html">Input &amp; controls</a><a href="../skills/playtest/index.html">Gameplay tests</a><a href="../skills/performance/index.html">Performance</a><a href="../skills/release/index.html">Build history</a></div></details>
+      </div>
+      <div class="edition" id="showcase">
+        <div class="edition-head"><div><div class="kicker">WingMates in action &nbsp; / &nbsp; Build 23 preview</div>
+          <h2>Wings of Alagaësia</h2></div>
+          <a class="btn primary" href="https://fedefirefox96.itch.io/wings-of-alagaesia#download"><i data-i="download"></i>Play Build 22 free on itch.io</a>
+        </div>
+        <div class="reel">
+          <div class="screen">
+            <video controls muted loop playsinline preload="none" id="reel-player" poster="../assets/journal/bank.webp" src="../assets/journal/flight.mp4" aria-label="Flight in Build 23, silent gameplay"></video>
+            <div class="reel-switch" role="group" aria-label="Choose gameplay">
+              <button data-reel="0" aria-pressed="true"><img src="../assets/journal/bank.webp" loading="lazy" alt="">Flight</button>
+      <button data-reel="1" aria-pressed="false"><img src="../assets/journal/parry.webp" loading="lazy" alt="">Fighting</button>
+      <button data-reel="2" aria-pressed="false"><img src="../assets/journal/arya.webp" loading="lazy" alt="">Faces</button>
+      <button data-reel="3" aria-pressed="false"><img src="../assets/journal/glaedr.webp" loading="lazy" alt="">Dragons</button>
+      <button data-reel="4" aria-pressed="false"><img src="../assets/journal/library.webp" loading="lazy" alt="">Architecture</button>
+      <button data-reel="5" aria-pressed="false"><img src="../assets/journal/water.webp" loading="lazy" alt="">Water</button>
+            </div>
+          </div>
+          <div class="reel-story" aria-live="polite">
+            <div class="kicker">Design goal</div>
+            <h3 id="reel-title">Give the wings some weight</h3>
+            <p id="reel-method">We chose a 28.8-metre span. Claude Code gave the wrists a head start on the downstroke and let the tips follow.</p>
+            <h4>How we checked it</h4>
+            <p id="reel-check">Codex timed the same stretch of flight. The median beat went from 1.2 to 1.6 seconds. Then we tried landing among the trees.</p>
+            <a class="line" id="reel-link" href="flight/index.html">Open the flight study <i data-i="arrow"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="branch-heading"><h3>All stories</h3><button class="line" id="fold-tree" hidden>Collapse all</button></div>
+      <div class="task-tree">
+      <details open class="task-group"><summary>Flight and dragons</summary><ul>
+      <li><a class="task-main" data-topic="flight" href="flight/index.html"><img src="../assets/journal/saphira.webp" loading="lazy" width="160" height="90" alt=""><span><b>Flight</b><small>How a longer wing changes takeoff, turning and landing.</small></span><i data-i="arrow"></i></a><div class="task-links"><a href="flight/index.html#task-wingspan">Wingspan</a><a href="flight/index.html#task-wingbeat">Wingbeat</a><a href="flight/index.html#task-legs">Legs</a><a href="flight/index.html#task-in-flight">In flight</a></div></li>
+      <li><a class="task-main" data-topic="dragons" href="dragons/index.html"><img src="../assets/journal/glaedr.webp" loading="lazy" width="160" height="90" alt=""><span><b>Dragons</b><small>From a forest clearing to the darkness behind the throne.</small></span><i data-i="arrow"></i></a><div class="task-links"><a href="dragons/index.html#task-eye-level">Eye level</a><a href="dragons/index.html#task-inside-the-cave">Inside the cave</a></div></li>
+      </ul></details>
+      <details open class="task-group"><summary>People and combat</summary><ul>
+      <li><a class="task-main" data-topic="cast" href="faces/index.html"><img src="../assets/journal/durza.webp" loading="lazy" width="160" height="90" alt=""><span><b>Faces</b><small>Lighting, hair and expressions for Eragon, Arya and Durza.</small></span><i data-i="arrow"></i></a><div class="task-links"><a href="faces/index.html#task-six-faces">Six faces</a><a href="faces/index.html#task-galbatorix">Galbatorix</a></div></li>
+      <li><a class="task-main" data-topic="combat" href="fighting/index.html"><img src="../assets/journal/parry.webp" loading="lazy" width="160" height="90" alt=""><span><b>Fighting</b><small>Sword practice with Brom and a bow at the raiders’ camp.</small></span><i data-i="arrow"></i></a><div class="task-links"><a href="fighting/index.html#raiders">Raiders</a><a href="fighting/index.html#task-city-guards">City guards</a><a href="fighting/index.html#task-mounted-archery">Mounted archery</a><a href="fighting/index.html#task-dragon-fire">Dragon fire</a></div></li>
+      </ul></details>
+      <details open class="task-group"><summary>Exploring the world</summary><ul>
+      <li><a class="task-main" data-topic="architecture" href="architecture/index.html"><img src="../assets/journal/library.webp" loading="lazy" width="160" height="90" alt=""><span><b>Architecture</b><small>Walking from a river crossing into a library built around a tree.</small></span><i data-i="arrow"></i></a><div class="task-links"><a href="architecture/index.html#task-inside-a-home">Inside a home</a><a href="architecture/index.html#task-at-the-inn">At the inn</a><a href="architecture/index.html#task-the-bridge">The bridge</a><a href="architecture/index.html#task-cathedral">Cathedral</a><a href="architecture/index.html#task-riders-and-tunnels">Riders and tunnels</a></div></li>
+      <li><a class="task-main" data-topic="world" href="land-water/index.html"><img src="../assets/journal/water.webp" loading="lazy" width="160" height="90" alt=""><span><b>Land and water</b><small>How to keep a mountain in the lake at flying speed.</small></span><i data-i="arrow"></i></a><div class="task-links"><a href="land-water/index.html#task-daylight">Daylight</a><a href="land-water/index.html#task-dive-and-land">Dive and land</a><a href="land-water/index.html#speed">Performance</a></div></li>
+      </ul></details>
+      <details open class="task-group"><summary>Inside WingMates</summary><ul>
+      <li><a class="task-main" data-topic="study" href="frame-study/index.html"><img src="../assets/journal/revised-175.webp" loading="lazy" width="160" height="90" alt=""><span><b>Frame study</b><small>The tiny inlet that changed colour during a bank.</small></span><i data-i="arrow"></i></a><div class="task-links"><a href="frame-study/index.html#comparison">Compare frames</a><a href="frame-study/index.html#playback">Replay the turn</a></div></li>
+      <li><a class="task-main" data-topic="workshop" href="workshop/index.html"><img src="../assets/journal/body.jpg" loading="lazy" width="160" height="90" alt=""><span><b>3D workshop</b><small>From a clay study to a moving character in Unreal.</small></span><i data-i="arrow"></i></a><div class="task-links"><a href="workshop/index.html#task-sculpt">Sculpt</a><a href="workshop/index.html#task-feet">Feet</a><a href="workshop/index.html#task-hair">Hair</a><a href="workshop/index.html#task-cloth">Cloth</a><a href="workshop/index.html#task-armour">Armour</a><a href="workshop/index.html#task-equipment">Equipment</a><a href="workshop/index.html#task-doors">Doors</a><a href="workshop/index.html#task-smoke">Smoke</a></div></li>
+      </ul></details>
+      </div>
+      <article id="flight" class="feature">
+  <div class="feature-film">
+    <video controls muted playsinline preload="none" loop poster="../assets/journal/saphira.webp" aria-label="Saphira in flight over the lake, silent gameplay clip" src="../assets/journal/flight.mp4"></video>
+    <div class="film-legend"><span>In-game footage · No sound</span>
+      <a href="../assets/journal/saphira.webp" data-plate="Saphira in flight" data-description="At full extension, the tips of Saphira’s wings are 28.8 metres apart.">Enlarge still <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="prose">
+    <div class="kicker">01 &nbsp; / &nbsp; <a href="flight/index.html">Flight ↗</a></div>
+    <h3>One long wingbeat</h3>
+    <p>Saphira stretches her wings to <strong>28.8 metres</strong>. Watch her wrists start the downstroke. The tips follow a moment later, then the whole wing opens into a glide.</p>
+    <p>We replayed the same flight and measured the time between beats. The median went from 1.2 to 1.6 seconds. That extra moment lets the wings carry her weight.</p>
+    <details class="method"><summary>From rig to landing</summary><p>We lengthened the wing bones and checked the fold at the wrist, the rider’s seat and the clearance under each tip. A second pass from the side showed whether the legs followed the turn from the hip. We then flew between trunks and watched the wings close before touchdown.</p></details>
+    <div class="comparison">
+      <figure><a href="../assets/journal/early-legs.webp" data-plate="Early flight trial" data-description="Follow the leg from the hip to the foot."><img loading="lazy" src="../assets/journal/early-legs.webp" alt="The earlier hind-leg pose in flight"></a><figcaption>Early leg pose</figcaption></figure>
+      <figure><a href="../assets/journal/new-legs.webp" data-plate="Revised flight trial" data-description="Compare the angle at the knee and how far the lower leg extends."><img loading="lazy" src="../assets/journal/new-legs.webp" alt="The revised knee and ankle in flight"></a><figcaption>Revised extension</figcaption></figure>
+    </div>
+    <button class="line" data-skill="flight">How we test flight <i data-i="arrow"></i></button>
+  </div>
+  <section class="fieldbook" aria-label="Flight studies">
+    <h4>Flight studies</h4>
+    <figure data-tab="Wingspan" id="task-wingspan">
+      <a href="../assets/journal/wingspans.jpg" data-plate="Choosing a silhouette"><img loading="lazy" width="2480" height="1320" src="../assets/journal/wingspans.jpg" alt="Four rows of Saphira’s wing proportions, seen from above, ahead and in profile."></a>
+      <figcaption><h5>Choosing a silhouette</h5><p>We put four wing shapes through the same poses before touching the flight animation. Start with the left column. How much of the outline belongs to the wings, and how much to the body? We chose a span of 28.8 metres.</p>
+        <div class="recipe"><button data-tool="resize_chain">resize_chain.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Wingbeat" id="task-wingbeat">
+      <a href="../assets/journal/wingbeat.jpg" data-plate="Eight moments in one beat"><img loading="lazy" width="2040" height="952" src="../assets/journal/wingbeat.jpg" alt="Front and side drawings of the original and revised strokes over eight moments."></a>
+      <figcaption><h5>Eight moments in one beat</h5><p>Read each row from left to right. In the revised stroke below, the wrists pull in on the way up. The tips bend back as the wing pushes down. These planning drawings gave us poses to look for in the game.</p>
+        <div class="recipe"><button data-tool="blender_trace">blender_trace.py</button><button data-tool="wing_motion">wing_motion.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Legs" id="task-legs">
+      <a href="../assets/journal/knees.jpg" data-plate="A small change at the ankle"><img loading="lazy" width="1920" height="810" src="../assets/journal/knees.jpg" alt="Two pairs of in-game close-ups of Saphira’s hind legs before and after the revision."></a>
+      <figcaption><h5>A small change at the ankle</h5><p>The first pass held the legs almost straight behind the body. We bent the knees and turned the feet in. Checking two angles helped separate a change in pose from a trick of the camera.</p>
+        <div class="recipe"><button data-tool="pose_sheet">pose_sheet.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="In flight" id="task-in-flight">
+      <a href="../assets/journal/airborne.jpg" data-plate="Back over the mountains"><img loading="lazy" width="1920" height="1080" src="../assets/journal/airborne.jpg" alt="Four in-game views of Saphira in a steep bank above the mountains."></a>
+      <figcaption><h5>Back over the mountains</h5><p>With the new motion in the game, we watched from below, above and just behind the saddle. Follow the tail through the turn and check where the feet sit relative to the rider.</p>
+        <div class="recipe"><button data-tool="chase">chase.hpp</button></div>
+      </figcaption>
+    </figure>
+  </section>
+</article>
+
+      <article id="dragons" class="spread">
+  <div class="kicker">02 &nbsp; / &nbsp; <a href="dragons/index.html">Dragons ↗</a></div>
+  <h3>Two dragons at rest</h3>
+  <div class="plates pair">
+    <figure>
+      <a href="../assets/journal/glaedr.webp" data-clip="../assets/journal/glaedr.mp4" data-plate="Glaedr"><img loading="lazy" src="../assets/journal/glaedr.webp" alt="Glaedr resting at the Crags of Tel’naeír"></a>
+      <figcaption><h4>Glaedr</h4><p>Follow the path up to Oromis’s home above Ellesméra. The gold dragon rests in the meadow beside the hut. Get close and watch his eye follow Eragon.</p></figcaption>
+    </figure>
+    <figure>
+      <a href="../assets/journal/shruikan.webp" data-clip="../assets/journal/shruikan.mp4" data-plate="Shruikan"><img loading="lazy" src="../assets/journal/shruikan.webp" alt="Shruikan in the firelit hall behind Galbatorix’s throne"></a>
+      <figcaption><h4>Shruikan</h4><p>Step past the throne in Urû’baen. Seven bowls of fire pick out the scales along Shruikan’s back. His breathing gives away just how much of the hall he fills.</p></figcaption>
+    </figure>
+  </div>
+  <section class="fieldbook" aria-label="Dragon encounters">
+    <h4>Dragon encounters</h4>
+    <figure data-tab="Eye level" id="task-eye-level">
+      <a href="../assets/journal/eyes.jpg" data-plate="How close can you get?"><img loading="lazy" width="2568" height="1448" src="../assets/journal/eyes.jpg" alt="Eragon approaches Glaedr and Shruikan, with an eye close-up from each scene."></a>
+      <figcaption><h5>How close can you get?</h5><p>Stand beside Glaedr in the clearing, then look for Shruikan in the dark hall. The small figure of Eragon sets the scale. In the close views, a glint in the eye makes the gaze readable even in shadow.</p>
+        <div class="recipe"><button data-tool="portrait_metrics">portrait_metrics.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Inside the cave" id="task-inside-the-cave">
+      <a href="../assets/journal/cavern.jpg" data-plate="A doorway wide enough for a dragon"><img loading="lazy" width="1920" height="1080" src="../assets/journal/cavern.jpg" alt="Saphira enters a blue and amber cavern with her wings folded."></a>
+      <figcaption><h5>A doorway wide enough for a dragon</h5><p>A cave that looks enormous on foot can feel cramped in the saddle. We took Saphira through the entrance to check whether the rocks hide the rider or block the view of the chamber ahead.</p>
+        <div class="recipe"><button data-tool="clearance">clearance.py</button></div>
+      </figcaption>
+    </figure>
+  </section>
+</article>
+
+      <article id="cast" class="spread">
+  <div class="kicker">03 &nbsp; / &nbsp; <a href="faces/index.html">Faces ↗</a></div>
+  <h3>Eragon, Arya and Durza</h3>
+  <p class="plate-hint">Open a portrait to zoom in. All three were captured in the game.</p>
+  <div class="plates trio" id="portraits">
+    <figure>
+      <a href="../assets/journal/eragon.webp" data-clip="../assets/journal/eragon.mp4" data-plate="Eragon"><img loading="lazy" src="../assets/journal/eragon.webp" alt="Eragon’s face in the Build 23 portrait test"></a>
+      <figcaption><h4>Eragon</h4><p>The rider you usually see from behind, now face to face. Watch how the brow and cheeks move with his expression.</p></figcaption>
+    </figure>
+    <figure>
+      <a href="../assets/journal/arya.webp" data-clip="../assets/journal/arya.mp4" data-plate="Arya"><img loading="lazy" src="../assets/journal/arya.webp" alt="Arya in daylight, with individual strands along her hairline"></a>
+      <figcaption><h4>Arya</h4><p>Look at the fine shadows along her hairline. The strands break up the sunlight across her forehead.</p></figcaption>
+    </figure>
+    <figure>
+      <a href="../assets/journal/durza.webp" data-clip="../assets/journal/durza.mp4" data-plate="Durza"><img loading="lazy" src="../assets/journal/durza.webp" alt="Durza’s hollow cheeks and glowing eyes"></a>
+      <figcaption><h4>Durza</h4><p>The first version looked almost friendly. Hollow cheeks and a glow behind the surface of his eyes give the Shade his stare.</p></figcaption>
+    </figure>
+  </div>
+  <div class="study-notes">
+    <div><h4>Build the face</h4><p>We brought a separate MetaHuman head into Unreal. When the face in the game looked unfamiliar, the agents checked which mesh was visible. An older head on the body was covering the new one.</p></div>
+    <div><h4>Take it outside</h4><p>Moving the light to one side and reducing the fill from the sky brought back the shape of the cheeks. We checked the strands against the forehead in daylight, then pulled the camera back to four and ten metres.</p></div>
+    <div><h4>Test an expression</h4><p>Six main characters went through the same sequence of speech, a smile, anger, fear and rest. Repeating the lens and timing let us compare an eyelid or a lip against the same moment in the previous trial.</p></div>
+  </div>
+  <details class="method"><summary>Earlier trial · See how Durza took shape</summary>
+    <div class="comparison">
+      <figure><a href="../assets/journal/early-durza.webp" data-plate="Durza · Early trial"><img loading="lazy" src="../assets/journal/early-durza.webp" alt="An early in-game test of Durza"></a><figcaption>Early in-game model</figcaption></figure>
+      <figure><a href="../assets/journal/durza.webp" data-plate="Durza · Expression trial"><img loading="lazy" src="../assets/journal/durza.webp" alt="A later in-game portrait with hollow cheeks"></a><figcaption>Later expression trial</figcaption></figure>
+    </div>
+  </details>
+  <button class="line" data-skill="faces-hair">How we light a face <i data-i="arrow"></i></button>
+  <section class="fieldbook" aria-label="Portrait studies">
+    <h4>Portrait studies</h4>
+    <figure data-tab="Six faces" id="task-six-faces">
+      <a href="../assets/journal/expressions.jpg" data-plate="One expression, six performances"><img loading="lazy" width="1980" height="1320" src="../assets/journal/expressions.jpg" alt="A sheet of six in-game portraits captured during the expression test."></a>
+      <figcaption><h5>One expression, six performances</h5><p>We played the same sequence on six faces. Look at the eyelids, the corners of the mouth and the tension in each brow. A convincing expression on one face can look exaggerated on another.</p>
+        <div class="recipe"><button data-tool="mouth">mouth.hpp</button><button data-tool="portrait_metrics">portrait_metrics.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Galbatorix" id="task-galbatorix">
+      <a href="../assets/journal/king.jpg" data-plate="Where the beard meets the collar"><img loading="lazy" width="1920" height="1080" src="../assets/journal/king.jpg" alt="A close-up of Galbatorix in a dark fur collar."></a>
+      <figcaption><h5>Where the beard meets the collar</h5><p>The beard and the fur are almost the same colour. In the light from the side, you can pick out the short hairs along his jaw against the longer strands of the collar.</p>
+        <div class="recipe"><button data-tool="strand_shape">strand_shape.py</button></div>
+      </figcaption>
+    </figure>
+  </section>
+</article>
+
+      <article id="combat" class="feature">
+  <figure>
+    <a href="../assets/journal/parry.webp" data-clip="../assets/journal/parry.mp4" data-plate="Training with Brom"><img loading="lazy" src="../assets/journal/parry.webp" alt="Brom and Eragon trading sword blows on the green at Carvahall"></a>
+    <figcaption>Carvahall · Sword practice with Brom</figcaption>
+  </figure>
+  <div class="prose">
+    <div class="kicker">04 &nbsp; / &nbsp; <a href="fighting/index.html">Fighting ↗</a></div>
+    <h3>Wait for the opening</h3>
+    <p>Let Brom make the first move. Catch his blade on your guard, then answer while he recovers.</p>
+    <p>That timing matters even more against a group. When one guard steps in, the others circle. Keep an eye on the space behind the attacker as you commit to the counter.</p>
+    <details class="method"><summary>From blade contact to recovery</summary><p>One early attack registered a hit, then snapped straight into a walk. We checked the lunge frame by frame, following the planted foot and the sword until the fighter regained his stance. In a group fight, we repeated the test from the player’s camera to see which opponent was about to strike.</p></details>
+    <button class="line" data-skill="combat">How we test a strike <i data-i="arrow"></i></button>
+  </div>
+  <div class="archery" id="raiders">
+    <div class="kicker">Field test &nbsp; / &nbsp; Archery</div>
+    <h3>Raiders by the road</h3>
+    <p class="study-lede">Eragon has two raiders in front of him. A fence and a plume of smoke cut across the shot. Follow the gold brackets on the man by the tent, then look at the minimap when the fight ends.</p>
+    <div class="plates pair">
+      <figure>
+        <a href="../assets/journal/raiders.jpg" data-panel="bottom" data-plate="Hold the target"><img loading="lazy" src="../assets/journal/raiders.jpg" alt="Eragon draws his bow. Four gold corners mark the raider beside the tent."></a>
+        <figcaption><h4>Hold the target</h4><p>Hold the right mouse button to aim. The gold brackets pick out the raider by the tent. Nudge sideways to switch targets, then release the left button to loose the arrow.</p></figcaption>
+      </figure>
+      <figure>
+        <a href="../assets/journal/raiders.jpg" data-panel="top" data-plate="The road is safe"><img loading="lazy" src="../assets/journal/raiders.jpg" alt="Eragon lowers his bow. The campfire still burns, but the red marks have gone from the minimap."></a>
+        <figcaption><h4>The road is safe</h4><p>Look at the same bend in the fence. The campfire is still smoking, but the red marks on the minimap are gone. The message above the clearing confirms the raiders are beaten.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+  <section class="fieldbook" aria-label="Archery and dragon fire">
+    <h4>Archery and dragon fire</h4>
+    <figure data-tab="City guards" id="task-city-guards">
+      <div><a href="../assets/journal/bow.webp" data-clip="../assets/journal/bow.mp4" data-plate="Aim through a crowd"><img loading="lazy" src="../assets/journal/bow.webp" alt="Eragon takes aim as two guards approach in the city square."></a></div>
+      <figcaption><h5>Aim through a crowd</h5><p>The guards close in while people cross the square. Watch how the camera moves behind Eragon’s shoulder as he raises the bow. Check the space between the arrow and its target before you release.</p>
+        <button class="line" data-skill="combat">How we check a shot <i data-i="arrow"></i></button>
+      </figcaption>
+    </figure>
+    <figure data-tab="Mounted archery" id="task-mounted-archery">
+      <a href="../assets/journal/saddle.jpg" data-plate="Draw a bow at 97 km/h"><img loading="lazy" width="1920" height="1080" src="../assets/journal/saddle.jpg" alt="First-person view down Saphira’s neck, with an arrow drawn above Carvahall."></a>
+      <figcaption><h5>Draw a bow at 97 km/h</h5><p>Switch to first person in flight and draw the bow. The arrow sits just above Saphira’s neck. The camera has to leave room for the target, even as the rider and saddle move beneath it.</p>
+        <div class="recipe"><button data-tool="compare_rig">compare_rig.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Dragon fire" id="task-dragon-fire">
+      <a href="../assets/journal/fire.jpg" data-plate="Follow the flames"><img loading="lazy" width="1280" height="720" src="../assets/journal/fire.jpg" alt="Part of a timber roof blackens beneath Saphira’s fire."></a>
+      <figcaption><h5>Follow the flames</h5><p>Look at the roof below the flames. The scorch marks show where the fire landed. The untouched shingles on either side make the extent of the damage easy to see.</p>
+        <div class="recipe"><button data-tool="frame_flash">frame_flash.py</button></div>
+      </figcaption>
+    </figure>
+  </section>
+</article>
+
+      <article id="architecture" class="spread">
+  <div class="kicker">05 &nbsp; / &nbsp; <a href="architecture/index.html">Architecture ↗</a></div>
+  <h3>From the river to the reading room</h3>
+  <div class="plates pair">
+    <figure>
+      <a href="../assets/journal/ceris.webp" data-clip="../assets/journal/ceris.mp4" data-plate="Ceris"><img loading="lazy" src="../assets/journal/ceris.webp" alt="The tree house of Ceris reflected in the river"></a>
+      <figcaption><h4>Ceris</h4><p>The front door stands across a river. Walk the bridge with Eragon and watch how the path curves around the trunk, leading you straight to the entrance.</p></figcaption>
+    </figure>
+    <figure>
+      <a href="../assets/journal/library.webp" data-clip="../assets/journal/library.mp4" data-plate="The library of Ellesméra"><img loading="lazy" src="../assets/journal/library.webp" alt="Wooden galleries and the reading hall in Ellesméra"></a>
+      <figcaption><h4>Ellesméra</h4><p>Our library grows around a living tree. You can walk through the open door, climb the stairs and look down from a timber gallery. We tested the route on foot before recording the hall from above.</p></figcaption>
+    </figure>
+  </div>
+  <button class="line" data-skill="cities">How we test a city <i data-i="arrow"></i></button>
+  <section class="fieldbook" aria-label="Exploring on foot and in the saddle">
+    <h4>Exploring on foot and in the saddle</h4>
+    <figure data-tab="Inside a home" id="task-inside-a-home">
+      <a href="../assets/journal/home.webp" data-plate="A table by the hearth"><img loading="lazy" src="../assets/journal/home.webp" alt="Three matching pairs of views inside a log house, at the table, by the hearth and from the doorway."></a>
+      <figcaption><h5>A table by the hearth</h5><p>Compare each row from left to right. Start at the table. The fruit now sits in a bowl. Pull back to see how the firelight falls across the shelves and whether there is space for Eragon to turn.</p>
+        <div class="recipe"><button data-tool="clearance">clearance.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="At the inn" id="task-at-the-inn">
+      <a href="../assets/journal/inn.webp" data-plate="Making the inn feel lived in"><img loading="lazy" src="../assets/journal/inn.webp" alt="Paired views of barrels, mugs and timber tables inside the inn."></a>
+      <figcaption><h5>Making the inn feel lived in</h5><p>Zoom in on the barrels and cups. After placing the small objects we walked the room, opened containers and returned after saving. A furnished room still needs clear paths and working interactions.</p>
+        <button class="line" data-skill="playtest">Check a return visit <i data-i="arrow"></i></button>
+      </figcaption>
+    </figure>
+    <figure data-tab="The bridge" id="task-the-bridge">
+      <a href="../assets/journal/bridge.jpg" data-plate="Crossing the river at Ceris"><img loading="lazy" src="../assets/journal/bridge.jpg" alt="Six views of a tree house and its narrow wooden bridge over the river at Ceris."></a>
+      <figcaption><h5>Crossing the river at Ceris</h5><p>Read the six views across each row. We started at water level, then walked the bridge to check the handrails and the opening round the trunk. The tree house grows taller in the frame with every step.</p>
+        <div class="recipe"><button data-tool="clearance">clearance.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Cathedral" id="task-cathedral">
+      <a href="../assets/journal/cathedral.jpg" data-plate="A route through the nave"><img loading="lazy" width="2888" height="1628" src="../assets/journal/cathedral.jpg" alt="A sequence following the player between columns and past pools of firelight in a cathedral."></a>
+      <figcaption><h5>A route through the nave</h5><p>We walked past the pillars and turned back towards the light. The repeated camera views show how the doorway disappears behind a column, then comes back into sight as you move.</p>
+        <div class="recipe"><button data-tool="mesh_report">mesh_report.py</button><button data-tool="check_mesh">check_mesh.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Riders and tunnels" id="task-riders-and-tunnels">
+      <a href="../assets/journal/tunnels.jpg" data-plate="The same passage at two heights"><img loading="lazy" width="1920" height="1080" src="../assets/journal/tunnels.jpg" alt="Riders above ground and two views of a lantern-lit passage below, on foot and riding Saphira."></a>
+      <figcaption><h5>The same passage at two heights</h5><p>Compare the two lower frames. On foot, the lanterns hang well above Eragon. In the saddle they pass much closer. Playing through the tunnel both ways tests the arch height and the space behind the rider.</p>
+        <div class="recipe"><button data-tool="clearance">clearance.py</button></div>
+      </figcaption>
+    </figure>
+  </section>
+</article>
+
+      <article id="world" class="feature">
+  <div class="feature-film">
+    <video controls muted playsinline loop preload="none" poster="../assets/journal/water.webp" src="../assets/journal/water.mp4" aria-label="Low flight along a mountain lake, silent gameplay clip"></video>
+    <div class="film-legend"><span>Water and terrain</span><a href="../assets/journal/water.webp" data-plate="Reflections on the lake" data-description="Follow the mountains and the clouds reflected in the moving water.">Enlarge still <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <div class="prose">
+    <div class="kicker">06 &nbsp; / &nbsp; <a href="land-water/index.html">Land and water ↗</a></div>
+    <h3>A mountain in the water</h3>
+    <p>Skim the lake and the peaks slide across the ripples. A second camera under the surface draws the reflection. In a crowded street it could still be drawing a harbour hidden behind houses.</p>
+    <p>Claude Code changed how the ground is shaded and limited that camera to visible water. Codex checked the camera positions, compared the frames and flagged a narrow inlet that changed colour in a turn.</p>
+    <details class="method" id="speed">
+      <summary>How fast does it run?</summary>
+      <p>We alternated builds on one RTX 4050 laptop, using the same routes, hour and High preset at 2560 × 1440. The numbers show milliseconds per frame. Lower is faster.</p>
+      <table>
+        <thead><tr><th>Route</th><th>Build 22</th><th>Build 23</th></tr></thead>
+        <tbody>
+          <tr><th>Valley</th><td>20.1</td><td>20.9</td></tr>
+          <tr><th>Elven forest</th><td>18.9</td><td>19.0</td></tr>
+          <tr><th>Beors</th><td>15.5</td><td>22.4</td></tr>
+          <tr><th>Teirm</th><td>20.0</td><td>27.9</td></tr>
+          <tr><th>Aberon</th><td>18.4</td><td>25.0</td></tr>
+          <tr><th>Ellesméra</th><td>23.2</td><td>27.3</td></tr>
+        </tbody>
+      </table>
+      <p>The forest flight is almost level. The Beors still cost about seven extra milliseconds per frame. Distant terrain is the next place to look.</p>
+      <p>On a separate walk through Teirm, a close-up kept switching on and off as people came into view. We made the camera wait for a steady target. On the next walk the longest pause fell from 222 to 151 milliseconds. Two frames still took over a tenth of a second. That is long enough to interrupt a turn.</p>
+    </details>
+    <button class="line" data-skill="terrain-water">How we test water <i data-i="arrow"></i></button>
+  </div>
+  <section class="fieldbook" aria-label="Light and movement">
+    <h4>Light and movement</h4>
+    <figure data-tab="Daylight" id="task-daylight">
+      <a href="../assets/journal/daylight.jpg" data-plate="Seven hours on one patch of ground"><img loading="lazy" width="1920" height="1080" src="../assets/journal/daylight.jpg" alt="Seven views of two figures at different hours on the same grassy field."></a>
+      <figcaption><h5>Seven hours on one patch of ground</h5><p>The figures stay in place while their shadows travel across the grass. Holding the scene still let us check when a face falls into shade and how long the silhouettes stay easy to read.</p>
+        <div class="recipe"><button data-tool="paired_frames">paired_frames.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Dive and land" id="task-dive-and-land">
+      <a href="../assets/journal/dive.jpg" data-plate="Through the surface"><img loading="lazy" width="1920" height="1080" src="../assets/journal/dive.jpg" alt="Rows of flight, diving, swimming and landing poses from a movement trial."></a>
+      <figcaption><h5>Through the surface</h5><p>Read across the middle rows. As Saphira rolls into a dive, the surface passes over the camera and the mountains vanish. We followed the wings into the water, then checked the fold on the ground in a separate landing pass.</p>
+        <div class="recipe"><button data-tool="wing_motion">wing_motion.py</button><button data-tool="chase">chase.hpp</button></div>
+      </figcaption>
+    </figure>
+  </section>
+</article>
+
+      <article id="study" class="spread">
+  <div class="kicker">07 &nbsp; / &nbsp; <a href="frame-study/index.html">Frame study ↗</a></div>
+  <h3>Three passes through a bank</h3>
+  <p class="study-lede">Claude Code recorded the same turn three times at 60 frames per second. Codex matched the frames and measured how the light changed along the shoreline. Read down a column to follow Saphira’s turn. Read across a row to compare the reflection methods at exactly the same moment.</p>
+  <div class="strip" id="comparison">
+    <div class="strip-head"><span>Time</span><span>Early crop</span><span>Revised crop</span><span>Full reflection</span></div>
+    <div class="strip-row">
+      <span class="strip-time">2.80 s <small>Frame 168</small></span>
+      <a href="../assets/journal/early-168.webp" data-plate="Early crop · 168" data-description="Follow the water at the lower left as the ridge comes into view."><img loading="lazy" src="../assets/journal/early-168.webp" alt="Early crop, frame 168"></a>
+      <a href="../assets/journal/revised-168.webp" data-plate="Revised crop · 168" data-description="Follow the water at the lower left as the ridge comes into view."><img loading="lazy" src="../assets/journal/revised-168.webp" alt="Revised crop, frame 168"></a>
+      <a href="../assets/journal/full-168.webp" data-plate="Full reflection · 168" data-description="Follow the water at the lower left as the ridge comes into view."><img loading="lazy" src="../assets/journal/full-168.webp" alt="Full reflection, frame 168"></a>
+    </div>
+    <div class="strip-row">
+      <span class="strip-time">2.92 s <small>Frame 175</small></span>
+      <a href="../assets/journal/early-175.webp" data-plate="Early crop · 175" data-description="Compare the small arm of the lake at the very bottom left."><img loading="lazy" src="../assets/journal/early-175.webp" alt="Early crop, frame 175"></a>
+      <a href="../assets/journal/revised-175.webp" data-plate="Revised crop · 175" data-description="Compare the small arm of the lake at the very bottom left."><img loading="lazy" src="../assets/journal/revised-175.webp" alt="Revised crop, frame 175"></a>
+      <a href="../assets/journal/full-175.webp" data-plate="Full reflection · 175" data-description="Compare the small arm of the lake at the very bottom left."><img loading="lazy" src="../assets/journal/full-175.webp" alt="Full reflection, frame 175"></a>
+    </div>
+    <div class="strip-row">
+      <span class="strip-time">3.70 s <small>Frame 222</small></span>
+      <a href="../assets/journal/early-222.webp" data-plate="Early crop · 222" data-description="Watch the bright edge on the left. Compare it with the preceding and following frames in the loop."><img loading="lazy" src="../assets/journal/early-222.webp" alt="Early crop, frame 222"></a>
+      <a href="../assets/journal/revised-222.webp" data-plate="Revised crop · 222" data-description="Watch the bright edge on the left. Compare it with the preceding and following frames in the loop."><img loading="lazy" src="../assets/journal/revised-222.webp" alt="Revised crop, frame 222"></a>
+      <a href="../assets/journal/full-222.webp" data-plate="Full reflection · 222" data-description="Watch the bright edge on the left. Compare it with the preceding and following frames in the loop."><img loading="lazy" src="../assets/journal/full-222.webp" alt="Full reflection, frame 222"></a>
+    </div>
+  </div>
+  <p class="plate-hint">Open a frame and zoom in on the shore. Switch between Early, Revised and Full to compare the same patch of water. Use the up and down keys to follow the turn.</p>
+  <div class="study-notes">
+    <div><h4>01 &nbsp; Trace the bank</h4><p>Follow the bend in her wings against the snowy peak. The same camera path keeps her silhouette aligned across all three runs.</p></div>
+    <div><h4>02 &nbsp; Check the shore</h4><p>Look at the tiny inlet on the lower left. The full camera sometimes missed it when sampling the ground. The revised test checks whole patches of water and keeps the inlet blue.</p></div>
+    <div><h4>03 &nbsp; Replay the turn</h4><p>At frame 222, a bright sliver at the left edge appears in both of the later views. Comparing each frame with its neighbours caught what a side-by-side check could miss.</p></div>
+  </div>
+  <video class="study-loop" id="playback" controls muted playsinline loop preload="none" poster="../assets/journal/revised-175.webp" src="../assets/journal/turn.mp4" aria-label="Replay the mountain turn in motion, silent gameplay clip"></video>
+  <div class="recipe"><button data-tool="frame_flash">frame_flash.py</button><button data-tool="paired_frames">paired_frames.py</button></div>
+</article>
+
+      <article id="workshop" class="spread">
+  <div class="kicker">08 &nbsp; / &nbsp; <a href="workshop/index.html">3D workshop ↗</a></div>
+  <h3>From the workbench to the game</h3>
+  <p class="study-lede">Pick an asset to see the sketch or test render. Each script opens a short guide with a sample call, a way to check the result and a link to the source. These are portable versions of the techniques we used.</p>
+  <section class="fieldbook" aria-label="Asset studies">
+    <h4>Asset studies</h4>
+    <figure data-tab="Sculpt" id="task-sculpt">
+      <a href="../assets/journal/body.jpg" data-plate="Does the thigh belong to the body?"><img loading="lazy" src="../assets/journal/body.jpg" alt="Two sets of untextured side, front and rear views of a dragon’s hindquarters."></a>
+      <figcaption><h5>Does the thigh belong to the body?</h5><p>Scales hid the join between leg and flank. We turned off the colour and compared the same three views. Tapered guides gave the thigh volume, then nearby details followed the edited skin.</p>
+        <div class="recipe"><button data-tool="pose_sheet">pose_sheet.py</button><button data-tool="scale_rows">scale_rows.py</button><button data-tool="capsule_fit">capsule_fit.py</button><button data-tool="follow_skin">follow_skin.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Feet" id="task-feet">
+      <a href="../assets/journal/claw.jpg" data-plate="Give the foot a resting pose"><img loading="lazy" src="../assets/journal/claw.jpg" alt="Three clay studies of the foot at different angles in the airflow."></a>
+      <figcaption><h5>Give the foot a resting pose</h5><p>The foot swung like a pendulum in the first flight test. We tried a bent knee and a narrower range at the ankle. Compare the relationship between the heel and the tail as the foot comes up.</p>
+        <div class="recipe"><button data-tool="resize_chain">resize_chain.py</button><button data-tool="blender_trace">blender_trace.py</button><button data-tool="wing_motion">wing_motion.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Hair" id="task-hair">
+      <a href="../assets/journal/groom.jpg" data-plate="Break up the outline"><img loading="lazy" src="../assets/journal/groom.jpg" alt="Three black hair grooms against a neutral background."></a>
+      <figcaption><h5>Break up the outline</h5><p>Start at the fringe. Looser locks change the outline without moving the skull. We sampled neighbouring points on the strands to locate sharp bends, then checked them against the face in sunlight. A curl can be intentional.</p>
+        <div class="recipe"><button data-tool="strand_shape">strand_shape.py</button><button data-tool="portrait_metrics">portrait_metrics.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Cloth" id="task-cloth">
+      <a href="../assets/journal/collar.jpg" data-plate="Find the skin showing through"><img loading="lazy" src="../assets/journal/collar.jpg" alt="Two versions of a laced collar with small dark gaps near the seam in the first."></a>
+      <figcaption><h5>Find the skin showing through</h5><p>Look along the edge above the laces. Small gaps appeared where the collar crossed the shirt. We checked the spacing between layers and the stretch within each layer separately. The next check is a turn of the head.</p>
+        <div class="recipe"><button data-tool="layer_gap">layer_gap.py</button><button data-tool="cloth_strain">cloth_strain.py</button><button data-tool="mesh_bridge">mesh_bridge.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Armour" id="task-armour">
+      <a href="../assets/journal/plate.jpg" data-plate="Keep a bright rim on the plate"><img loading="lazy" src="../assets/journal/plate.jpg" alt="A metal shoulder plate and its separate narrow trim against black."></a>
+      <figcaption><h5>Keep a bright rim on the plate</h5><p>The highlight on the rim gives this small plate its thickness. To check an export, compare its material slots and outline before and after import. Then turn the character so the light moves across the metal.</p>
+        <div class="recipe"><button data-tool="mesh_report">mesh_report.py</button><button data-tool="check_mesh">check_mesh.py</button><button data-tool="material_children">material_children.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Equipment" id="task-equipment">
+      <a href="../assets/journal/outfit.jpg" data-plate="Try the complete outfit"><img loading="lazy" src="../assets/journal/outfit.jpg" alt="Several views of belts, blades and fitted armour on a moving character."></a>
+      <figcaption><h5>Try the complete outfit</h5><p>A belt can sit correctly at rest and slide into an arm when the sword rises. Compare the weapon hand, waist and shoulder from the front and the back. Check one full attack before testing a crowd.</p>
+        <div class="recipe"><button data-tool="compare_rig">compare_rig.py</button><button data-tool="fbx_timing">fbx_timing.py</button><button data-tool="strike_trace">strike_trace.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Doors" id="task-doors">
+      <a href="../assets/journal/door.jpg" data-plate="Measure the gap with the door open"><img loading="lazy" src="../assets/journal/door.jpg" alt="Four close views of a wooden door with metal straps and a hanging ring."></a>
+      <figcaption><h5>Measure the gap with the door open</h5><p>The ring, hinge and wood give the door a sense of scale. Collision has a separate job. A single hull around the frame can block the opening. Test each jamb and the lintel, then walk through with the door swung open.</p>
+        <div class="recipe"><button data-tool="mesh_report">mesh_report.py</button><button data-tool="check_mesh">check_mesh.py</button><button data-tool="clearance">clearance.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Smoke" id="task-smoke">
+      <a href="../assets/journal/smoke.jpg" data-plate="Read the shape against the sky"><img loading="lazy" src="../assets/journal/smoke.jpg" alt="Workshop tests of smoke plumes beside isolated puffs at different sizes."></a>
+      <figcaption><h5>Read the shape against the sky</h5><p>The individual puffs on the right build up into the plumes on the left. Compare the plume against the background in motion. Then look for abrupt changes in brightness, especially where several layers overlap.</p>
+        <div class="recipe"><button data-tool="frame_flash">frame_flash.py</button><button data-tool="profile_summary">profile_summary.py</button></div>
+      </figcaption>
+    </figure>
+  </section>
+  <div class="study-notes">
+    <div><h4>01 &nbsp; Shape</h4><p>Give one agent a duplicate of your own mesh. In Blender, render the same poses in plain grey. Save the camera, rig and frame numbers with the sketch.</p></div>
+    <div><h4>02 &nbsp; Transfer</h4><p>Exchange numeric arrays with Python. Compare the revised mesh with the original. Check units, material slots and collision again after import into Unreal.</p></div>
+    <div><h4>03 &nbsp; Play</h4><p>Give the second agent the original route and the intended change. Record matching runs. FFmpeg can flag a suspicious frame. Watch it in context before accepting the result.</p></div>
+  </div>
+  <div class="workshop-links"><a class="btn outline" href="https://github.com/fedefirefox/wingmates/blob/main/plugins/wingmates/skills/guide/references/asset-workflow.md">Follow the 3D walkthrough <i data-i="external"></i></a><a class="line" href="../index.html#toolkit">Browse all 30 tools ↑</a><a class="line" href="../index.html#install">Install WingMates ↓</a></div>
+</article>
+
+      <section class="face-story" id="case-study">
+        <div class="take">
+          <img id="face-take" loading="lazy" src="../assets/journal/early-durza.webp" alt="Durza’s first portrait, pale with a broad, relaxed face.">
+          <video id="face-film" controls muted playsinline preload="none" src="../assets/journal/durza.mp4" aria-label="Durza speaking and changing expression, silent test" hidden></video>
+        </div>
+        <div>
+          <div class="kicker">From the sketchbook &nbsp; / &nbsp; Faces</div>
+          <h3>Durza looked too friendly</h3>
+          <p>The red hair was there. The menace was missing. We hollowed his cheeks, deepened the sockets and moved the glow behind the eyes. Then we made him speak.</p>
+          <div class="choices" role="group" aria-label="Compare Durza’s portraits">
+            <button aria-pressed="true" data-take="early">First pass</button>
+            <button aria-pressed="false" data-take="revised">Revised face</button>
+            <button aria-pressed="false" data-take="film">In motion</button>
+          </div>
+          <p id="face-note" aria-live="polite">Start with the cheek below the eye. The light runs almost uninterrupted from there to the mouth.</p>
+          <a class="line" href="faces/index.html">Open the portrait studies <i data-i="arrow"></i></a>
+        </div>
+      </section>
+      <h3 class="process-title">How the agents worked together</h3>
+      <p class="journal-intro">I chose the 28.8-metre wings after comparing the silhouettes. Claude Code adjusted the stroke. Codex measured the beat and checked the recordings. The next flight exposed a new problem. Wider wings caught on chimneys, so Saphira had to start folding them earlier.</p>
+      <figure class="pipeline" aria-label="How WingMates connects the team and tools">
+        <div><i data-i="person"></i><b>Human direction</b><span>Choose the goal</span></div>
+        <div><i data-i="tree"></i><b>WingMates</b><span>Claude Code + Codex</span></div>
+        <div><i data-i="cube"></i><b>Blender</b><span>Model and rig</span></div>
+        <div><i data-i="film"></i><b>Unreal Engine</b><span>Build and record</span></div>
+        <div><i data-i="flag"></i><b>Playtest</b><span>Compare and refine</span></div>
+      </figure>
+      <div class="workshop-links">
+        <a class="line" href="../skills/guide/index.html">How the agents share a task <i data-i="arrow"></i></a>
+        <a class="line" href="workshop/index.html">From Blender to Unreal <i data-i="arrow"></i></a>
+        <a class="line" href="frame-study/index.html">Inside a frame comparison <i data-i="arrow"></i></a>
+      </div>
+
+      <div class="video" id="watch">
+        <img src="../assets/city.webp" width="900" height="506" loading="lazy" alt="The towers of the forest city seen across the water in a Build 23 trial">
+        <div>
+          <div class="kicker">WingMates on YouTube</div>
+          <h3>Watch the series</h3>
+          <a href="https://www.youtube.com/watch?v=eUz0AhaVVbY"><i data-i="play"></i>01 · How Claude Code and Codex work together</a>
+          <a href="https://www.youtube.com/watch?v=N-orBDEcN98"><i data-i="play"></i>02 · Flying into Tronjheim</a>
+          <a class="line" href="https://www.youtube.com/@fedephysics8100">Visit FedePhysics on YouTube <i data-i="external"></i></a>
+        </div>
+      </div>
+      <div id="archive" class="archive-title">
+        <div class="kicker"><span class="rune"></span>From the first valley to the open world</div>
+        <h3>Build archive</h3>
+        <p>Browse the playable releases, experiments and work in progress. Build 22 is the current public Windows playtest.</p>
+      </div>
+      <div class="builds">
+        <article><small>Build 22 · Public playtest</small><h3>Into the mountain</h3><p>Explore seven cliff paths and a network of caves. Two fast forest routes still had collisions. Two checks used outdated terrain coordinates.</p><div class="bar"><span style="width:97.6744%"></span></div><span>168 of 172 checks passed</span><p><a class="line" href="https://fedefirefox96.itch.io/wings-of-alagaesia#download">Download for Windows <i data-i="external"></i></a></p></article>
+        <article><small>Build 23 · Private playtest</small><h3>Light, flight and faces</h3><p>Meet six speaking characters, fly with a wider wingspan and see the mountains reflected in the lakes.</p><a class="line" href="frame-study/index.html">Explore the frame study <i data-i="arrow"></i></a></article>
+        <article><small>Build 24 · Research</small><h3>Blender to Unreal</h3><p>A 90 cm barrel reached the editor at the right scale with three levels of detail. The packaged collision test is still open.</p><button class="line" data-skill="unreal-import">See the import check <i data-i="arrow"></i></button></article>
+      </div>
+      <details class="conversation stats">
+        <summary><i data-i="book"></i>How we track a build <i data-i="plus"></i></summary>
+        <div>
+          <p>Each task advances from a plan to code, a build, a test and a release. A bad result can send it back. The board counts each task once, including work on videos and documentation.</p>
+          <table>
+            <caption>Project snapshot · 30 December 2026</caption>
+            <thead><tr><th>Build</th><th>Planned</th><th>Written</th><th>Built</th><th>Tested</th><th>Released</th></tr></thead>
+            <tbody>
+              <tr><th>22</th><td>0</td><td>0</td><td>0</td><td>2</td><td>24</td></tr>
+              <tr><th>23</th><td>5</td><td>4</td><td>21</td><td>12</td><td>1</td></tr>
+              <tr><th>24</th><td>5</td><td>0</td><td>4</td><td>0</td><td>0</td></tr>
+            </tbody>
+          </table>
+          <p class="muted">These are task stages at one point in time, separate from the gameplay test counts. The released item under Build 23 was an archive task. The game entered private playtesting on 31 December.</p>
+        </div>
+      </details>
+      <div class="filters">
+        <label class="find"><i data-i="search"></i><input id="query" type="search" placeholder="Search builds, places or changes" aria-label="Search the build journal"></label>
+        <select id="status" aria-label="Filter by build status"><option value="">All stages</option><option value="public">Public playtests</option><option value="development">In development</option><option value="playtest">Private playtests</option><option value="trial">Trials</option><option value="checkpoint">Checkpoints</option></select>
+        <button id="reverse" class="btn"><i data-i="sort"></i><span>Newest first</span></button>
+      </div>
+      <p id="result" role="status"></p>
+      <div id="entries"></div>
+      <button class="btn outline" id="more">Show all entries</button>
+    </div>
+  </section>
+  </main>
+<footer><div class="wrap">
+  <a class="wordmark" href="#top"><img width="34" height="34" src="../assets/mark.svg" alt="">WingMates</a>
+  <p>Wings of Alagaësia is an unofficial fan project inspired by Christopher Paolini’s Inheritance Cycle. No affiliation or endorsement implied. <a href="../assets/OFL.txt">Cinzel license</a></p>
+  <a class="line" href="#top">Back to top ↑</a>
+</div></footer>
+<dialog aria-labelledby="dialogtitle" id="lesson">
+  <div class="sheet">
+    <button aria-label="Close lesson" class="close"><i data-i="x"></i></button>
+    <div class="kicker" id="lessonbranch"></div>
+    <h2 id="dialogtitle"></h2>
+    <p id="story"></p>
+    <div class="proof"><strong>What to check</strong><p id="check"></p></div>
+    <div id="resources"></div>
+    <div class="dialoglinks"><a id="readskill" class="line">Open SKILL.md <i data-i="external"></i></a><button class="line" id="next">Next skill <i data-i="arrow"></i></button></div>
+  </div>
+</dialog>
+<dialog id="viewer" aria-labelledby="plate-title">
+  <div class="viewer-head"><span id="plate-count"></span><h2 id="plate-title" aria-live="polite"></h2>
+    <button id="plate-close" aria-label="Close image" autofocus><i data-i="x"></i></button>
+  </div>
+  <div id="glass" tabindex="0" role="group" aria-label="Zoomable image. Tap to zoom, drag to pan, or use plus and minus.">
+    <img id="plate-image" alt="" draggable="false">
+  </div>
+  <div class="viewer-foot">
+    <div class="viewer-controls">
+      <button id="plate-prev" aria-label="Previous image">←</button>
+      <button id="plate-less" aria-label="Zoom out">−</button>
+      <button id="plate-reset" aria-label="Fit image to screen">100%</button>
+      <button id="plate-more" aria-label="Zoom in">+</button>
+      <button id="plate-next" aria-label="Next image">→</button>
+    </div>
+    <div id="plate-compare" role="group" aria-label="Compare at the same zoom" hidden>
+      <button>Early</button><button>Revised</button><button>Full</button>
+    </div>
+    <p id="plate-caption"></p>
+  </div>
+</dialog>
+</body>
+</html>

@@ -4,7 +4,7 @@
 
 Build a game with two AI agents using the same 21 skills, 27 Python utilities and three C++17 headers. Start with a player action, divide the work, then test the result in a packaged game. The skill tree works across art styles and game worlds.
 
-**[Make and test a 3D asset](plugins/wingmates/skills/guide/references/asset-workflow.md)** · [See the sketches and motion studies](https://fedefirefox.github.io/wingmates/#flight) · [Try the tools in the journal](https://fedefirefox.github.io/wingmates/#workshop)
+**[Make and test a 3D asset](plugins/wingmates/skills/guide/references/asset-workflow.md)** · [See the sketches and motion studies](https://fedefirefox.github.io/wingmates/journal/flight/) · [Try the tools in the journal](https://fedefirefox.github.io/wingmates/journal/workshop/)
 
 **[C++17 source and runnable example](cpp/README.md)** · [Python utilities](TOOLKIT.md) · [All 21 skills](plugins/wingmates/skills)
 
@@ -23,7 +23,7 @@ These are header-only implementations. [Run the example](cpp/example.cpp) or rev
 - [Choose a visual target](plugins/wingmates/skills/asset-intake/references/art-direction.md) for a blockout, a stylized finish or a realistic finish.
 - [Check hair geometry, garment strain and complete wingbeats](TOOLKIT.md#check-a-moving-character) using numeric exports from your own rig.
 
-**[Wings of Alagaësia](https://fedefirefox.github.io/wingmates/#case-study)** is an unofficial fan game built with these methods. [Play Build 22 free on Windows](https://fedefirefox96.itch.io/wings-of-alagaesia) or follow the [build journal](https://fedefirefox.github.io/wingmates/#journal). Game files and third-party assets stay outside the plugin.
+**[Wings of Alagaësia](https://fedefirefox.github.io/wingmates/#case-study)** is an unofficial fan game built with these methods. [Play Build 22 free on Windows](https://fedefirefox96.itch.io/wings-of-alagaesia) or follow the [build journal](https://fedefirefox.github.io/wingmates/journal/). Game files and third-party assets stay outside the plugin.
 
 ## Start here
 
@@ -58,11 +58,11 @@ The plugin supplies instructions, an optional local task ledger and source files
 
 ## Maintain the guide
 
-The [Wings of Alagaësia journal](https://fedefirefox.github.io/wingmates/#journal) pairs in-game video with zoomable frames. Open [Faces](https://fedefirefox.github.io/wingmates/#cast) for the expression tests, [Architecture](https://fedefirefox.github.io/wingmates/#architecture) for the river town and library, or the [frame study](https://fedefirefox.github.io/wingmates/#study) to compare three passes over a mountain lake. Each clip plays on request. The build archive keeps its own search, stage filter and sort order.
+The [Wings of Alagaësia journal](https://fedefirefox.github.io/wingmates/journal/) opens with the [21 skills](https://fedefirefox.github.io/wingmates/skills/) and six playable examples. Pick a clip to see the goal, how the team approached it and what they checked. The eight stories below have individual links, close-ups and short gameplay recordings. Open [Faces](https://fedefirefox.github.io/wingmates/journal/faces/) for the expression tests, [Architecture](https://fedefirefox.github.io/wingmates/journal/architecture/) for the river town and library, or the [frame study](https://fedefirefox.github.io/wingmates/journal/frame-study/) to compare three passes over a mountain lake. Each clip plays on request. The build archive keeps its own search, stage filter and sort order.
 
-Every build gets a journal update and a review of the solutions both agents used. Generalize each useful first-party script and include its test, or record the precise limitation privately. Use `python tools/verify.py --build A23 --stage development` with the current tag and stage. After publishing, add `--live` to compare GitHub Pages with the reviewed site.
+Every build gets a journal update and a review of the solutions both agents used. Generalize each useful first-party script and include its test, or record the precise limitation privately. Use `python tools/verify.py --build A23 --stage playtest` with the current tag and stage. After publishing, add `--live` to compare GitHub Pages with the reviewed site.
 
-Use [AGENTS.md](AGENTS.md) for the publication boundary. Run `python tools/build.py` to regenerate the web data from reviewed editorial JSON and skill headers. Run `python tools/verify.py` and `python tools/test_board.py`. Serve `docs/` locally or open its index offline. GitHub Pages uses `main /docs`. The journal is a reviewed snapshot. No private tracker is synchronized automatically.
+Use [AGENTS.md](AGENTS.md) for the publication boundary. Edit the introduction in `editorial/index.html`, the story fragments under `editorial/journal/`, and the navigation and clip captions in `editorial/topics.json` and `editorial/showcase.json`. Run `python tools/build.py` to regenerate the homepage, topic pages, individual skill pages and web data from those sources and the skill guides. Run `python tools/verify.py` and `python tools/test_board.py`. Serve `docs/` locally or open its index offline. GitHub Pages uses `main /docs`. The journal is a reviewed snapshot. No private tracker is synchronized automatically.
 
 ## Rights
 

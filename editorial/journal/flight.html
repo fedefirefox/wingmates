@@ -1,0 +1,47 @@
+<article id="flight" class="feature">
+  <div class="feature-film">
+    <video controls muted playsinline preload="none" loop poster="assets/journal/saphira.webp" aria-label="Saphira in flight over the lake, silent gameplay clip" src="assets/journal/flight.mp4"></video>
+    <div class="film-legend"><span>In-game footage · No sound</span>
+      <a href="assets/journal/saphira.webp" data-plate="Saphira in flight" data-description="At full extension, the tips of Saphira’s wings are 28.8 metres apart.">Enlarge still <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="prose">
+    <div class="kicker">01 &nbsp; / &nbsp; Flight</div>
+    <h3>One long wingbeat</h3>
+    <p>Saphira stretches her wings to <strong>28.8 metres</strong>. Watch her wrists start the downstroke. The tips follow a moment later, then the whole wing opens into a glide.</p>
+    <p>We replayed the same flight and measured the time between beats. The median went from 1.2 to 1.6 seconds. That extra moment lets the wings carry her weight.</p>
+    <details class="method"><summary>From rig to landing</summary><p>We lengthened the wing bones and checked the fold at the wrist, the rider’s seat and the clearance under each tip. A second pass from the side showed whether the legs followed the turn from the hip. We then flew between trunks and watched the wings close before touchdown.</p></details>
+    <div class="comparison">
+      <figure><a href="assets/journal/early-legs.webp" data-plate="Early flight trial" data-description="Follow the leg from the hip to the foot."><img loading="lazy" src="assets/journal/early-legs.webp" alt="The earlier hind-leg pose in flight"></a><figcaption>Early leg pose</figcaption></figure>
+      <figure><a href="assets/journal/new-legs.webp" data-plate="Revised flight trial" data-description="Compare the angle at the knee and how far the lower leg extends."><img loading="lazy" src="assets/journal/new-legs.webp" alt="The revised knee and ankle in flight"></a><figcaption>Revised extension</figcaption></figure>
+    </div>
+    <button class="line" data-skill="flight">How we test flight <i data-i="arrow"></i></button>
+  </div>
+  <section class="fieldbook" aria-label="Flight studies">
+    <h4>Flight studies</h4>
+    <figure data-tab="Wingspan" id="task-wingspan">
+      <a href="assets/journal/wingspans.jpg" data-plate="Choosing a silhouette"><img loading="lazy" width="2480" height="1320" src="assets/journal/wingspans.jpg" alt="Four rows of Saphira’s wing proportions, seen from above, ahead and in profile."></a>
+      <figcaption><h5>Choosing a silhouette</h5><p>We put four wing shapes through the same poses before touching the flight animation. Start with the left column. How much of the outline belongs to the wings, and how much to the body? We chose a span of 28.8 metres.</p>
+        <div class="recipe"><button data-tool="resize_chain">resize_chain.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Wingbeat" id="task-wingbeat">
+      <a href="assets/journal/wingbeat.jpg" data-plate="Eight moments in one beat"><img loading="lazy" width="2040" height="952" src="assets/journal/wingbeat.jpg" alt="Front and side drawings of the original and revised strokes over eight moments."></a>
+      <figcaption><h5>Eight moments in one beat</h5><p>Read each row from left to right. In the revised stroke below, the wrists pull in on the way up. The tips bend back as the wing pushes down. These planning drawings gave us poses to look for in the game.</p>
+        <div class="recipe"><button data-tool="blender_trace">blender_trace.py</button><button data-tool="wing_motion">wing_motion.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Legs" id="task-legs">
+      <a href="assets/journal/knees.jpg" data-plate="A small change at the ankle"><img loading="lazy" width="1920" height="810" src="assets/journal/knees.jpg" alt="Two pairs of in-game close-ups of Saphira’s hind legs before and after the revision."></a>
+      <figcaption><h5>A small change at the ankle</h5><p>The first pass held the legs almost straight behind the body. We bent the knees and turned the feet in. Checking two angles helped separate a change in pose from a trick of the camera.</p>
+        <div class="recipe"><button data-tool="pose_sheet">pose_sheet.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="In flight" id="task-in-flight">
+      <a href="assets/journal/airborne.jpg" data-plate="Back over the mountains"><img loading="lazy" width="1920" height="1080" src="assets/journal/airborne.jpg" alt="Four in-game views of Saphira in a steep bank above the mountains."></a>
+      <figcaption><h5>Back over the mountains</h5><p>With the new motion in the game, we watched from below, above and just behind the saddle. Follow the tail through the turn and check where the feet sit relative to the rider.</p>
+        <div class="recipe"><button data-tool="chase">chase.hpp</button></div>
+      </figcaption>
+    </figure>
+  </section>
+</article>

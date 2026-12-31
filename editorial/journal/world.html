@@ -1,0 +1,45 @@
+<article id="world" class="feature">
+  <div class="feature-film">
+    <video controls muted playsinline loop preload="none" poster="assets/journal/water.webp" src="assets/journal/water.mp4" aria-label="Low flight along a mountain lake, silent gameplay clip"></video>
+    <div class="film-legend"><span>Water and terrain</span><a href="assets/journal/water.webp" data-plate="Reflections on the lake" data-description="Follow the mountains and the clouds reflected in the moving water.">Enlarge still <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <div class="prose">
+    <div class="kicker">06 &nbsp; / &nbsp; Land &amp; water</div>
+    <h3>A mountain in the water</h3>
+    <p>Skim the lake and the peaks slide across the ripples. A second camera under the surface draws the reflection. In a crowded street it could still be drawing a harbour hidden behind houses.</p>
+    <p>Claude Code changed how the ground is shaded and limited that camera to visible water. Codex checked the camera positions, compared the frames and flagged a narrow inlet that changed colour in a turn.</p>
+    <details class="method" id="speed">
+      <summary>How fast does it run?</summary>
+      <p>We alternated builds on one RTX 4050 laptop, using the same routes, hour and High preset at 2560 × 1440. The numbers show milliseconds per frame. Lower is faster.</p>
+      <table>
+        <thead><tr><th>Route</th><th>Build 22</th><th>Build 23</th></tr></thead>
+        <tbody>
+          <tr><th>Valley</th><td>20.1</td><td>20.9</td></tr>
+          <tr><th>Elven forest</th><td>18.9</td><td>19.0</td></tr>
+          <tr><th>Beors</th><td>15.5</td><td>22.4</td></tr>
+          <tr><th>Teirm</th><td>20.0</td><td>27.9</td></tr>
+          <tr><th>Aberon</th><td>18.4</td><td>25.0</td></tr>
+          <tr><th>Ellesméra</th><td>23.2</td><td>27.3</td></tr>
+        </tbody>
+      </table>
+      <p>The forest flight is almost level. The Beors still cost about seven extra milliseconds per frame. Distant terrain is the next place to look.</p>
+      <p>On a separate walk through Teirm, a close-up kept switching on and off as people came into view. We made the camera wait for a steady target. On the next walk the longest pause fell from 222 to 151 milliseconds. Two frames still took over a tenth of a second. That is long enough to interrupt a turn.</p>
+    </details>
+    <button class="line" data-skill="terrain-water">How we test water <i data-i="arrow"></i></button>
+  </div>
+  <section class="fieldbook" aria-label="Light and movement">
+    <h4>Light and movement</h4>
+    <figure data-tab="Daylight" id="task-daylight">
+      <a href="assets/journal/daylight.jpg" data-plate="Seven hours on one patch of ground"><img loading="lazy" width="1920" height="1080" src="assets/journal/daylight.jpg" alt="Seven views of two figures at different hours on the same grassy field."></a>
+      <figcaption><h5>Seven hours on one patch of ground</h5><p>The figures stay in place while their shadows travel across the grass. Holding the scene still let us check when a face falls into shade and how long the silhouettes stay easy to read.</p>
+        <div class="recipe"><button data-tool="paired_frames">paired_frames.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Dive and land" id="task-dive-and-land">
+      <a href="assets/journal/dive.jpg" data-plate="Through the surface"><img loading="lazy" width="1920" height="1080" src="assets/journal/dive.jpg" alt="Rows of flight, diving, swimming and landing poses from a movement trial."></a>
+      <figcaption><h5>Through the surface</h5><p>Read across the middle rows. As Saphira rolls into a dive, the surface passes over the camera and the mountains vanish. We followed the wings into the water, then checked the fold on the ground in a separate landing pass.</p>
+        <div class="recipe"><button data-tool="wing_motion">wing_motion.py</button><button data-tool="chase">chase.hpp</button></div>
+      </figcaption>
+    </figure>
+  </section>
+</article>

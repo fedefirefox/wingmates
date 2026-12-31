@@ -1,0 +1,56 @@
+[
+  [
+    "Flight",
+    "bank.webp",
+    "flight",
+    "flight",
+    "Give the wings some weight",
+    "We chose a 28.8-metre span. Claude Code gave the wrists a head start on the downstroke and let the tips follow.",
+    "Codex timed the same stretch of flight. The median beat went from 1.2 to 1.6 seconds. Then we tried landing among the trees."
+  ],
+  [
+    "Fighting",
+    "parry.webp",
+    "parry",
+    "fighting",
+    "Let Brom finish the swing",
+    "An early attack landed and cut straight to a walk. We kept the lunge and recovery together so the player can see when to counter.",
+    "We stepped through the parry, tracking Brom’s planted foot and sword tip until he regained his stance. Then we tried the same timing in a group fight."
+  ],
+  [
+    "Faces",
+    "arya.webp",
+    "arya",
+    "faces",
+    "Keep Arya recognisable in motion",
+    "Once the right head was visible in Unreal, we moved the key light to the side and reduced the light filling the shadows.",
+    "We replayed the same expressions on six faces, then checked the hairline and eyes again at four and ten metres."
+  ],
+  [
+    "Dragons",
+    "glaedr.webp",
+    "glaedr",
+    "dragons",
+    "Show how big Glaedr is",
+    "We placed Glaedr beside a hut in the meadow. Eragon and the doorway give you two familiar sizes to compare with the dragon.",
+    "We walked right up to his eye. In the darkness of Shruikan’s hall we tried again, watching for the glint that tells you where he’s looking."
+  ],
+  [
+    "Architecture",
+    "library.webp",
+    "library",
+    "architecture",
+    "Build a library around a living tree",
+    "The stairs wind up the trunk to a gallery. We planned the route through the room before filling the shelves.",
+    "We walked through the door, climbed the stairs and looked down to see whether the player could still read the room."
+  ],
+  [
+    "Water",
+    "water.webp",
+    "water",
+    "frame-study",
+    "Keep the inlet blue in a turn",
+    "A few sample points missed a narrow arm of water. Claude Code changed the reflection test to cover whole patches of the lake.",
+    "Codex aligned three passes. The inlet stayed blue. A flash at frame 222 showed up in both later recordings, so we checked the frames either side."
+  ]
+]

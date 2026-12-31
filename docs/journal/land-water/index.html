@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081718">
+  <meta name="description" content="How to keep a mountain in the lake at flying speed.">
+  <title>Land and water · Wings of Alagaësia · WingMates</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+  <link rel="preload" href="../../assets/Cinzel.ttf" as="font" type="font/ttf" crossorigin>
+  <meta property="og:title" content="Land and water · Wings of Alagaësia · WingMates">
+  <meta property="og:description" content="How to keep a mountain in the lake at flying speed.">
+  <meta property="og:image" content="https://fedefirefox.github.io/wingmates/assets/journal/water.webp">
+  <meta property="og:url" content="https://fedefirefox.github.io/wingmates/journal/land-water/">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../../journal.css">
+  <script defer src="../../content.js"></script>
+  <script defer src="../../app.js"></script>
+  <script defer src="../../journal.js"></script>
+  <link rel="canonical" href="https://fedefirefox.github.io/wingmates/journal/land-water/">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="../../index.html#top"><img src="../../assets/mark.svg" width="48" height="48" alt="">WingMates</a>
+    <button class="menubtn" aria-expanded="false" aria-controls="navlinks" aria-label="Toggle navigation"><i data-i="menu"></i></button>
+    <nav id="navlinks" aria-label="Main">
+      <a href="../../index.html#skills">Skill tree</a><a href="../../index.html#toolkit">Code library</a><a href="../../index.html#workflow">Workflow</a><a href="../../index.html#journal">Game journal</a><a href="../../index.html#install">Install</a><a class="channel" href="https://www.youtube.com/@fedephysics8100"><i data-i="play"></i>YouTube</a>
+    </nav>
+    <a class="github btn" href="https://github.com/fedefirefox/wingmates"><i data-i="github"></i> GitHub <i data-i="external"></i></a>
+  </div>
+</header>
+<main id="main" class="chapter"><div id="journal" class="journal">
+<div class="wrap"><div class="topic-line"><a href="../../journal/index.html">← All topics</a><span>Wings of Alagaësia &nbsp; / &nbsp; Exploring the world</span><details class="topic-menu"><summary>Jump to</summary><div><a href="../flight/index.html">Flight</a><a href="../dragons/index.html">Dragons</a><a href="../faces/index.html">Faces</a><a href="../fighting/index.html">Fighting</a><a href="../architecture/index.html">Architecture</a><a href="../frame-study/index.html">Frame study</a><a href="../workshop/index.html">3D workshop</a></div></details></div>
+<article id="world" class="feature">
+  <div class="feature-film">
+    <video controls muted playsinline loop preload="none" poster="../../assets/journal/water.webp" src="../../assets/journal/water.mp4" aria-label="Low flight along a mountain lake, silent gameplay clip"></video>
+    <div class="film-legend"><span>Water and terrain</span><a href="../../assets/journal/water.webp" data-plate="Reflections on the lake" data-description="Follow the mountains and the clouds reflected in the moving water.">Enlarge still <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <div class="prose">
+    <div class="kicker">06 &nbsp; / &nbsp; Land and water</div>
+    <h1>A mountain in the water</h1>
+    <p>Skim the lake and the peaks slide across the ripples. A second camera under the surface draws the reflection. In a crowded street it could still be drawing a harbour hidden behind houses.</p>
+    <p>Claude Code changed how the ground is shaded and limited that camera to visible water. Codex checked the camera positions, compared the frames and flagged a narrow inlet that changed colour in a turn.</p>
+    <details class="method" id="speed">
+      <summary>How fast does it run?</summary>
+      <p>We alternated builds on one RTX 4050 laptop, using the same routes, hour and High preset at 2560 × 1440. The numbers show milliseconds per frame. Lower is faster.</p>
+      <table>
+        <thead><tr><th>Route</th><th>Build 22</th><th>Build 23</th></tr></thead>
+        <tbody>
+          <tr><th>Valley</th><td>20.1</td><td>20.9</td></tr>
+          <tr><th>Elven forest</th><td>18.9</td><td>19.0</td></tr>
+          <tr><th>Beors</th><td>15.5</td><td>22.4</td></tr>
+          <tr><th>Teirm</th><td>20.0</td><td>27.9</td></tr>
+          <tr><th>Aberon</th><td>18.4</td><td>25.0</td></tr>
+          <tr><th>Ellesméra</th><td>23.2</td><td>27.3</td></tr>
+        </tbody>
+      </table>
+      <p>The forest flight is almost level. The Beors still cost about seven extra milliseconds per frame. Distant terrain is the next place to look.</p>
+      <p>On a separate walk through Teirm, a close-up kept switching on and off as people came into view. We made the camera wait for a steady target. On the next walk the longest pause fell from 222 to 151 milliseconds. Two frames still took over a tenth of a second. That is long enough to interrupt a turn.</p>
+    </details>
+    <button class="line" data-skill="terrain-water">How we test water <i data-i="arrow"></i></button>
+  </div>
+  <section class="fieldbook" aria-label="Light and movement">
+    <h4>Light and movement</h4>
+    <figure data-tab="Daylight" id="task-daylight">
+      <a href="../../assets/journal/daylight.jpg" data-plate="Seven hours on one patch of ground"><img loading="lazy" width="1920" height="1080" src="../../assets/journal/daylight.jpg" alt="Seven views of two figures at different hours on the same grassy field."></a>
+      <figcaption><h5>Seven hours on one patch of ground</h5><p>The figures stay in place while their shadows travel across the grass. Holding the scene still let us check when a face falls into shade and how long the silhouettes stay easy to read.</p>
+        <div class="recipe"><button data-tool="paired_frames">paired_frames.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Dive and land" id="task-dive-and-land">
+      <a href="../../assets/journal/dive.jpg" data-plate="Through the surface"><img loading="lazy" width="1920" height="1080" src="../../assets/journal/dive.jpg" alt="Rows of flight, diving, swimming and landing poses from a movement trial."></a>
+      <figcaption><h5>Through the surface</h5><p>Read across the middle rows. As Saphira rolls into a dive, the surface passes over the camera and the mountains vanish. We followed the wings into the water, then checked the fold on the ground in a separate landing pass.</p>
+        <div class="recipe"><button data-tool="wing_motion">wing_motion.py</button><button data-tool="chase">chase.hpp</button></div>
+      </figcaption>
+    </figure>
+  </section>
+</article>
+<div class="chapter-pager"><a rel="prev" href="../architecture/index.html">← Architecture</a><a rel="next" href="../frame-study/index.html">Frame study →</a></div>
+<div class="play-foot"><a href="../../journal/index.html">Explore the journal</a><a href="https://fedefirefox96.itch.io/wings-of-alagaesia#download">Play Build 22 free on itch.io ↗</a></div></div></div></main>
+<footer><div class="wrap">
+  <a class="wordmark" href="#top"><img width="34" height="34" src="../../assets/mark.svg" alt="">WingMates</a>
+  <p>Wings of Alagaësia is an unofficial fan project inspired by Christopher Paolini’s Inheritance Cycle. No affiliation or endorsement implied. <a href="../../assets/OFL.txt">Cinzel license</a></p>
+  <a class="line" href="#top">Back to top ↑</a>
+</div></footer>
+<dialog aria-labelledby="dialogtitle" id="lesson">
+  <div class="sheet">
+    <button aria-label="Close lesson" class="close"><i data-i="x"></i></button>
+    <div class="kicker" id="lessonbranch"></div>
+    <h2 id="dialogtitle"></h2>
+    <p id="story"></p>
+    <div class="proof"><strong>What to check</strong><p id="check"></p></div>
+    <div id="resources"></div>
+    <div class="dialoglinks"><a id="readskill" class="line">Open SKILL.md <i data-i="external"></i></a><button class="line" id="next">Next skill <i data-i="arrow"></i></button></div>
+  </div>
+</dialog>
+<dialog id="viewer" aria-labelledby="plate-title">
+  <div class="viewer-head"><span id="plate-count"></span><h2 id="plate-title" aria-live="polite"></h2>
+    <button id="plate-close" aria-label="Close image" autofocus><i data-i="x"></i></button>
+  </div>
+  <div id="glass" tabindex="0" role="group" aria-label="Zoomable image. Tap to zoom, drag to pan, or use plus and minus.">
+    <img id="plate-image" alt="" draggable="false">
+  </div>
+  <div class="viewer-foot">
+    <div class="viewer-controls">
+      <button id="plate-prev" aria-label="Previous image">←</button>
+      <button id="plate-less" aria-label="Zoom out">−</button>
+      <button id="plate-reset" aria-label="Fit image to screen">100%</button>
+      <button id="plate-more" aria-label="Zoom in">+</button>
+      <button id="plate-next" aria-label="Next image">→</button>
+    </div>
+    <div id="plate-compare" role="group" aria-label="Compare at the same zoom" hidden>
+      <button>Early</button><button>Revised</button><button>Full</button>
+    </div>
+    <p id="plate-caption"></p>
+  </div>
+</dialog>
+</body>
+</html>
