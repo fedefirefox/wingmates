@@ -1,0 +1,62 @@
+<article id="workshop" class="spread">
+  <div class="kicker">08 &nbsp; / &nbsp; The 3D workshop</div>
+  <h3>From the workbench to the game</h3>
+  <p class="study-lede">Pick an asset to see the sketch or test render. Each script opens a short guide with a sample call, a way to check the result and a link to the source. These are portable versions of the techniques we used.</p>
+  <section class="fieldbook" aria-label="Asset studies">
+    <h4>Asset studies</h4>
+    <figure data-tab="Sculpt" id="task-sculpt">
+      <a href="assets/journal/body.jpg" data-plate="Does the thigh belong to the body?"><img loading="lazy" src="assets/journal/body.jpg" alt="Two sets of untextured side, front and rear views of a dragon’s hindquarters."></a>
+      <figcaption><h5>Does the thigh belong to the body?</h5><p>Scales hid the join between leg and flank. We turned off the colour and compared the same three views. Tapered guides gave the thigh volume, then nearby details followed the edited skin.</p>
+        <div class="recipe"><button data-tool="pose_sheet">pose_sheet.py</button><button data-tool="scale_rows">scale_rows.py</button><button data-tool="capsule_fit">capsule_fit.py</button><button data-tool="follow_skin">follow_skin.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Feet" id="task-feet">
+      <a href="assets/journal/claw.jpg" data-plate="Give the foot a resting pose"><img loading="lazy" src="assets/journal/claw.jpg" alt="Three clay studies of the foot at different angles in the airflow."></a>
+      <figcaption><h5>Give the foot a resting pose</h5><p>The foot swung like a pendulum in the first flight test. We tried a bent knee and a narrower range at the ankle. Compare the relationship between the heel and the tail as the foot comes up.</p>
+        <div class="recipe"><button data-tool="resize_chain">resize_chain.py</button><button data-tool="blender_trace">blender_trace.py</button><button data-tool="wing_motion">wing_motion.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Hair" id="task-hair">
+      <a href="assets/journal/groom.jpg" data-plate="Break up the outline"><img loading="lazy" src="assets/journal/groom.jpg" alt="Three black hair grooms against a neutral background."></a>
+      <figcaption><h5>Break up the outline</h5><p>Start at the fringe. Looser locks change the outline without moving the skull. We sampled neighbouring points on the strands to locate sharp bends, then checked them against the face in sunlight. A curl can be intentional.</p>
+        <div class="recipe"><button data-tool="strand_shape">strand_shape.py</button><button data-tool="portrait_metrics">portrait_metrics.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Cloth" id="task-cloth">
+      <a href="assets/journal/collar.jpg" data-plate="Find the skin showing through"><img loading="lazy" src="assets/journal/collar.jpg" alt="Two versions of a laced collar with small dark gaps near the seam in the first."></a>
+      <figcaption><h5>Find the skin showing through</h5><p>Look along the edge above the laces. Small gaps appeared where the collar crossed the shirt. We checked the spacing between layers and the stretch within each layer separately. The next check is a turn of the head.</p>
+        <div class="recipe"><button data-tool="layer_gap">layer_gap.py</button><button data-tool="cloth_strain">cloth_strain.py</button><button data-tool="mesh_bridge">mesh_bridge.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Armour" id="task-armour">
+      <a href="assets/journal/plate.jpg" data-plate="Keep a bright rim on the plate"><img loading="lazy" src="assets/journal/plate.jpg" alt="A metal shoulder plate and its separate narrow trim against black."></a>
+      <figcaption><h5>Keep a bright rim on the plate</h5><p>The highlight on the rim gives this small plate its thickness. To check an export, compare its material slots and outline before and after import. Then turn the character so the light moves across the metal.</p>
+        <div class="recipe"><button data-tool="mesh_report">mesh_report.py</button><button data-tool="check_mesh">check_mesh.py</button><button data-tool="material_children">material_children.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Equipment" id="task-equipment">
+      <a href="assets/journal/outfit.jpg" data-plate="Try the complete outfit"><img loading="lazy" src="assets/journal/outfit.jpg" alt="Several views of belts, blades and fitted armour on a moving character."></a>
+      <figcaption><h5>Try the complete outfit</h5><p>A belt can sit correctly at rest and slide into an arm when the sword rises. Compare the weapon hand, waist and shoulder from the front and the back. Check one full attack before testing a crowd.</p>
+        <div class="recipe"><button data-tool="compare_rig">compare_rig.py</button><button data-tool="fbx_timing">fbx_timing.py</button><button data-tool="strike_trace">strike_trace.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Doors" id="task-doors">
+      <a href="assets/journal/door.jpg" data-plate="Measure the gap with the door open"><img loading="lazy" src="assets/journal/door.jpg" alt="Four close views of a wooden door with metal straps and a hanging ring."></a>
+      <figcaption><h5>Measure the gap with the door open</h5><p>The ring, hinge and wood give the door a sense of scale. Collision has a separate job. A single hull around the frame can block the opening. Test each jamb and the lintel, then walk through with the door swung open.</p>
+        <div class="recipe"><button data-tool="mesh_report">mesh_report.py</button><button data-tool="check_mesh">check_mesh.py</button><button data-tool="clearance">clearance.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Smoke" id="task-smoke">
+      <a href="assets/journal/smoke.jpg" data-plate="Read the shape against the sky"><img loading="lazy" src="assets/journal/smoke.jpg" alt="Workshop tests of smoke plumes beside isolated puffs at different sizes."></a>
+      <figcaption><h5>Read the shape against the sky</h5><p>The individual puffs on the right build up into the plumes on the left. Compare the plume against the background in motion. Then look for abrupt changes in brightness, especially where several layers overlap.</p>
+        <div class="recipe"><button data-tool="frame_flash">frame_flash.py</button><button data-tool="profile_summary">profile_summary.py</button></div>
+      </figcaption>
+    </figure>
+  </section>
+  <div class="study-notes">
+    <div><h4>01 &nbsp; Shape</h4><p>Give one agent a duplicate of your own mesh. In Blender, render the same poses in plain grey. Save the camera, rig and frame numbers with the sketch.</p></div>
+    <div><h4>02 &nbsp; Transfer</h4><p>Exchange numeric arrays with Python. Compare the revised mesh with the original. Check units, material slots and collision again after import into Unreal.</p></div>
+    <div><h4>03 &nbsp; Play</h4><p>Give the second agent the original route and the intended change. Record matching runs. FFmpeg can flag a suspicious frame. Watch it in context before accepting the result.</p></div>
+  </div>
+  <div class="workshop-links"><a class="btn outline" href="https://github.com/fedefirefox/wingmates/blob/main/plugins/wingmates/skills/guide/references/asset-workflow.md">Follow the 3D walkthrough <i data-i="external"></i></a><a class="line" href="#toolkit">Browse all 30 tools ↑</a><a class="line" href="#install">Install WingMates ↓</a></div>
+</article>

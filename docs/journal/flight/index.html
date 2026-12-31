@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081718">
+  <meta name="description" content="How a longer wing changes takeoff, turning and landing.">
+  <title>Flight · Wings of Alagaësia · WingMates</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+  <link rel="preload" href="../../assets/Cinzel.ttf" as="font" type="font/ttf" crossorigin>
+  <meta property="og:title" content="Flight · Wings of Alagaësia · WingMates">
+  <meta property="og:description" content="How a longer wing changes takeoff, turning and landing.">
+  <meta property="og:image" content="https://fedefirefox.github.io/wingmates/assets/journal/saphira.webp">
+  <meta property="og:url" content="https://fedefirefox.github.io/wingmates/journal/flight/">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../../journal.css">
+  <script defer src="../../content.js"></script>
+  <script defer src="../../app.js"></script>
+  <script defer src="../../journal.js"></script>
+  <link rel="canonical" href="https://fedefirefox.github.io/wingmates/journal/flight/">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="../../index.html#top"><img src="../../assets/mark.svg" width="48" height="48" alt="">WingMates</a>
+    <button class="menubtn" aria-expanded="false" aria-controls="navlinks" aria-label="Toggle navigation"><i data-i="menu"></i></button>
+    <nav id="navlinks" aria-label="Main">
+      <a href="../../index.html#skills">Skill tree</a><a href="../../index.html#toolkit">Code library</a><a href="../../index.html#workflow">Workflow</a><a href="../../index.html#journal">Game journal</a><a href="../../index.html#install">Install</a><a class="channel" href="https://www.youtube.com/@fedephysics8100"><i data-i="play"></i>YouTube</a>
+    </nav>
+    <a class="github btn" href="https://github.com/fedefirefox/wingmates"><i data-i="github"></i> GitHub <i data-i="external"></i></a>
+  </div>
+</header>
+<main id="main" class="chapter"><div id="journal" class="journal">
+<div class="wrap"><div class="topic-line"><a href="../../journal/index.html">← All topics</a><span>Wings of Alagaësia &nbsp; / &nbsp; Flight and dragons</span><details class="topic-menu"><summary>Jump to</summary><div><a href="../dragons/index.html">Dragons</a><a href="../faces/index.html">Faces</a><a href="../fighting/index.html">Fighting</a><a href="../architecture/index.html">Architecture</a><a href="../land-water/index.html">Land and water</a><a href="../frame-study/index.html">Frame study</a><a href="../workshop/index.html">3D workshop</a></div></details></div>
+<article id="flight" class="feature">
+  <div class="feature-film">
+    <video controls muted playsinline preload="none" loop poster="../../assets/journal/saphira.webp" aria-label="Saphira in flight over the lake, silent gameplay clip" src="../../assets/journal/flight.mp4"></video>
+    <div class="film-legend"><span>In-game footage · No sound</span>
+      <a href="../../assets/journal/saphira.webp" data-plate="Saphira in flight" data-description="At full extension, the tips of Saphira’s wings are 28.8 metres apart.">Enlarge still <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="prose">
+    <div class="kicker">01 &nbsp; / &nbsp; Flight</div>
+    <h1>One long wingbeat</h1>
+    <p>Saphira stretches her wings to <strong>28.8 metres</strong>. Watch her wrists start the downstroke. The tips follow a moment later, then the whole wing opens into a glide.</p>
+    <p>We replayed the same flight and measured the time between beats. The median went from 1.2 to 1.6 seconds. That extra moment lets the wings carry her weight.</p>
+    <details class="method"><summary>From rig to landing</summary><p>We lengthened the wing bones and checked the fold at the wrist, the rider’s seat and the clearance under each tip. A second pass from the side showed whether the legs followed the turn from the hip. We then flew between trunks and watched the wings close before touchdown.</p></details>
+    <div class="comparison">
+      <figure><a href="../../assets/journal/early-legs.webp" data-plate="Early flight trial" data-description="Follow the leg from the hip to the foot."><img loading="lazy" src="../../assets/journal/early-legs.webp" alt="The earlier hind-leg pose in flight"></a><figcaption>Early leg pose</figcaption></figure>
+      <figure><a href="../../assets/journal/new-legs.webp" data-plate="Revised flight trial" data-description="Compare the angle at the knee and how far the lower leg extends."><img loading="lazy" src="../../assets/journal/new-legs.webp" alt="The revised knee and ankle in flight"></a><figcaption>Revised extension</figcaption></figure>
+    </div>
+    <button class="line" data-skill="flight">How we test flight <i data-i="arrow"></i></button>
+  </div>
+  <section class="fieldbook" aria-label="Flight studies">
+    <h4>Flight studies</h4>
+    <figure data-tab="Wingspan" id="task-wingspan">
+      <a href="../../assets/journal/wingspans.jpg" data-plate="Choosing a silhouette"><img loading="lazy" width="2480" height="1320" src="../../assets/journal/wingspans.jpg" alt="Four rows of Saphira’s wing proportions, seen from above, ahead and in profile."></a>
+      <figcaption><h5>Choosing a silhouette</h5><p>We put four wing shapes through the same poses before touching the flight animation. Start with the left column. How much of the outline belongs to the wings, and how much to the body? We chose a span of 28.8 metres.</p>
+        <div class="recipe"><button data-tool="resize_chain">resize_chain.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Wingbeat" id="task-wingbeat">
+      <a href="../../assets/journal/wingbeat.jpg" data-plate="Eight moments in one beat"><img loading="lazy" width="2040" height="952" src="../../assets/journal/wingbeat.jpg" alt="Front and side drawings of the original and revised strokes over eight moments."></a>
+      <figcaption><h5>Eight moments in one beat</h5><p>Read each row from left to right. In the revised stroke below, the wrists pull in on the way up. The tips bend back as the wing pushes down. These planning drawings gave us poses to look for in the game.</p>
+        <div class="recipe"><button data-tool="blender_trace">blender_trace.py</button><button data-tool="wing_motion">wing_motion.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Legs" id="task-legs">
+      <a href="../../assets/journal/knees.jpg" data-plate="A small change at the ankle"><img loading="lazy" width="1920" height="810" src="../../assets/journal/knees.jpg" alt="Two pairs of in-game close-ups of Saphira’s hind legs before and after the revision."></a>
+      <figcaption><h5>A small change at the ankle</h5><p>The first pass held the legs almost straight behind the body. We bent the knees and turned the feet in. Checking two angles helped separate a change in pose from a trick of the camera.</p>
+        <div class="recipe"><button data-tool="pose_sheet">pose_sheet.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="In flight" id="task-in-flight">
+      <a href="../../assets/journal/airborne.jpg" data-plate="Back over the mountains"><img loading="lazy" width="1920" height="1080" src="../../assets/journal/airborne.jpg" alt="Four in-game views of Saphira in a steep bank above the mountains."></a>
+      <figcaption><h5>Back over the mountains</h5><p>With the new motion in the game, we watched from below, above and just behind the saddle. Follow the tail through the turn and check where the feet sit relative to the rider.</p>
+        <div class="recipe"><button data-tool="chase">chase.hpp</button></div>
+      </figcaption>
+    </figure>
+  </section>
+</article>
+<div class="chapter-pager"><a href="../../journal/index.html">← All topics</a><a rel="next" href="../dragons/index.html">Dragons →</a></div>
+<div class="play-foot"><a href="../../journal/index.html">Explore the journal</a><a href="https://fedefirefox96.itch.io/wings-of-alagaesia#download">Play Build 22 free on itch.io ↗</a></div></div></div></main>
+<footer><div class="wrap">
+  <a class="wordmark" href="#top"><img width="34" height="34" src="../../assets/mark.svg" alt="">WingMates</a>
+  <p>Wings of Alagaësia is an unofficial fan project inspired by Christopher Paolini’s Inheritance Cycle. No affiliation or endorsement implied. <a href="../../assets/OFL.txt">Cinzel license</a></p>
+  <a class="line" href="#top">Back to top ↑</a>
+</div></footer>
+<dialog aria-labelledby="dialogtitle" id="lesson">
+  <div class="sheet">
+    <button aria-label="Close lesson" class="close"><i data-i="x"></i></button>
+    <div class="kicker" id="lessonbranch"></div>
+    <h2 id="dialogtitle"></h2>
+    <p id="story"></p>
+    <div class="proof"><strong>What to check</strong><p id="check"></p></div>
+    <div id="resources"></div>
+    <div class="dialoglinks"><a id="readskill" class="line">Open SKILL.md <i data-i="external"></i></a><button class="line" id="next">Next skill <i data-i="arrow"></i></button></div>
+  </div>
+</dialog>
+<dialog id="viewer" aria-labelledby="plate-title">
+  <div class="viewer-head"><span id="plate-count"></span><h2 id="plate-title" aria-live="polite"></h2>
+    <button id="plate-close" aria-label="Close image" autofocus><i data-i="x"></i></button>
+  </div>
+  <div id="glass" tabindex="0" role="group" aria-label="Zoomable image. Tap to zoom, drag to pan, or use plus and minus.">
+    <img id="plate-image" alt="" draggable="false">
+  </div>
+  <div class="viewer-foot">
+    <div class="viewer-controls">
+      <button id="plate-prev" aria-label="Previous image">←</button>
+      <button id="plate-less" aria-label="Zoom out">−</button>
+      <button id="plate-reset" aria-label="Fit image to screen">100%</button>
+      <button id="plate-more" aria-label="Zoom in">+</button>
+      <button id="plate-next" aria-label="Next image">→</button>
+    </div>
+    <div id="plate-compare" role="group" aria-label="Compare at the same zoom" hidden>
+      <button>Early</button><button>Revised</button><button>Full</button>
+    </div>
+    <p id="plate-caption"></p>
+  </div>
+</dialog>
+</body>
+</html>

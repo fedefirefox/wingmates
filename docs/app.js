@@ -34,6 +34,7 @@ menu.onclick=()=>navOpen(!nav.classList.contains('active'));
 nav.onclick=()=>navOpen(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('active')){navOpen(false);menu.focus()}});
 document.addEventListener('click',e=>{if(!e.composedPath().includes($('header'))&&nav.classList.contains('active'))navOpen(false)});
+const home=!!$('#branches');
 const all=[data.tree.root];
 const branchNames={guide:'Workflow'};
 for (const {title,icon,skills} of data.tree.branches){
@@ -43,16 +44,16 @@ for (const {title,icon,skills} of data.tree.branches){
     all.push(item);branchNames[item[0]]=title;
     const b=el('button',item[1]);b.dataset.skill=item[0];b.prepend(el('b'));b.append(ico('arrow'));nodes.append(b);
   }
-  $('#branches').append(branch);
+  if(home)$('#branches').append(branch);
 }
-$('#total').textContent=all.length+' skills across '+data.tree.branches.length+' branches · v'+data.version;
+if(home)$('#total').textContent=all.length+' skills across '+data.tree.branches.length+' branches · v'+data.version;
 const filters=['All tools','Python','Blender','Unreal','C++17'];
 const isMatch=(tool,filter)=>filter==='All tools'||(filter==='Python'?tool.name.endsWith('.py'):tool.host.includes(filter));
 const toolID=tool=>tool.name.split('.')[0];
 const previews={guide:[['Start a game','references/start.md'],['Team protocol','references/team.md'],['3D asset walkthrough','references/asset-workflow.md']],
   'asset-intake':[['Art direction','references/art-direction.md']],
   flight:[['Flight tests','references/motion.md']], 'faces-hair':[['Portrait diagnosis','references/portrait.md']]};
-for(const filter of filters){
+if(home)for(const filter of filters){
   const count=data.tools.filter(t=>isMatch(t,filter)).length;
   const btn=el('button',filter+' · '+count);
   btn.setAttribute('aria-pressed',String(filter===filters[0]));
@@ -62,18 +63,11 @@ for(const filter of filters){
   };
   $('#tool-filters').append(btn);
 }
-for(const tool of data.tools){
+if(home)for(const tool of data.tools){
   const b=el('button');
   b.dataset.tool=toolID(tool);
   b.append(el('small',tool.host),el('strong',tool.title),el('code',tool.name),ico('arrow'));
   $('#tool-list').append(b);
-}
-for(const id of ['faces-hair','flight','combat','voice']){
-  const item=data.examples[id];
-  const card=el('button');card.dataset.case=id;
-  const img=el('img');img.alt='';img.loading='lazy';img.width=760;img.height=428;
-  img.src='assets/'+item.image;
-  card.append(img,el('span',item.title),el('strong',item.q),ico('arrow'));$('#stories').append(card);
 }
 const dialog=$('#lesson');
 let active=0,trigger=null;
@@ -97,10 +91,12 @@ function show(kind,key){
   $('#readskill').href=base+id+'/SKILL.md';$('#resources').replaceChildren();
   if(tool){
     resource('Open '+tool.name+' on GitHub',base+id+'/scripts/'+tool.name);
+    resource('Read the complete guide',new URL('skills/'+id+'/index.html',document.querySelector('script[src$="app.js"]').src).href);
     resource('Explore '+label,'#skill-'+id);
   } else if(item){
     resource('Explore '+label,'#skill-'+id);
   } else {
+    resource('Read the complete guide',new URL('skills/'+id+'/index.html',document.querySelector('script[src$="app.js"]').src).href);
     for(const [name,path] of previews[id]||[])resource(name,base+id+'/'+path);
     for(const t of data.tools.filter(t=>t.skill===id))resource(t.name,'#tool-'+toolID(t));
     if(data.examples[id])resource('See the game example','#case-'+id);
@@ -115,7 +111,7 @@ function followHash(){
   if(dialog.open)dialog.close();
 }
 function choose(kind,key,replace=false){
-  const fallback=kind==='tool'?'#toolkit':kind==='case'?'#case-study':'#skills';
+  const fallback=!home?'#main':kind==='tool'?'#toolkit':kind==='case'?'#case-study':'#skills';
   const dest='#'+kind+'-'+key;
   if(replace)history.replaceState(history.state,'',dest);
   else if(location.hash!==dest)history.pushState({from:location.hash||fallback},'',dest);
@@ -142,6 +138,7 @@ $('.close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 $('#next').onclick=()=>choose('skill',all[(active+1)%all.length][0],true);
 followHash();
+if($('#entries')){
 let ascending=false,expanded=false;
 const statuses={public:'Public playtest',playtest:'Private playtest',checkpoint:'Checkpoint',trial:'Trial',development:'In development'};
 const plain=str=>str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'');
@@ -164,6 +161,8 @@ $('#query').oninput=$('#status').onchange=()=>{expanded=false;journal()};
 $('#reverse').onclick=()=>{ascending=!ascending;$('#reverse span').textContent=ascending?'Oldest first':'Newest first';journal()};
 $('#more').onclick=()=>{expanded=!expanded;journal();if(!expanded)$('#entries').scrollIntoView()};
 journal();
+}
+if($('#install')){
 const hosts={
   claude:['In Claude Code, run these commands one at a time.','/plugin marketplace add fedefirefox/wingmates\n/plugin install wingmates@wingmates-lab','Reload plugins or open a new session. Try /wingmates:guide to plan your first handoff.'],
   codex:['Run in a terminal with the Codex CLI installed.','codex plugin marketplace add fedefirefox/wingmates\ncodex plugin add wingmates@wingmates-lab','Start a new session, then choose WingMates and ask it to plan a Blender-to-Unreal test.']
@@ -184,3 +183,4 @@ $('#copy').onclick=async()=>{
   catch{const r=document.createRange();r.selectNodeContents($('#commands'));const s=window.getSelection();s.removeAllRanges();s.addRange(r);$('#copy span').textContent='Selected — copy manually'}
   reset=setTimeout(()=>$('#copy span').textContent='Copy commands',3000);
 };
+}

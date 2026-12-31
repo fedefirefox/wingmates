@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081718">
+  <meta name="description" content="How do you preserve detail across viewing distances?">
+  <title>Blender export · WingMates</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+  <link rel="preload" href="../../assets/Cinzel.ttf" as="font" type="font/ttf" crossorigin>
+  <meta property="og:title" content="Blender export · WingMates">
+  <meta property="og:description" content="How do you preserve detail across viewing distances?">
+  <meta property="og:image" content="https://fedefirefox.github.io/wingmates/assets/journal/body.jpg">
+  <meta property="og:url" content="https://fedefirefox.github.io/wingmates/skills/blender-export/">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../../journal.css">
+  <script defer src="../../content.js"></script>
+  <script defer src="../../app.js"></script>
+  <script defer src="../../journal.js"></script>
+  <link rel="canonical" href="https://fedefirefox.github.io/wingmates/skills/blender-export/">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="../../index.html#top"><img src="../../assets/mark.svg" width="48" height="48" alt="">WingMates</a>
+    <button class="menubtn" aria-expanded="false" aria-controls="navlinks" aria-label="Toggle navigation"><i data-i="menu"></i></button>
+    <nav id="navlinks" aria-label="Main">
+      <a href="../../index.html#skills">Skill tree</a><a href="../../index.html#toolkit">Code library</a><a href="../../index.html#workflow">Workflow</a><a href="../../index.html#journal">Game journal</a><a href="../../index.html#install">Install</a><a class="channel" href="https://www.youtube.com/@fedephysics8100"><i data-i="play"></i>YouTube</a>
+    </nav>
+    <a class="github btn" href="https://github.com/fedefirefox/wingmates"><i data-i="github"></i> GitHub <i data-i="external"></i></a>
+  </div>
+</header>
+<main class="skill-page wrap" id="main"><div class="topic-line"><a href="../index.html">← All 21 skills</a><a href="../../journal/index.html">Game journal →</a></div><div class="skill-lead"><div><div class="kicker">Blender export</div><h1>How do you preserve detail across viewing distances?</h1><p>Strip the materials away and look at the silhouette from two sides at a fixed scale. Taper the muscle guides, fit the skin and space details to follow the changing radius. Preserve the outline as you simplify each level of detail.</p></div><a href="../../journal/workshop/index.html"><img src="../../assets/journal/body.jpg" alt="">Open the 3d workshop study →</a></div><div class="instruction"><div><h2>Working method</h2><ol><li>Duplicate the source and its mesh data. Record evaluated world bounds in centimetres, pivot, handedness, UV layers, material slot usage and triangle counts. Resolve negative scale and normals on the copy. Do not apply transforms blindly to an armature.</li><li>Inspect degenerate faces. Measure lost area before cleanup. A tiny edge can collapse during import even if the surface appears intact. Keep a rollback and recheck silhouette, UVs and seams.</li><li>Preserve the high-detail level. Reduce copies against projected size. Use closed convex UCX_&lt;mesh&gt;_00 parts, separate jambs and lintel for doors. A box-shaped UCX is still a convex hull.</li><li>Verify the files on disk even when the exporter lists every level. Export a base with hulls and each lower level as an explicit FBX. Reimport into an empty file, compare actual geometry, bounds and slots, then import levels onto the same Unreal mesh.</li><li>Reject missing levels, material drift or a blocked opening. Record deviations before cooking.</li></ol></div><aside><h2>What to check</h2><p>Reopen the files in a clean scene. Compare dimensions, pivot, material slots and outline with the source.</p><h2>Run a check</h2><div class="recipe"><button data-tool="pose_sheet">pose_sheet.py</button><button data-tool="mesh_bridge">mesh_bridge.py</button><button data-tool="capsule_fit">capsule_fit.py</button><button data-tool="scale_rows">scale_rows.py</button><button data-tool="mesh_report">mesh_report.py</button></div><div class="skill-files"><a class="line" href="https://github.com/fedefirefox/wingmates/blob/main/plugins/wingmates/skills/blender-export/SKILL.md">Read SKILL.md on GitHub ↗</a></div></aside></div></main><footer><div class="wrap">
+  <a class="wordmark" href="#top"><img width="34" height="34" src="../../assets/mark.svg" alt="">WingMates</a>
+  <p>Wings of Alagaësia is an unofficial fan project inspired by Christopher Paolini’s Inheritance Cycle. No affiliation or endorsement implied. <a href="../../assets/OFL.txt">Cinzel license</a></p>
+  <a class="line" href="#top">Back to top ↑</a>
+</div></footer>
+<dialog aria-labelledby="dialogtitle" id="lesson">
+  <div class="sheet">
+    <button aria-label="Close lesson" class="close"><i data-i="x"></i></button>
+    <div class="kicker" id="lessonbranch"></div>
+    <h2 id="dialogtitle"></h2>
+    <p id="story"></p>
+    <div class="proof"><strong>What to check</strong><p id="check"></p></div>
+    <div id="resources"></div>
+    <div class="dialoglinks"><a id="readskill" class="line">Open SKILL.md <i data-i="external"></i></a><button class="line" id="next">Next skill <i data-i="arrow"></i></button></div>
+  </div>
+</dialog>
+<dialog id="viewer" aria-labelledby="plate-title">
+  <div class="viewer-head"><span id="plate-count"></span><h2 id="plate-title" aria-live="polite"></h2>
+    <button id="plate-close" aria-label="Close image" autofocus><i data-i="x"></i></button>
+  </div>
+  <div id="glass" tabindex="0" role="group" aria-label="Zoomable image. Tap to zoom, drag to pan, or use plus and minus.">
+    <img id="plate-image" alt="" draggable="false">
+  </div>
+  <div class="viewer-foot">
+    <div class="viewer-controls">
+      <button id="plate-prev" aria-label="Previous image">←</button>
+      <button id="plate-less" aria-label="Zoom out">−</button>
+      <button id="plate-reset" aria-label="Fit image to screen">100%</button>
+      <button id="plate-more" aria-label="Zoom in">+</button>
+      <button id="plate-next" aria-label="Next image">→</button>
+    </div>
+    <div id="plate-compare" role="group" aria-label="Compare at the same zoom" hidden>
+      <button>Early</button><button>Revised</button><button>Full</button>
+    </div>
+    <p id="plate-caption"></p>
+  </div>
+</dialog>
+</body>
+</html>

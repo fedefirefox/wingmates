@@ -1,11 +1,68 @@
 // Keep each full-size frame available as a regular link without JavaScript.
 (() => {
   const dialog = $('#viewer'), glass = $('#glass'), photo = $('#plate-image');
+  if(!$('#journal'))return;
   const plates = [...document.querySelectorAll('#journal [data-plate]')];
-  const menu = $('#journal .contents');
-  const topics = [...menu.querySelectorAll('a')];
-  const articles = [...document.querySelectorAll('#journal .feature,#journal .spread')];
-  const pager = $('#journal-pager');
+  if($('#fold-tree')){
+    const site=path=>new URL(path,document.querySelector('script[src$="journal.js"]').src).href;
+    function redirectOldTopic(){
+      const link=[...document.querySelectorAll('a[data-topic]')].find(a=>a.dataset.topic===location.hash.slice(1));
+      if(link)location.replace(link.href);
+    }
+    window.addEventListener('hashchange',redirectOldTopic);
+    redirectOldTopic();
+    const fold=$('#fold-tree'), groups=[...document.querySelectorAll('.task-group')];
+    const branches = [...document.querySelectorAll('.skill-branches details')];
+    function dismiss(except){
+      for(const other of branches)if(other!==except)other.open=false;
+    }
+    for(const branch of branches)branch.addEventListener('toggle',()=>{if(branch.open)dismiss(branch);});
+    document.addEventListener('click',e=>{if(!e.target.closest('.skill-branches'))dismiss()});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()});
+    const player=$('#reel-player'), clips=[...document.querySelectorAll('[data-reel]')];
+    clips.forEach((btn,index)=>btn.onclick=()=>{
+      const [topic,poster,clip,route,title,how,check]=data.showcase[index];
+      clips.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+      player.poster=site('assets/journal/'+poster);
+      player.src=site('assets/journal/'+clip+'.mp4');
+      player.setAttribute('aria-label',topic+' in Build 23, silent gameplay');
+      player.play().catch(()=>{});
+      $('#reel-title').textContent=title;
+      $('#reel-method').textContent=how;
+      $('#reel-check').textContent=check;
+      $('#reel-link').href=site('journal/'+route+'/index.html');
+      $('#reel-link').replaceChildren('Open the '+topic.toLowerCase()+' study ',ico('arrow'));
+    });
+    const sync=()=>{fold.textContent=groups.some(g=>g.open)?'Collapse all':'Expand all';};
+    fold.hidden=false;
+    fold.onclick=()=>{
+      const open=!groups.some(g=>g.open);
+      groups.forEach(g=>g.open=open);
+      sync();
+    };
+    groups.forEach(g=>g.addEventListener('toggle',sync));
+    const image=$('#face-take'), video=$('#face-film'), note=$('#face-note');
+    const takes=[...document.querySelectorAll('[data-take]')], first=note.textContent, alt=image.alt;
+    for(const button of takes)button.onclick=()=>{
+      const film=button.dataset.take==='film', early=button.dataset.take==='early';
+      takes.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      image.hidden=film;video.hidden=!film;
+      if(film)video.play().catch(()=>{});
+      else{
+        video.pause();
+        image.src=site('assets/journal/'+(early?'early-durza':'durza')+'.webp');
+        image.alt=early?alt:'Durza with hollow cheeks and the glint of red in his eyes.';
+      }
+      note.textContent=film?'Watch his upper lip and eyelids as he speaks. The shadow beneath the cheek stays in place.':
+        early?first:'The shadow now cuts sharply below the cheekbone. A pinpoint of red catches the light inside each socket.';
+    };
+  }
+  const jump=$('.topic-menu');
+  if(jump){
+    document.addEventListener('click',e=>{if(!jump.contains(e.target))jump.open=false;});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&jump.open){jump.open=false;jump.querySelector('summary').focus();}});
+  }
+  const collection=plates;
   for(const book of document.querySelectorAll('#journal .fieldbook')){
     const figures = [...book.querySelectorAll('figure[data-tab]')];
     const choices = el('div',null,'choices');
@@ -18,47 +75,25 @@
     });
     figures.forEach((figure,i)=>{
       const button=el('button',figure.dataset.tab);
-      button.onclick=()=>select(i);
+      button.onclick=()=>{
+        select(i);
+        history.replaceState(null,'','#'+figure.id);
+      };
       choices.append(button);
     });
     book.querySelector('h4').after(choices);
-    select(0);
-  }
-  const archive = [$('#archive'), ...document.querySelectorAll('#archive ~ *')];
-  let section = 0, collection = plates;
-  function selectTopic(index, scroll){
-    if (index < 0) return;
-    section = index;
-    const selected = topics[index];
-    topics.forEach(a=>a.setAttribute('aria-current',String(a===selected)));
-    articles.forEach(a=>{a.hidden=!!index && '#'+a.id!==selected.hash;});
-    archive.forEach(node=>{
-      // Preserve the archive filter's own visibility state.
-      node.classList.toggle('archive-away',!!index&&selected.hash!=='#archive');
-    });
-    pager.hidden = !index || selected.hash==='#archive';
-    if(!pager.hidden){
-      const back = el('a','← All stories','line'), next = el('a',topics[index+1].textContent+' →','line');
-      back.href='#journal';next.href=topics[index+1].hash;
-      pager.replaceChildren(back,next);
+    function locate(){
+      const chosen=figures.findIndex(f=>'#'+f.id===location.hash);
+      if(chosen>=0){
+        select(chosen);
+        book.scrollIntoView({block:'start',behavior:'instant'});
+      }else if(location.hash==='#speed'&&$('#speed'))$('#speed').open=true;
     }
-    document.querySelectorAll('#journal video').forEach(v=>{if(v.closest('article').hidden)v.pause();});
-    collection=plates.filter(p=>!p.closest('article').hidden);
-    if(scroll)menu.scrollIntoView({block:'start',behavior:'instant'});
+    select(0);
+    locate();
+    window.addEventListener('hashchange',locate);
+    window.addEventListener('load',locate,{once:true});
   }
-  menu.classList.add('interactive');
-  const topicLocation = scroll=>selectTopic(topics.findIndex(a=>a.hash===location.hash),scroll);
-  [menu,pager].forEach(node=>node.addEventListener('click',e=>{
-    const a=e.target.closest('a');
-    if(!a||e.metaKey||e.altKey||e.ctrlKey||e.shiftKey)return;
-    e.preventDefault();
-    if(a.hash!==location.hash)history.pushState(null,'',a.hash);
-    topicLocation(true);
-    topics[section].focus({preventScroll:true});
-  }));
-  window.addEventListener('hashchange',()=>topicLocation(location.hash!=='#journal'));
-  topicLocation(false);
-  if(section)window.addEventListener('load',()=>menu.scrollIntoView({behavior:'instant'}),{once:true});
   const zoomOut = $('#plate-less'), zoomIn = $('#plate-more'), fit = $('#plate-reset');
   const close = $('#plate-close');
   let current = 0, opener, scale = 1, x = 0, y = 0;

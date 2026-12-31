@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081718">
+  <meta name="description" content="How do you connect a landscape?">
+  <title>Terrain &amp; water · WingMates</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+  <link rel="preload" href="../../assets/Cinzel.ttf" as="font" type="font/ttf" crossorigin>
+  <meta property="og:title" content="Terrain &amp; water · WingMates">
+  <meta property="og:description" content="How do you connect a landscape?">
+  <meta property="og:image" content="https://fedefirefox.github.io/wingmates/assets/journal/water.webp">
+  <meta property="og:url" content="https://fedefirefox.github.io/wingmates/skills/terrain-water/">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../../journal.css">
+  <script defer src="../../content.js"></script>
+  <script defer src="../../app.js"></script>
+  <script defer src="../../journal.js"></script>
+  <link rel="canonical" href="https://fedefirefox.github.io/wingmates/skills/terrain-water/">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="../../index.html#top"><img src="../../assets/mark.svg" width="48" height="48" alt="">WingMates</a>
+    <button class="menubtn" aria-expanded="false" aria-controls="navlinks" aria-label="Toggle navigation"><i data-i="menu"></i></button>
+    <nav id="navlinks" aria-label="Main">
+      <a href="../../index.html#skills">Skill tree</a><a href="../../index.html#toolkit">Code library</a><a href="../../index.html#workflow">Workflow</a><a href="../../index.html#journal">Game journal</a><a href="../../index.html#install">Install</a><a class="channel" href="https://www.youtube.com/@fedephysics8100"><i data-i="play"></i>YouTube</a>
+    </nav>
+    <a class="github btn" href="https://github.com/fedefirefox/wingmates"><i data-i="github"></i> GitHub <i data-i="external"></i></a>
+  </div>
+</header>
+<main class="skill-page wrap" id="main"><div class="topic-line"><a href="../index.html">← All 21 skills</a><a href="../../journal/index.html">Game journal →</a></div><div class="skill-lead"><div><div class="kicker">Terrain &amp; water</div><h1>How do you connect a landscape?</h1><p>Shape ridges and drainage together. After erosion, follow the river across tile boundaries. A lake hidden by a ridge may still cost a second render. Try skipping hidden water and capturing just the visible area at the same detail.</p></div><a href="../../journal/land-water/index.html"><img src="../../assets/journal/water.webp" alt="">Open the land and water study →</a></div><div class="instruction"><div><h2>Working method</h2><ol><li>Pick surveyed landmarks in world space. Fit and test the map transform on separate landmarks. Verify handedness, aspect ratio and pixel origin. Preserve intentional valleys when updating markers.</li><li>Form a main ridge, varied side ridges and converging drainage. Sample identical world coordinates on shared tile edges. Match triangulation where two surfaces meet. Avoid unstable per-tile noise at seams.</li><li>Recompute slopes after erosion or cuts. Use height and slope for vegetation and snow. Blend projections on cliffs to prevent vertical texture streaks. Avoid coplanar skins and overlapping rock and grass detail.</li><li>Rebuild water from final heights. Walk each tributary downstream, checking lake and sea levels, abrupt steps and bridge clearance. Recheck roads, spawns and map markers.</li><li>Capture low, middle and high passes plus one continuous ground route. Log the worst seam coordinate, frame time and affected tile before repair.</li></ol></div><aside><h2>What to check</h2><p>Check the banks, bridge clearance and map pins. Fly low, then bank sharply. Watch the far edges for clipped reflections, flashes or water showing an earlier view.</p><h2>Run a check</h2><div class="recipe"><button data-tool="atlas">atlas.hpp</button></div><div class="skill-files"><a class="line" href="https://github.com/fedefirefox/wingmates/blob/main/plugins/wingmates/skills/terrain-water/SKILL.md">Read SKILL.md on GitHub ↗</a></div></aside></div></main><footer><div class="wrap">
+  <a class="wordmark" href="#top"><img width="34" height="34" src="../../assets/mark.svg" alt="">WingMates</a>
+  <p>Wings of Alagaësia is an unofficial fan project inspired by Christopher Paolini’s Inheritance Cycle. No affiliation or endorsement implied. <a href="../../assets/OFL.txt">Cinzel license</a></p>
+  <a class="line" href="#top">Back to top ↑</a>
+</div></footer>
+<dialog aria-labelledby="dialogtitle" id="lesson">
+  <div class="sheet">
+    <button aria-label="Close lesson" class="close"><i data-i="x"></i></button>
+    <div class="kicker" id="lessonbranch"></div>
+    <h2 id="dialogtitle"></h2>
+    <p id="story"></p>
+    <div class="proof"><strong>What to check</strong><p id="check"></p></div>
+    <div id="resources"></div>
+    <div class="dialoglinks"><a id="readskill" class="line">Open SKILL.md <i data-i="external"></i></a><button class="line" id="next">Next skill <i data-i="arrow"></i></button></div>
+  </div>
+</dialog>
+<dialog id="viewer" aria-labelledby="plate-title">
+  <div class="viewer-head"><span id="plate-count"></span><h2 id="plate-title" aria-live="polite"></h2>
+    <button id="plate-close" aria-label="Close image" autofocus><i data-i="x"></i></button>
+  </div>
+  <div id="glass" tabindex="0" role="group" aria-label="Zoomable image. Tap to zoom, drag to pan, or use plus and minus.">
+    <img id="plate-image" alt="" draggable="false">
+  </div>
+  <div class="viewer-foot">
+    <div class="viewer-controls">
+      <button id="plate-prev" aria-label="Previous image">←</button>
+      <button id="plate-less" aria-label="Zoom out">−</button>
+      <button id="plate-reset" aria-label="Fit image to screen">100%</button>
+      <button id="plate-more" aria-label="Zoom in">+</button>
+      <button id="plate-next" aria-label="Next image">→</button>
+    </div>
+    <div id="plate-compare" role="group" aria-label="Compare at the same zoom" hidden>
+      <button>Early</button><button>Revised</button><button>Full</button>
+    </div>
+    <p id="plate-caption"></p>
+  </div>
+</dialog>
+</body>
+</html>

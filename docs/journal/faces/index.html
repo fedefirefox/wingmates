@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081718">
+  <meta name="description" content="Lighting, hair and expressions for Eragon, Arya and Durza.">
+  <title>Faces · Wings of Alagaësia · WingMates</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+  <link rel="preload" href="../../assets/Cinzel.ttf" as="font" type="font/ttf" crossorigin>
+  <meta property="og:title" content="Faces · Wings of Alagaësia · WingMates">
+  <meta property="og:description" content="Lighting, hair and expressions for Eragon, Arya and Durza.">
+  <meta property="og:image" content="https://fedefirefox.github.io/wingmates/assets/journal/durza.webp">
+  <meta property="og:url" content="https://fedefirefox.github.io/wingmates/journal/faces/">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../../journal.css">
+  <script defer src="../../content.js"></script>
+  <script defer src="../../app.js"></script>
+  <script defer src="../../journal.js"></script>
+  <link rel="canonical" href="https://fedefirefox.github.io/wingmates/journal/faces/">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="../../index.html#top"><img src="../../assets/mark.svg" width="48" height="48" alt="">WingMates</a>
+    <button class="menubtn" aria-expanded="false" aria-controls="navlinks" aria-label="Toggle navigation"><i data-i="menu"></i></button>
+    <nav id="navlinks" aria-label="Main">
+      <a href="../../index.html#skills">Skill tree</a><a href="../../index.html#toolkit">Code library</a><a href="../../index.html#workflow">Workflow</a><a href="../../index.html#journal">Game journal</a><a href="../../index.html#install">Install</a><a class="channel" href="https://www.youtube.com/@fedephysics8100"><i data-i="play"></i>YouTube</a>
+    </nav>
+    <a class="github btn" href="https://github.com/fedefirefox/wingmates"><i data-i="github"></i> GitHub <i data-i="external"></i></a>
+  </div>
+</header>
+<main id="main" class="chapter"><div id="journal" class="journal">
+<div class="wrap"><div class="topic-line"><a href="../../journal/index.html">← All topics</a><span>Wings of Alagaësia &nbsp; / &nbsp; People and combat</span><details class="topic-menu"><summary>Jump to</summary><div><a href="../flight/index.html">Flight</a><a href="../dragons/index.html">Dragons</a><a href="../fighting/index.html">Fighting</a><a href="../architecture/index.html">Architecture</a><a href="../land-water/index.html">Land and water</a><a href="../frame-study/index.html">Frame study</a><a href="../workshop/index.html">3D workshop</a></div></details></div>
+<article id="cast" class="spread">
+  <div class="kicker">03 &nbsp; / &nbsp; Faces</div>
+  <h1>Eragon, Arya and Durza</h1>
+  <p class="plate-hint">Open a portrait to zoom in. All three were captured in the game.</p>
+  <div class="plates trio" id="portraits">
+    <figure>
+      <a href="../../assets/journal/eragon.webp" data-clip="../../assets/journal/eragon.mp4" data-plate="Eragon"><img loading="lazy" src="../../assets/journal/eragon.webp" alt="Eragon’s face in the Build 23 portrait test"></a>
+      <figcaption><h4>Eragon</h4><p>The rider you usually see from behind, now face to face. Watch how the brow and cheeks move with his expression.</p></figcaption>
+    </figure>
+    <figure>
+      <a href="../../assets/journal/arya.webp" data-clip="../../assets/journal/arya.mp4" data-plate="Arya"><img loading="lazy" src="../../assets/journal/arya.webp" alt="Arya in daylight, with individual strands along her hairline"></a>
+      <figcaption><h4>Arya</h4><p>Look at the fine shadows along her hairline. The strands break up the sunlight across her forehead.</p></figcaption>
+    </figure>
+    <figure>
+      <a href="../../assets/journal/durza.webp" data-clip="../../assets/journal/durza.mp4" data-plate="Durza"><img loading="lazy" src="../../assets/journal/durza.webp" alt="Durza’s hollow cheeks and glowing eyes"></a>
+      <figcaption><h4>Durza</h4><p>The first version looked almost friendly. Hollow cheeks and a glow behind the surface of his eyes give the Shade his stare.</p></figcaption>
+    </figure>
+  </div>
+  <div class="study-notes">
+    <div><h4>Build the face</h4><p>We brought a separate MetaHuman head into Unreal. When the face in the game looked unfamiliar, the agents checked which mesh was visible. An older head on the body was covering the new one.</p></div>
+    <div><h4>Take it outside</h4><p>Moving the light to one side and reducing the fill from the sky brought back the shape of the cheeks. We checked the strands against the forehead in daylight, then pulled the camera back to four and ten metres.</p></div>
+    <div><h4>Test an expression</h4><p>Six main characters went through the same sequence of speech, a smile, anger, fear and rest. Repeating the lens and timing let us compare an eyelid or a lip against the same moment in the previous trial.</p></div>
+  </div>
+  <details class="method"><summary>Earlier trial · See how Durza took shape</summary>
+    <div class="comparison">
+      <figure><a href="../../assets/journal/early-durza.webp" data-plate="Durza · Early trial"><img loading="lazy" src="../../assets/journal/early-durza.webp" alt="An early in-game test of Durza"></a><figcaption>Early in-game model</figcaption></figure>
+      <figure><a href="../../assets/journal/durza.webp" data-plate="Durza · Expression trial"><img loading="lazy" src="../../assets/journal/durza.webp" alt="A later in-game portrait with hollow cheeks"></a><figcaption>Later expression trial</figcaption></figure>
+    </div>
+  </details>
+  <button class="line" data-skill="faces-hair">How we light a face <i data-i="arrow"></i></button>
+  <section class="fieldbook" aria-label="Portrait studies">
+    <h4>Portrait studies</h4>
+    <figure data-tab="Six faces" id="task-six-faces">
+      <a href="../../assets/journal/expressions.jpg" data-plate="One expression, six performances"><img loading="lazy" width="1980" height="1320" src="../../assets/journal/expressions.jpg" alt="A sheet of six in-game portraits captured during the expression test."></a>
+      <figcaption><h5>One expression, six performances</h5><p>We played the same sequence on six faces. Look at the eyelids, the corners of the mouth and the tension in each brow. A convincing expression on one face can look exaggerated on another.</p>
+        <div class="recipe"><button data-tool="mouth">mouth.hpp</button><button data-tool="portrait_metrics">portrait_metrics.py</button></div>
+      </figcaption>
+    </figure>
+    <figure data-tab="Galbatorix" id="task-galbatorix">
+      <a href="../../assets/journal/king.jpg" data-plate="Where the beard meets the collar"><img loading="lazy" width="1920" height="1080" src="../../assets/journal/king.jpg" alt="A close-up of Galbatorix in a dark fur collar."></a>
+      <figcaption><h5>Where the beard meets the collar</h5><p>The beard and the fur are almost the same colour. In the light from the side, you can pick out the short hairs along his jaw against the longer strands of the collar.</p>
+        <div class="recipe"><button data-tool="strand_shape">strand_shape.py</button></div>
+      </figcaption>
+    </figure>
+  </section>
+</article>
+<div class="chapter-pager"><a rel="prev" href="../dragons/index.html">← Dragons</a><a rel="next" href="../fighting/index.html">Fighting →</a></div>
+<div class="play-foot"><a href="../../journal/index.html">Explore the journal</a><a href="https://fedefirefox96.itch.io/wings-of-alagaesia#download">Play Build 22 free on itch.io ↗</a></div></div></div></main>
+<footer><div class="wrap">
+  <a class="wordmark" href="#top"><img width="34" height="34" src="../../assets/mark.svg" alt="">WingMates</a>
+  <p>Wings of Alagaësia is an unofficial fan project inspired by Christopher Paolini’s Inheritance Cycle. No affiliation or endorsement implied. <a href="../../assets/OFL.txt">Cinzel license</a></p>
+  <a class="line" href="#top">Back to top ↑</a>
+</div></footer>
+<dialog aria-labelledby="dialogtitle" id="lesson">
+  <div class="sheet">
+    <button aria-label="Close lesson" class="close"><i data-i="x"></i></button>
+    <div class="kicker" id="lessonbranch"></div>
+    <h2 id="dialogtitle"></h2>
+    <p id="story"></p>
+    <div class="proof"><strong>What to check</strong><p id="check"></p></div>
+    <div id="resources"></div>
+    <div class="dialoglinks"><a id="readskill" class="line">Open SKILL.md <i data-i="external"></i></a><button class="line" id="next">Next skill <i data-i="arrow"></i></button></div>
+  </div>
+</dialog>
+<dialog id="viewer" aria-labelledby="plate-title">
+  <div class="viewer-head"><span id="plate-count"></span><h2 id="plate-title" aria-live="polite"></h2>
+    <button id="plate-close" aria-label="Close image" autofocus><i data-i="x"></i></button>
+  </div>
+  <div id="glass" tabindex="0" role="group" aria-label="Zoomable image. Tap to zoom, drag to pan, or use plus and minus.">
+    <img id="plate-image" alt="" draggable="false">
+  </div>
+  <div class="viewer-foot">
+    <div class="viewer-controls">
+      <button id="plate-prev" aria-label="Previous image">←</button>
+      <button id="plate-less" aria-label="Zoom out">−</button>
+      <button id="plate-reset" aria-label="Fit image to screen">100%</button>
+      <button id="plate-more" aria-label="Zoom in">+</button>
+      <button id="plate-next" aria-label="Next image">→</button>
+    </div>
+    <div id="plate-compare" role="group" aria-label="Compare at the same zoom" hidden>
+      <button>Early</button><button>Revised</button><button>Full</button>
+    </div>
+    <p id="plate-caption"></p>
+  </div>
+</dialog>
+</body>
+</html>
