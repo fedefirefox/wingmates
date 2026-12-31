@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.4.1",
   "repository": "https://github.com/fedefirefox/wingmates",
   "root": "guide",
   "branches": [
@@ -53,7 +53,8 @@
       "resources": [
         "plugins/wingmates/skills/guide/references/start.md",
         "plugins/wingmates/skills/guide/references/team.md",
-        "plugins/wingmates/skills/guide/scripts/wm.py"
+        "plugins/wingmates/skills/guide/scripts/wm.py",
+        "plugins/wingmates/skills/guide/references/asset-workflow.md"
       ]
     },
     "asset-intake": {
@@ -71,7 +72,11 @@
       "description": "Prepare a duplicate Blender prop for Unreal FBX import with screen LODs, collision hulls and a measurable round trip.",
       "file": "plugins/wingmates/skills/blender-export/SKILL.md",
       "resources": [
-        "plugins/wingmates/skills/blender-export/scripts/mesh_report.py"
+        "plugins/wingmates/skills/blender-export/scripts/mesh_report.py",
+        "plugins/wingmates/skills/blender-export/scripts/pose_sheet.py",
+        "plugins/wingmates/skills/blender-export/scripts/capsule_fit.py",
+        "plugins/wingmates/skills/blender-export/scripts/scale_rows.py",
+        "plugins/wingmates/skills/blender-export/scripts/mesh_bridge.py"
       ]
     },
     "unreal-import": {
@@ -99,7 +104,8 @@
       "file": "plugins/wingmates/skills/retarget/SKILL.md",
       "resources": [
         "plugins/wingmates/skills/retarget/scripts/fbx_timing.py",
-        "plugins/wingmates/skills/retarget/scripts/compare_rig.py"
+        "plugins/wingmates/skills/retarget/scripts/compare_rig.py",
+        "plugins/wingmates/skills/retarget/scripts/follow_skin.py"
       ]
     },
     "faces-hair": {
@@ -119,7 +125,8 @@
       "description": "Fit layered clothing, armor and equipment to a moving Unreal character using Blender pose tests.",
       "file": "plugins/wingmates/skills/clothing/SKILL.md",
       "resources": [
-        "plugins/wingmates/skills/clothing/scripts/cloth_strain.py"
+        "plugins/wingmates/skills/clothing/scripts/cloth_strain.py",
+        "plugins/wingmates/skills/clothing/scripts/layer_gap.py"
       ]
     },
     "locomotion": {
@@ -134,7 +141,9 @@
       "title": "Combat animation",
       "description": "Debug attack chains, mounted weapon aim, projectile visibility and melee footwork with captured gameplay.",
       "file": "plugins/wingmates/skills/combat/SKILL.md",
-      "resources": []
+      "resources": [
+        "plugins/wingmates/skills/combat/scripts/strike_trace.py"
+      ]
     },
     "voice": {
       "name": "voice",
@@ -160,7 +169,9 @@
       "title": "Settlements & crowds",
       "description": "Plan streamed districts, waterfronts, bridges and moving crowds in large Unreal settlements.",
       "file": "plugins/wingmates/skills/cities/SKILL.md",
-      "resources": []
+      "resources": [
+        "plugins/wingmates/skills/cities/scripts/clearance.py"
+      ]
     },
     "tunnels": {
       "name": "tunnels",
@@ -191,6 +202,8 @@
       "resources": [
         "plugins/wingmates/skills/flight/references/motion.md",
         "plugins/wingmates/skills/flight/scripts/chase.hpp",
+        "plugins/wingmates/skills/flight/scripts/resize_chain.py",
+        "plugins/wingmates/skills/flight/scripts/blender_trace.py",
         "plugins/wingmates/skills/flight/scripts/wing_motion.py"
       ]
     },
@@ -207,7 +220,8 @@
       "description": "Verify a packaged Unreal change with an isolated cook, resource limits, real input and comparable gameplay footage.",
       "file": "plugins/wingmates/skills/playtest/SKILL.md",
       "resources": [
-        "plugins/wingmates/skills/playtest/scripts/check_run.py"
+        "plugins/wingmates/skills/playtest/scripts/check_run.py",
+        "plugins/wingmates/skills/playtest/scripts/frame_flash.py"
       ]
     },
     "performance": {
@@ -232,6 +246,116 @@
     }
   },
   "tools": [
+    {
+      "skill": "blender-export",
+      "name": "pose_sheet.py",
+      "host": "Blender",
+      "title": "Render a clay pose study",
+      "problem": "Shiny materials hide a bad joint. Capture a named mesh with its modifiers in two directions. The columns share one camera scale across frames.",
+      "usage": "blender -b --disable-autoexec trusted.blend -t 1 --python-exit-code 1 -P pose_sheet.py -- Body poses.png 1 9 17 25",
+      "check": "Use a trusted in-place action. Top looks from negative Y, bottom from positive X. Check silhouette and frame order. Up to eight poses in one new PNG.",
+      "file": "plugins/wingmates/skills/blender-export/scripts/pose_sheet.py"
+    },
+    {
+      "skill": "blender-export",
+      "name": "mesh_bridge.py",
+      "host": "Blender",
+      "title": "Exchange a sculpt with Python",
+      "problem": "Base vertex positions need one coordinate system. Export world XYZ to a numeric file, then read a result back into an independent preview mesh.",
+      "usage": "bridge = runpy.run_path('mesh_bridge.py')\nbridge['export_layers']('layers.npz', body, changed, detail, influence)\n# After follow_skin.py\ncopy = bridge['preview'](detail, 'moved.npy')",
+      "check": "Use Blender Object Mode. Supply three mesh objects and one weight per detail vertex. Verify vertex order, scale and untouched source. The preview omits animation and modifiers.",
+      "file": "plugins/wingmates/skills/blender-export/scripts/mesh_bridge.py"
+    },
+    {
+      "skill": "blender-export",
+      "name": "capsule_fit.py",
+      "host": "Python · NumPy",
+      "title": "Shape a limb with tapered guides",
+      "problem": "Two XYZ endpoints with radii define a muscle guide. Move a weighted skin patch towards the combined surface, limiting how far each point can travel.",
+      "usage": "python capsule_fit.py guides.npz study.npy --limit 0.02",
+      "check": "Check an unweighted seam, a point near the guide axis and the silhouette in two views. A radial approximation needs manual review at bends.",
+      "file": "plugins/wingmates/skills/blender-export/scripts/capsule_fit.py"
+    },
+    {
+      "skill": "blender-export",
+      "name": "scale_rows.py",
+      "host": "Python",
+      "title": "Space scales on a taper",
+      "problem": "Constant spacing makes the rows look stretched near a narrow tip. Integrate along the radius profile and stagger adjacent rings by half a slot.",
+      "usage": "python scale_rows.py profile.csv --around 24 --aspect 1.3",
+      "check": "Use columns x,radius in one unit. Look for smaller pitch towards the tip. These centers assume straight circular sections. Conform instances to the final curved surface.",
+      "file": "plugins/wingmates/skills/blender-export/scripts/scale_rows.py"
+    },
+    {
+      "skill": "retarget",
+      "name": "follow_skin.py",
+      "host": "Python · NumPy · SciPy",
+      "title": "Move details with a sculpt",
+      "problem": "An edit can leave straps or plates floating. Blend the nearby skin displacements, fade by distance and pin fixed fittings with zero influence.",
+      "usage": "python follow_skin.py layers.npz moved.npy --reach 0.05",
+      "check": "Export matching rest and sculpt vertices. Confirm the fixed fitting stays still. Inspect the armpit and avoid transfers across nearby but unrelated surfaces.",
+      "file": "plugins/wingmates/skills/retarget/scripts/follow_skin.py"
+    },
+    {
+      "skill": "flight",
+      "name": "blender_trace.py",
+      "host": "Blender",
+      "title": "Extract a wingbeat from a rig",
+      "problem": "The chase camera turns with the rider. Sample two bone tails relative to the chest and undo its rotation using the rest orientation before timing a beat.",
+      "usage": "blender -b --disable-autoexec rig.blend -t 1 --python-exit-code 1 -P blender_trace.py -- Rig Chest Left Right 1 96 take.csv",
+      "check": "Supply the armature and three bone names. Check the inclusive frame count. Move the chest rigidly and confirm the local span stays fixed. Pass the CSV to wing_motion.py.",
+      "file": "plugins/wingmates/skills/flight/scripts/blender_trace.py"
+    },
+    {
+      "skill": "flight",
+      "name": "resize_chain.py",
+      "host": "Python · NumPy",
+      "title": "Try a longer reach",
+      "problem": "Scaling the whole model changes the rider too. Scale only the requested segments in every pose and propagate their displacement to each child.",
+      "usage": "python resize_chain.py skeleton.npz longer.npy",
+      "check": "Use joint positions, parent indices and one ratio per joint. Check roots, wrists and tips. Mesh weights, helper joints and collision still require a separate pass.",
+      "file": "plugins/wingmates/skills/flight/scripts/resize_chain.py"
+    },
+    {
+      "skill": "cities",
+      "name": "clearance.py",
+      "host": "Python",
+      "title": "Find a tight doorway",
+      "problem": "A passage can admit a walker and stop a rider. Compare each sampled opening with the envelope and lateral position of the moving character.",
+      "usage": "python clearance.py passage.csv --margin 0.10",
+      "check": "Read the limiting station and side. A gap below the margin exits with status 1. Repeat after folding the wings, then sweep actual collisions between samples.",
+      "file": "plugins/wingmates/skills/cities/scripts/clearance.py"
+    },
+    {
+      "skill": "clothing",
+      "name": "layer_gap.py",
+      "host": "Python · NumPy · SciPy",
+      "title": "Check a coat against its lining",
+      "problem": "A cloak can keep its shape while passing through the layer below it. Compare the signed separation along the inner layer’s outward normals.",
+      "usage": "python layer_gap.py jacket.npz --reach 0.02 --gap 0.002",
+      "check": "Inspect the reported vertex pair and excluded points. Repeat in a lunge. Nearest tangent planes can mislead near folds or seams.",
+      "file": "plugins/wingmates/skills/clothing/scripts/layer_gap.py"
+    },
+    {
+      "skill": "combat",
+      "name": "strike_trace.py",
+      "host": "Python",
+      "title": "Trace the foot through a strike",
+      "problem": "A sword can register a hit while the lead foot slides away. Measure drift during each plant and locate the fastest movement of the blade tip.",
+      "usage": "python strike_trace.py duel.csv --max-gap 0.04",
+      "check": "Use seconds and one length unit. Match the reported times to the impact and recovery footage. Split the take at cuts. Peak speed alone cannot establish contact.",
+      "file": "plugins/wingmates/skills/combat/scripts/strike_trace.py"
+    },
+    {
+      "skill": "playtest",
+      "name": "frame_flash.py",
+      "host": "FFmpeg · Python · NumPy",
+      "title": "Find a one-frame flash",
+      "problem": "Two recordings can share the same flash. Decode each video locally with FFmpeg and find patches lighter or darker than both neighbouring frames.",
+      "usage": "python frame_flash.py lake.mp4 --threshold 35",
+      "check": "Use a trusted FFmpeg installation. Inspect flagged frames at source resolution. The grid is 320 by 180 with four bottom rows excluded. Fast motion and cuts can trigger it.",
+      "file": "plugins/wingmates/skills/playtest/scripts/frame_flash.py"
+    },
     {
       "skill": "guide",
       "name": "wm.py",

@@ -2,7 +2,9 @@
 
 [Explore the interactive field guide](https://fedefirefox.github.io/wingmates/) · [Skill tree for agents](docs/tree.json) · [Start a team](plugins/wingmates/skills/guide/SKILL.md)
 
-Build a game with two AI agents using the same 21 skills, 16 Python utilities and three C++17 headers. Start with a player action, divide the work, then test the result in a packaged game. The skill tree works across art styles and game worlds.
+Build a game with two AI agents using the same 21 skills, 27 Python utilities and three C++17 headers. Start with a player action, divide the work, then test the result in a packaged game. The skill tree works across art styles and game worlds.
+
+**[Make and test a 3D asset](plugins/wingmates/skills/guide/references/asset-workflow.md)** · [See the sketches and motion studies](https://fedefirefox.github.io/wingmates/#flight) · [Try the tools in the journal](https://fedefirefox.github.io/wingmates/#workshop)
 
 **[C++17 source and runnable example](cpp/README.md)** · [Python utilities](TOOLKIT.md) · [All 21 skills](plugins/wingmates/skills)
 
@@ -56,12 +58,14 @@ The plugin supplies instructions, an optional local task ledger and source files
 
 ## Maintain the guide
 
+The [Wings of Alagaësia journal](https://fedefirefox.github.io/wingmates/#journal) pairs in-game video with zoomable frames. Open [Faces](https://fedefirefox.github.io/wingmates/#cast) for the expression tests, [Architecture](https://fedefirefox.github.io/wingmates/#architecture) for the river town and library, or the [frame study](https://fedefirefox.github.io/wingmates/#study) to compare three passes over a mountain lake. Each clip plays on request. The build archive keeps its own search, stage filter and sort order.
+
 Every build gets a journal update and a review of the solutions both agents used. Generalize each useful first-party script and include its test, or record the precise limitation privately. Use `python tools/verify.py --build A23 --stage development` with the current tag and stage. After publishing, add `--live` to compare GitHub Pages with the reviewed site.
 
 Use [AGENTS.md](AGENTS.md) for the publication boundary. Run `python tools/build.py` to regenerate the web data from reviewed editorial JSON and skill headers. Run `python tools/verify.py` and `python tools/test_board.py`. Serve `docs/` locally or open its index offline. GitHub Pages uses `main /docs`. The journal is a reviewed snapshot. No private tracker is synchronized automatically.
 
 ## Rights
 
-The [MIT license](LICENSE) applies to original WingMates skill guides, scripts, plugin manifests and site code. The game, story world, names, editorial content, branding and screenshots are outside this grant. All six images are frames from Build 23 gameplay trials. Cinzel is distributed with its [SIL Open Font License](docs/assets/OFL.txt). WingMates is independent of the author, publishers, platform providers and engine vendors.
+The [MIT license](LICENSE) applies to original WingMates skill guides, scripts, plugin manifests and site code. The game, story world, names, editorial content, branding, screenshots and gameplay footage are outside this grant. The images and silent clips in this issue come from Build 23 gameplay trials. Cinzel is distributed with its [SIL Open Font License](docs/assets/OFL.txt). WingMates is independent of the author, publishers, platform providers and engine vendors.
 
 Watch the [two-agent workflow](https://www.youtube.com/watch?v=eUz0AhaVVbY) and [the flight to Tronjheim](https://www.youtube.com/watch?v=N-orBDEcN98) on [FedePhysics](https://www.youtube.com/@fedephysics8100).

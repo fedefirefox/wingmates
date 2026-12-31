@@ -10,3 +10,5 @@ description: "Plan streamed districts, waterfronts, bridges and moving crowds in
 3. Spawn near the player outside the camera view. Keep named characters persistent. Give background walkers destinations, simple distant behavior and a measured activation radius. Log rejected placements by reason.
 4. Check floors at low and high elevations. In mountain halls trace from the local floor region rather than the summit. Test landing on a crowd separately from stepping onto people.
 5. Log active and visible counts, long frames, stalls and refused spawns. Walk gate to quay, fly back, unload and return. Inspect intersections and repeated roofs.
+
+Check a rider or vehicle against sampled widths with [clearance.py](scripts/clearance.py). Trace the actual collision shape and camera through the limiting opening.

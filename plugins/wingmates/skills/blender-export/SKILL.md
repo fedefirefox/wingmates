@@ -12,3 +12,5 @@ description: "Prepare a duplicate Blender prop for Unreal FBX import with screen
 5. Reject missing levels, material drift or a blocked opening. Record deviations before cooking.
 
 Run [mesh_report.py](scripts/mesh_report.py) in Blender on the named meshes before export and after reimport. Save the JSON after WM_MESH for the Unreal import check.
+
+Compare [clay poses](scripts/pose_sheet.py) at fixed scale. Test [tapered guides](scripts/capsule_fit.py) and [staggered rows](scripts/scale_rows.py) on duplicates. [Exchange vertices](scripts/mesh_bridge.py) in world space.

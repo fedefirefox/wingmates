@@ -52,6 +52,20 @@ def main():
             assert not re.search(r'https?://|[<>]|[/\\]Users[/\\]',value),value[:18]
     shots={"city","duel","flight","portrait","sunrise","voice"}
     assert {p.stem for p in (SITE/'assets').glob('*.webp')}==shots
+    stills={'saphira','glaedr','shruikan','parry','eragon','arya','durza','water','ceris','library'}
+    clips=stills-{'saphira'}|{'flight','turn'}
+    plates=stills|{'early-legs','new-legs','early-durza'}
+    plates.update(f'{view}-{frame}' for view in ('early','revised','full') for frame in (168,175,222))
+    gallery={'assets/journal/'+stem+'.webp' for stem in plates}|{'assets/journal/'+stem+'.mp4' for stem in clips}
+    studies={'airborne','cathedral','cavern','daylight','dive','expressions','eyes','fire',
+             'king','knees','raiders','saddle','tunnels','wingbeat','wingspans'}
+    gallery.update('assets/journal/'+name+'.jpg' for name in studies)
+    gallery.update('assets/journal/'+name+'.jpg' for name in
+                   ('body','claw','plate','door','collar','groom','outfit','smoke','bridge'))
+    assert set(re.findall('data-tool="([^"]+)"',page)) <= {Path(t['name']).stem for t in tree['tools']}
+    assert set(re.findall('data-skill="([^"]+)"',page)) <= set(tree['skills'])
+    assert set(re.findall(r'assets/journal/[a-z0-9.-]+',page))==gallery, 'Check journal links'
+    assert {p.relative_to(SITE).as_posix() for p in (SITE/'assets/journal').iterdir()}==gallery
     assert 'sunrise.webp' in page and 'In-game capture' in page
     files=subprocess.check_output(['git','ls-files','-z','--cached','--others','--exclude-standard'],cwd=ROOT).decode().split('\0')
     total=0
@@ -62,6 +76,18 @@ def main():
         total+=len(raw)
         assert len(raw)<750000,name
         if name=='docs/assets/Cinzel.ttf':continue
+        if name.startswith('docs/assets/journal/'):
+            assert name[5:] in gallery
+            if path.suffix=='.mp4':
+                assert raw[4:8]==b'ftyp' and b'avc1' in raw and b'vide' in raw
+                assert b'soun' not in raw and b'mp4a' not in raw and b'com.apple.quicktime.location' not in raw
+            elif path.suffix=='.jpg':
+                assert raw.startswith(b'\xff\xd8\xff') and raw.endswith(b'\xff\xd9')
+                assert b'Exif' not in raw and b'http://ns.adobe.com' not in raw
+            else:
+                assert raw[:4]==b'RIFF' and raw[8:12]==b'WEBP'
+                assert all(tag not in raw for tag in (b'EXIF',b'XMP '))
+            continue
         if path.suffix=='.webp':
             assert name=='docs/assets/'+path.name and path.stem in shots
             assert raw[8:12]==b'WEBP' and all(tag not in raw for tag in (b'EXIF',b'XMP '))
@@ -71,6 +97,8 @@ def main():
         assert not re.search(r'(?i)(?:\b[a-z]:[\\/](?!/)|file:/{2}|(?:gh[pousr]_|github_pat_)[a-zA-Z0-9_]{20,}|BEGIN [A-Z ]*PRIVATE KEY|[\w.-]+@[\w.-]+\.[a-z]{2,})',text),name
         if path.suffix=='.json': json.loads(text)
     published=set(files)
+    assert {'docs/'+name for name in gallery}<=published
+    assert {'docs/journal.js','docs/journal.css'}<=published
     for item in tree['tools']:
         assert item['file'] in published and item['name'] in (ROOT/'TOOLKIT.md').read_text(encoding='utf8'), item
     for p in (PLUGIN/'skills').rglob('*'):
@@ -79,7 +107,7 @@ def main():
     print(len(tree['tools']),'portable tools')
     print(len(files)-1,"files,",total,"bytes,",len(tree["skills"]),"skills,",len(read(ROOT/'editorial/journal.json')),"journal entries")
     if args.live:
-        for name in ('index.html','content.js','tree.json','app.js','site.css'):
+        for name in ('index.html','content.js','tree.json','app.js','site.css','journal.js','journal.css'):
             local=(SITE/name).read_bytes().replace(b'\r\n',b'\n')
             with urlopen('https://fedefirefox.github.io/wingmates/'+name,timeout=20) as response:
                 deployed=response.read().replace(b'\r\n',b'\n')

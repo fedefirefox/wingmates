@@ -15,4 +15,4 @@ For a flying creature use the [wing and body tests](references/motion.md). Separ
 
 For a banked chase camera, sample [chase.hpp](scripts/chase.hpp) each frame. Tune for the vehicle or creature, reset on cuts and test with tilt disabled.
 
-Measure a continuous take with [wing_motion.py](scripts/wing_motion.py). Check the timing of complete strokes, then inspect the rendered outline separately.
+Preview proportions with [resize_chain.py](scripts/resize_chain.py). Export a continuous take with [blender_trace.py](scripts/blender_trace.py). Time complete strokes with [wing_motion.py](scripts/wing_motion.py) and check the rendered outline.

@@ -22,7 +22,7 @@
           "blender-export",
           "Blender export",
           "How do you preserve detail across viewing distances?",
-          "Give each level of detail a specific purpose. Keep the silhouette intact, simplify hidden geometry first and check that every intended level makes it into the exported files.",
+          "Strip the materials away and look at the silhouette from two sides at a fixed scale. Taper the muscle guides, fit the skin and space details to follow the changing radius. Preserve the outline as you simplify each level of detail.",
           "Reopen the files in a clean scene. Compare dimensions, pivot, material slots and outline with the source."
         ],
         [
@@ -44,7 +44,7 @@
           "Animation retargeting",
           "How can different bodies share a motion?",
           "Match the rest pose and joint chains before transferring animation. Proportions change where a foot lands, so choose which system controls movement through the world.",
-          "Measure planted-foot drift across two loops, then try a turn and a stop."
+          "Measure planted-foot drift across two loops. When the body changes shape, check that straps follow the skin and fixed fittings stay in place."
         ]
       ]
     },
@@ -64,7 +64,7 @@
           "Clothing & equipment",
           "How do you keep clothing attached through a bend?",
           "A fold that appears only during a lunge can reveal neighboring vertices pulled by different joints. Compare edge lengths in both poses, inspect the worst crease and adjust the weights on both lining and outer fabric.",
-          "Crouch, sit, reach and change outfits. Look for gaps at the waist, neck and shoulders."
+          "Check signed gaps against the lining. Crouch, sit, reach and change outfits. Inspect folds where the normals point away from the intended layer."
         ],
         [
           "locomotion",
@@ -77,7 +77,7 @@
           "combat",
           "Combat animation",
           "How do you connect a strike to the next move?",
-          "Treat anticipation, contact and recovery as one continuous action. Match the body pose at each transition and align the hit window with the visible weapon.",
+          "Follow the foot and blade through anticipation, contact and recovery. A planted foot should stay still. Compare the fastest blade movement with the hit window in the footage.",
           "Film the whole body during a hit, miss, interruption and combination. Look for sliding feet or an abrupt return to standing."
         ],
         [
@@ -105,7 +105,7 @@
           "Settlements & crowds",
           "How do you keep a place inhabited as the player moves?",
           "Design routes and destinations before placing buildings. Load people near the player and keep named characters consistent across visits. Log why each rejected spawn failed.",
-          "Test a dense street, a quiet route and a return visit at different elevations. Measure visible people and frame time together."
+          "Find the narrowest clearance along the rider’s route. Test the gate, busy street and return visit at different elevations, logging visible people and frame time together."
         ],
         [
           "tunnels",
@@ -139,7 +139,7 @@
           "Flight & camera",
           "How do you make a dive feel fast and stay readable?",
           "Control the flight path, body angle and camera separately. A glider, a flying creature and an aircraft can follow the same path with different silhouettes and responses. Blend the recovery without a sudden change in speed.",
-          "Time full strokes relative to the moving chest. Check the chase view through takeoff, a bank, a steep dive and recovery. Measure clearance at the widest point of the visible wings."
+          "Change segment lengths in a copy of the joint trace. Sample the tips relative to the chest in Blender. Time complete strokes and measure clearance at the widest point of the visible wings."
         ],
         [
           "controls",
@@ -153,7 +153,7 @@
           "Gameplay tests",
           "How do you prove a change reached the player?",
           "Start in a known state and repeat the same action in a standalone build. For visual comparisons, record both modes with the same time step and camera path. Check that neither clip lost frames.",
-          "Look for differences in small areas. A one-frame flash near a corner can disappear in a whole-screen average. Inspect the frames before and after it at full size."
+          "Watch each clip on its own. The same one-frame flash in both clips can pass a side-by-side comparison. Look for small patches that suddenly brighten or darken, then return to normal. Inspect the neighboring frames at full size to distinguish a flash from a bright object moving past."
         ],
         [
           "performance",

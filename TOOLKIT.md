@@ -8,6 +8,17 @@ These are portable versions of development tools and gameplay calculations. The 
 
 | Source | Runs in | Problem |
 |---|---|---|
+| [pose_sheet.py](plugins/wingmates/skills/blender-export/scripts/pose_sheet.py) | Blender | Render a clay pose study |
+| [mesh_bridge.py](plugins/wingmates/skills/blender-export/scripts/mesh_bridge.py) | Blender | Exchange a sculpt with Python |
+| [capsule_fit.py](plugins/wingmates/skills/blender-export/scripts/capsule_fit.py) | Python · NumPy | Shape a limb with tapered guides |
+| [scale_rows.py](plugins/wingmates/skills/blender-export/scripts/scale_rows.py) | Python | Space scales on a taper |
+| [follow_skin.py](plugins/wingmates/skills/retarget/scripts/follow_skin.py) | Python · NumPy · SciPy | Move details with a sculpt |
+| [blender_trace.py](plugins/wingmates/skills/flight/scripts/blender_trace.py) | Blender | Extract a wingbeat from a rig |
+| [resize_chain.py](plugins/wingmates/skills/flight/scripts/resize_chain.py) | Python · NumPy | Try a longer reach |
+| [clearance.py](plugins/wingmates/skills/cities/scripts/clearance.py) | Python | Find a tight doorway |
+| [layer_gap.py](plugins/wingmates/skills/clothing/scripts/layer_gap.py) | Python · NumPy · SciPy | Check a coat against its lining |
+| [strike_trace.py](plugins/wingmates/skills/combat/scripts/strike_trace.py) | Python | Trace the foot through a strike |
+| [frame_flash.py](plugins/wingmates/skills/playtest/scripts/frame_flash.py) | FFmpeg · Python · NumPy | Find a one-frame flash |
 | [wm.py](plugins/wingmates/skills/guide/scripts/wm.py) | Python | Coordinate two agents |
 | [mesh_report.py](plugins/wingmates/skills/blender-export/scripts/mesh_report.py) | Blender | Measure a prop before export |
 | [check_mesh.py](plugins/wingmates/skills/unreal-import/scripts/check_mesh.py) | Unreal + Python | Catch a broken import |
@@ -29,6 +40,8 @@ These are portable versions of development tools and gameplay calculations. The 
 | [verify_copy.py](plugins/wingmates/skills/release/scripts/verify_copy.py) | Python | Verify an independent copy |
 
 ## Use the tools
+
+Start with the [3D asset walkthrough](plugins/wingmates/skills/guide/references/asset-workflow.md) for the data layouts, optional software and a complete handoff between Blender, Python, Unreal and FFmpeg. The [working examples](tools/test_tools.py) and [Blender tests](tools/test_blender.py) use synthetic inputs.
 
 - For Python 3.10 or later, start in the relevant script directory or use the path to the installed file. See the module docstring or run `--help` for command-line checks. The portrait tool needs Pillow and the WAV tool needs NumPy. Use a separate environment for these dependencies. Run the board's `init` from the intended project root.
 - Run mesh reporting in Blender. For a static prop, use the object names in decreasing detail order. Save just the JSON object in its output. Read back the corresponding saved Unreal asset with the editor helper. The comparison works in regular Python. A valid report cannot guarantee convincing geometry, correct normals or an open doorway.

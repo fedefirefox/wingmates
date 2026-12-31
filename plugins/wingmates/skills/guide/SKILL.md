@@ -18,4 +18,6 @@ Start with the [project brief](references/start.md) and [team protocol](referenc
 - All changes → playtest → performance → release
 
 4. Change one variable. Compare the same scene and controls. Preserve rollback and record failures too. Separate authored, imported, seen in a packaged test and released.
-5. Hand off tag, owner, files, observed delta, evidence, open risk and next check. Release the claim. Capture the reusable method and its test. Keep private artifacts local.
+5. Hand off tag, owner, files, measured change, evidence, risk and next check. Release the claim. Keep private artifacts local.
+
+For modeling and motion read the [asset walkthrough](references/asset-workflow.md).
