@@ -2,7 +2,13 @@
 
 [Explore the interactive field guide](https://fedefirefox.github.io/wingmates/) · [Skill tree for agents](docs/tree.json) · [Start a team](plugins/wingmates/skills/guide/SKILL.md)
 
-A shared set of 21 skills for Claude Code and Codex making games with Blender and Unreal Engine. Lessons come from **Wings of Alagaësia**, an unofficial fan project. The game remains a private playtest. This repository contains the tools and public journal, with no game download.
+Build a game with two AI agents using the same 21 skills, 12 Python utilities and three C++17 headers. Start with a player action, divide the work, then test the result in a packaged game. The skill tree works across art styles and game worlds.
+
+- [Start a different game](plugins/wingmates/skills/guide/references/start.md) with a shared brief, a first playable route and a handoff template.
+- [Browse the code library](TOOLKIT.md) for Blender and Unreal checks, facial shading, animation, flight, map projection, speech, profiling and package verification.
+- [Choose a visual target](plugins/wingmates/skills/asset-intake/references/art-direction.md) for a blockout, a stylized finish or a realistic finish.
+
+**[Wings of Alagaësia](https://fedefirefox.github.io/wingmates/#case-study)** is an example of these methods in use. Its public journal follows an unofficial fan project in private testing. Game files and third-party assets stay outside the plugin.
 
 ## Start here
 
@@ -33,11 +39,11 @@ codex plugin add wingmates@wingmates-lab
 
 Start a new session and select WingMates in the plugin or skill picker. Example request — “Use WingMates to find out why the face in my packaged game differs from the studio view. Start with a read-only inspection.”
 
-The plugin supplies instructions and an optional local task ledger. It installs no Unreal or Blender extensions, does not contain a model, and makes no network calls itself. Bring your own engine, asset permissions and agent access. Check version-sensitive settings on duplicates.
+The plugin supplies instructions, an optional local task ledger and source files. It installs no Unreal or Blender extensions, contains no model and makes no network calls itself. Bring your own engine, asset permissions and agent access. Check version-sensitive settings on duplicates.
 
 ## Maintain the guide
 
-Every new build gets a journal update and a review of what both agents learned. Use `python tools/verify.py --build A23 --stage development` with the current tag and stage. After publishing, add `--live` to compare GitHub Pages with the reviewed site.
+Every build gets a journal update and a review of the solutions both agents used. Generalize each useful first-party script and include its test, or record the precise limitation privately. Use `python tools/verify.py --build A23 --stage development` with the current tag and stage. After publishing, add `--live` to compare GitHub Pages with the reviewed site.
 
 Use [AGENTS.md](AGENTS.md) for the publication boundary. Run `python tools/build.py` to regenerate the web data from reviewed editorial JSON and skill headers. Run `python tools/verify.py` and `python tools/test_board.py`. Serve `docs/` locally or open its index offline. GitHub Pages uses `main /docs`. The journal is a reviewed snapshot. No private tracker is synchronized automatically.
 

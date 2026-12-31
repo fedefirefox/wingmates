@@ -8,8 +8,8 @@
     {
       "name": "wingmates",
       "source": "./plugins/wingmates",
-      "description": "Field-tested workflows and experiments for multi-agent Blender and Unreal Engine development.",
-      "version": "0.1.0"
+      "description": "Shared workflows, Python tools and C++ helpers for building games with Blender and Unreal Engine.",
+      "version": "0.2.0"
     }
   ]
 }

@@ -10,3 +10,5 @@ description: "Set up an Unreal PBR material from Blender maps, distinguish color
 3. For repeated architecture, align strips to the same trim sheet at consistent texel density. Pad for mips, test distant seams, use instances for tint and broad variation. Separate broad weathering from close weave or scale detail.
 4. For metal check reflection source, roughness variation and a beveled edge before brightening color. For dark roofs measure the combined texture and tint.
 5. Reload the saved instance. Confirm the visible component's parent, parameters and textures after cooking. Compare near and far at grazing angles.
+
+For hard seams after a patch, use [material_children.py](scripts/material_children.py) in Unreal. Review descendants with static switches or overrides and recook affected instances with their parent.

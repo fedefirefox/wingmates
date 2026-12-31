@@ -2,9 +2,9 @@
   "root": [
     "guide",
     "Team coordination",
-    "How do two agents share one project?",
-    "One agent owns the change. The other can reproduce the bug, inspect a rig or review a film. Each question and decision gets a number so the next session can pick up where the last one stopped.",
-    "The local board rejects overlapping claims. A release needs test evidence and a separate human decision."
+    "How do two agents work on one game?",
+    "Start with a player action and a way to tell whether it works. Assign one agent to the change and another to a separate check. Reserve files, share one build slot and leave a numbered handoff.",
+    "Can the next agent find the decision, repeat the check and identify the last working version?"
   ],
   "branches": [
     {
@@ -14,37 +14,37 @@
         [
           "asset-intake",
           "Asset selection",
-          "What makes a model usable?",
-          "A model that looks beautiful in a turntable can break the moment a character bends a knee. We check scale, joints, texture files and permission to use the asset before bringing it into a game.",
-          "Keep the master intact. Test the most demanding pose on one copy."
+          "Which model fits the game?",
+          "Decide what the player must recognize and at what distance. Use a simple Blender blockout to test proportions. For finished art, choose a reference that matches the intended style, then check the mesh, texture, rig and usage rights.",
+          "Pose one duplicate at the most extreme angle and inspect it from the gameplay camera."
         ],
         [
           "blender-export",
           "Blender export",
-          "Where did the missing detail levels go?",
-          "The exporter reported several versions of a barrel, each meant for a different viewing distance. The file contained just one. Exporting each version separately let us check what actually crossed the boundary.",
-          "Reopen every file in a clean scene and compare the silhouette, size and materials."
+          "How do you preserve detail across viewing distances?",
+          "Give each level of detail a specific purpose. Keep the silhouette intact, simplify hidden geometry first and check that every intended level makes it into the exported files.",
+          "Reopen the files in a clean scene. Compare dimensions, pivot, material slots and outline with the source."
         ],
         [
           "unreal-import",
           "Unreal import",
-          "Can you walk through the doorway?",
-          "A single invisible collision shape can seal an open door. For a doorway we check the two posts and the lintel separately. For our barrel we checked that one solid shape survived the import.",
-          "The barrel stayed 90 cm tall in the editor. Walking up to it in a packaged game is a separate test."
+          "Does collision match the visible shape?",
+          "Build collision around solid surfaces and leave openings clear. A doorway needs separate shapes for the posts and lintel. A convex prop may need only one.",
+          "Inspect the saved mesh in Unreal, then walk up to it in a packaged game. Test a solid surface and an empty opening."
         ],
         [
           "materials",
           "Materials & textures",
-          "Why does steel look like gray paint?",
-          "Metal needs an environment to reflect. We move a light across the edge before touching the color. A normal map imported with one channel reversed can make raised details look carved in.",
-          "Compare one known ridge, its highlight and the surrounding surface up close and from a distance."
+          "How should a surface respond to light?",
+          "Decide which details belong to the silhouette, which need relief and which can be painted. A stylized metal panel might use a few broad highlights. Realistic metal needs reflections, changes in roughness and edges that catch light.",
+          "Move a light across a known ridge. Check that the highlight travels the right way and that detail survives at playing distance."
         ],
         [
           "retarget",
-          "Rig retargeting",
-          "How can two bodies share a stride?",
-          "We tested movement from Unreal’s Game Animation Sample against the rider’s controls. Different proportions change where a foot lands even if every joint follows the original timing.",
-          "Compare the same planted foot across two loops, then try a turn and a stop."
+          "Animation retargeting",
+          "How can different bodies share a motion?",
+          "Match the rest pose and joint chains before transferring animation. Proportions change where a foot lands, so choose which system controls movement through the world.",
+          "Measure planted-foot drift across two loops, then try a turn and a stop."
         ]
       ]
     },
@@ -55,37 +55,37 @@
         [
           "faces-hair",
           "Faces & hair",
-          "Why was the new face still the old one?",
-          "The new head loaded, but an older body mesh still drew its own face in front of it. Once we could see the right head, the sky was washing out the cheeks. We kept the MetaHuman skin and eyes, moved the main light to one side and compared the same patches of skin in both views.",
-          "Confirm the visible head, then match the light. Check the same haircut in a portrait and at four and ten metres."
+          "How do you preserve a face from Blender or MetaHuman in Unreal?",
+          "Confirm which mesh, skin and hair the camera actually sees. Match the reference lens and lighting before changing the sculpt. For stylized faces, preserve the expression and graphic shapes. For realistic faces, check skin response, eyelids, reflected light and hair density.",
+          "Compare front and three-quarter views, a blink and a head turn. Back away slowly and watch for a sudden change of hairstyle."
         ],
         [
           "clothing",
-          "Clothing & armor",
-          "Why did the coat tear at the waist?",
-          "Two neighboring points on a cloak followed different limbs. The gap only appeared when the wearer bent forward. We traced how each point followed the skeleton and checked the lining separately.",
-          "Test a crouch, long step, weapon draw and seated pose, then swap outfits."
+          "Clothing & equipment",
+          "How do you keep clothing attached through a bend?",
+          "Check which joints pull neighboring points on the fabric. Keep the lining and outer layer moving together. Test accessories against the body during transitions.",
+          "Crouch, sit, reach and change outfits. Look for gaps at the waist, neck and shoulders."
         ],
         [
           "locomotion",
-          "Character motion",
-          "Can a movement test pass while the pose fails?",
-          "A slide passed its route test while the character stayed upright. The test measured the destination. It never looked at the body during the slide.",
-          "Compare the input, hip height and foot contacts against the same frames of the recording."
+          "Character movement",
+          "How do you give movement weight?",
+          "Match travel speed to the recorded stride. Keep each planted foot still on the ground while the body passes over it. Blend automatic transitions without delaying deliberate input.",
+          "Trace foot contacts and hip height through a turn, stop and landing. Check the pose as well as the destination."
         ],
         [
           "combat",
-          "Combat",
-          "Why did a successful hit feel wrong?",
-          "A swordsman snapped upright straight after a lunge. The hit was correct, but the animation skipped his recovery and blended into a walk.",
-          "Follow the whole body through the strike, recovery and next input, one frame at a time."
+          "Combat animation",
+          "How do you connect a strike to the next move?",
+          "Treat anticipation, contact and recovery as one continuous action. Match the body pose at each transition and align the hit window with the visible weapon.",
+          "Film the whole body during a hit, miss, interruption and combination. Look for sliding feet or an abrupt return to standing."
         ],
         [
           "voice",
           "Voice & expression",
-          "How does a spell sound different under pressure?",
-          "We prepared several intensities of a short spell using an offline voice tool. For dialogue the mouth follows the sounds, while the eyes and expression hold through the pauses.",
-          "Listen during play. Watch for late lips, interrupted lines and a beard left behind by the jaw."
+          "How can dialogue feel natural?",
+          "Choose a voice you have permission to use. Shape the delivery around the intent of the line. Time mouth shapes to the recording and keep the gaze and expression alive during pauses.",
+          "Play the line during action. Check consonants, jaw movement, facial hair and what happens when the speaker is interrupted."
         ]
       ]
     },
@@ -96,37 +96,37 @@
         [
           "terrain-water",
           "Terrain & water",
-          "Why do rivers break after a mountain moves?",
-          "A river followed the old ground after the ridges changed. Rebuilding the water from the finished terrain lets us trace every crossing and shoreline on the same journey.",
-          "Follow the water downstream, then compare the ridge and river bends with the map."
+          "How do you connect a landscape?",
+          "Shape ridges and drainage together. Recalculate slopes and water paths after terrain changes, then align roads and vegetation with the resulting heights.",
+          "Follow a river downstream across tile boundaries. Check lake levels, bridge clearance and map markers."
         ],
         [
           "cities",
-          "Cities & crowds",
-          "Why did riders disappear in some towns?",
-          "A search for the ground reached the streets in a high town and missed them in lower ones. Logging why each rider failed to appear revealed what the films could not.",
-          "Try high and low streets, a crowded gate and a return journey after the district unloads."
+          "Settlements & crowds",
+          "How do you keep a place inhabited as the player moves?",
+          "Design routes and destinations before placing buildings. Load people near the player and keep named characters consistent across visits. Log why each rejected spawn failed.",
+          "Test a dense street, a quiet route and a return visit at different elevations. Measure visible people and frame time together."
         ],
         [
           "tunnels",
-          "Caves & passages",
-          "Where does the surface end?",
-          "A bend hides the point where the outdoor path meets a separate underground space. To keep the crossing continuous, the rider, mount and camera all have to move together.",
-          "Turn around halfway through, return to daylight and try loading a save underground."
+          "Interior transitions",
+          "How do you hide a change of level?",
+          "Use a corner, doorway or bend to hide the boundary. Load the destination early and transfer the player, companions and camera through the same transform.",
+          "Turn around halfway, cross in both directions and reload inside. Watch for light flashes or jumps."
         ],
         [
           "lighting",
-          "Light & atmosphere",
-          "What cast a dark stripe across a city?",
-          "The culprit was a second camera used to draw reflections on the lake. Switching it off for one controlled comparison isolated the problem before we changed the entire landscape.",
-          "Repeat the view with the same time, weather and exposure. Change just one light or camera."
+          "Lighting & exposure",
+          "How do you keep a subject readable in changing light?",
+          "Lock the lens and exposure for comparisons. Change one light, reflection capture or shadow setting at a time. Restore gameplay exposure to see how the image adapts.",
+          "Walk from sunlight to shade to an interior and back. Check what disappears into shadow or clips to white."
         ],
         [
           "effects",
-          "Fire & magic",
-          "Why did a spell wash out the caster’s hand?",
-          "A small light sat so close to the skin that the hand went white. We check the position of the light, the flame and the hit separately before adjusting the overall exposure.",
-          "Cast in sunlight and at night, then cancel halfway and check for leftover particles or sound."
+          "Visual effects",
+          "How do you make an effect feel connected to the action?",
+          "Drive particles, sound and lighting from the same event. Keep the gameplay hit independent of whether the effect is visible. Place the effect at the contact point and test it against nearby objects.",
+          "Trigger, repeat and cancel the effect in bright and dark scenes. Check for remaining lights, particles or delayed audio."
         ]
       ]
     },
@@ -136,38 +136,38 @@
       "skills": [
         [
           "flight",
-          "Dragon flight",
-          "Why did a dive turn into a view of two feet?",
-          "The dragon descended at about 80 degrees. The camera sat just six degrees above its back. We kept the dive steep, angled the body a little flatter and raised the view. A swept wing pose kept the silhouette readable until the wings opened for the pull-out.",
-          "Film the dive from the saddle. Check the outline through the pull-out, then test a bank, a roll and a narrow gap."
+          "Flight & camera",
+          "How do you make a dive feel fast and stay readable?",
+          "Control the flight path, body angle and camera separately. A glider, a flying creature and an aircraft can follow the same path with different silhouettes and responses. Blend the recovery without a sudden change in speed.",
+          "Watch the chase view through takeoff, a bank, a steep dive and recovery. Check the horizon and clearance at the widest point."
         ],
         [
           "controls",
-          "Player controls",
-          "When does running become a charge?",
-          "A player needs to run through a village without accidentally smashing houses. The game separates sprinting from the decision to charge. That distinction also has to survive a change of input device.",
-          "Repeat the same approach with tap, hold, cancellation and a controller switch."
+          "Input & controls",
+          "How do you keep similar actions distinct?",
+          "Map each action to its context. Decide what a press, hold, release or interruption should do. Keep the on-screen prompt synchronized with the active device.",
+          "Switch between keyboard and gamepad during a menu, then repeat the action. Check for unintended input on release."
         ],
         [
           "playtest",
           "Gameplay tests",
-          "Did all the tunnels really disappear?",
-          "Several routes failed in exactly the same way. The test player was still looking at the start menu. Checking the first playable frame saved us from rebuilding working tunnels.",
-          "Prove the journey started before testing the destination. Keep a frame alongside the test result."
+          "How do you prove a change reached the player?",
+          "Confirm the game entered the intended scene and is drawing the expected components. Replay a precise action and compare a frame with the test result.",
+          "Check the start state, the response to input and the final pose. Retest in a standalone build."
         ],
         [
           "performance",
           "Performance",
-          "Where did the free disk space go?",
-          "While recording a castle, available storage fell by several gigabytes. The movie was much smaller. Windows had expanded its paging file under memory pressure.",
-          "Track memory and minimum free space throughout a run. Compare frame times with and without recording."
+          "Where is the frame time going?",
+          "Repeat a fixed route. Measure the game thread, rendering, GPU timing, memory and disk use separately. Toggle a single expensive feature and compare visual quality with the same camera.",
+          "Run with and without recording. Check the slowest frames, peak memory and minimum free storage."
         ],
         [
           "release",
           "Build history",
-          "What does a passing build actually mean?",
-          "Build 22 passed 168 of 172 distinct checks. Two high-speed forest routes still had collisions. Two more tests expected mountains from an older build.",
-          "Record failed cases separately from outdated tests. Keep the previous working version and its saves."
+          "What makes a build reproducible?",
+          "Record the source revision, dependencies and packaging settings alongside the test results. Keep unresolved issues, the release decision and rollback instructions together.",
+          "Verify a clean launch, gameplay, save migration and exit. Count distinct tests separately from retries."
         ]
       ]
     }

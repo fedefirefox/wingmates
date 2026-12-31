@@ -1,0 +1,78 @@
+# WingMates code library
+
+Choose a practical problem in the [interactive library](https://fedefirefox.github.io/wingmates/#toolkit). Each entry includes its inputs, a sample call and a verification step. Agents can read the same information under `tools` in [tree.json](docs/tree.json) and open only the relevant skill. The [project brief](plugins/wingmates/skills/guide/references/start.md) and [two-agent protocol](plugins/wingmates/skills/guide/references/team.md) explain how to start from an empty checkout.
+
+These are portable versions of development tools and gameplay calculations. The task board packages the workflow in one local helper. Original project paths, game state, host-specific types, private records, vendor scripts and asset data are excluded. The tools need your own inputs. Numeric examples are starting points.
+
+| Source | Runs in | Problem |
+|---|---|---|
+| [wm.py](plugins/wingmates/skills/guide/scripts/wm.py) | Python | Coordinate two agents |
+| [mesh_report.py](plugins/wingmates/skills/blender-export/scripts/mesh_report.py) | Blender | Measure a prop before export |
+| [check_mesh.py](plugins/wingmates/skills/unreal-import/scripts/check_mesh.py) | Unreal + Python | Catch a broken import |
+| [material_children.py](plugins/wingmates/skills/materials/scripts/material_children.py) | Unreal | Find missing shader updates |
+| [portrait_metrics.py](plugins/wingmates/skills/faces-hair/scripts/portrait_metrics.py) | Python + Pillow | Match two portraits |
+| [fbx_timing.py](plugins/wingmates/skills/retarget/scripts/fbx_timing.py) | Python | Check animation timing |
+| [compare_rig.py](plugins/wingmates/skills/retarget/scripts/compare_rig.py) | Python | Trace drifting joints |
+| [chase.hpp](plugins/wingmates/skills/flight/scripts/chase.hpp) | C++17 | Keep the horizon readable |
+| [atlas.hpp](plugins/wingmates/skills/terrain-water/scripts/atlas.hpp) | C++17 | Keep map pins aligned |
+| [mouth.hpp](plugins/wingmates/skills/voice/scripts/mouth.hpp) | C++17 | Time speech to playback |
+| [wav_check.py](plugins/wingmates/skills/voice/scripts/wav_check.py) | Python + NumPy | Check sound before import |
+| [check_run.py](plugins/wingmates/skills/playtest/scripts/check_run.py) | Python | Catch false test passes |
+| [profile_summary.py](plugins/wingmates/skills/performance/scripts/profile_summary.py) | Python | Diagnose frame spikes |
+| [check_size.py](plugins/wingmates/skills/release/scripts/check_size.py) | Python | Measure an extracted game |
+| [verify_copy.py](plugins/wingmates/skills/release/scripts/verify_copy.py) | Python | Verify an independent copy |
+
+## Use the tools
+
+- For Python 3.10 or later, start in the relevant script directory or use the path to the installed file. See the module docstring or run `--help` for command-line checks. The portrait tool needs Pillow and the WAV tool needs NumPy. Use a separate environment for these dependencies. Run the board's `init` from the intended project root.
+- Run mesh reporting in Blender. For a static prop, use the object names in decreasing detail order. Save just the JSON object in its output. Read back the corresponding saved Unreal asset with the editor helper. The comparison works in regular Python. A valid report cannot guarantee convincing geometry, correct normals or an open doorway.
+- Use Unreal's Python console for the two editor functions. Import `runpy` and `json`. Check engine API compatibility in a disposable content path. A material audit can load many assets. Limit the scan to a single folder.
+- For C++17, include only the desired header. Keep the chase camera state between frames. Clear it on cuts. Use actual audio time for articulation. Supply your own map calibration and verify a known location in each quadrant. [The executable test](tools/test_motion.cpp) demonstrates calls to all three headers.
+
+### Compare a static prop
+
+In the Blender script directory, use a trusted scene. Replace the sample names with yours.
+
+```sh
+blender -b prop.blend --disable-autoexec --python-exit-code 1 -P mesh_report.py -- Prop Prop_LOD1
+```
+
+Save the JSON following WM_MESH as `source.json`. In Unreal's Python console, adapt the local script path and the asset name.
+
+```python
+import runpy, json
+capture = runpy.run_path("path/to/check_mesh.py")["capture"]
+print(json.dumps(capture("/Game/Props/SM_Prop")))
+```
+
+Save the printed object as `engine.json`. Compare in a terminal. Set the number of expected convex hulls for this mesh.
+
+```sh
+python check_mesh.py source.json engine.json --hulls 1
+```
+
+### Test on your machine
+
+In a checkout with Python, Pillow and NumPy, run these commands at the repository root. The first two checks use temporary files. Blender uses its factory cube. The final example uses a C++17 compiler.
+
+```sh
+python tools/test_board.py
+python tools/test_tools.py
+blender -b --factory-startup --disable-autoexec -t 1 --python-exit-code 1 -P tools/test_blender.py
+c++ -std=c++17 -Wall -Wextra -Werror tools/test_motion.cpp -o test_motion
+./test_motion
+```
+
+On Windows, use a Visual Studio developer prompt for the C++ check.
+
+```bat
+cl /nologo /EHsc /std:c++17 /W4 /WX tools\test_motion.cpp
+test_motion.exe
+```
+
+## Validation scope
+
+- The Python regression suite covers successful and faulty data, including invalid timing, missing joints, dropped collision, malformed profile windows, hidden crashes, altered files and hard-linked copies. The separate board tests cover coordination and evidence.
+- In the originating project, the portable comparators rejected two mismatched export reports and accepted two corrected ones. They checked 22 saved animation takes, six portrait samples, two voice recordings, three performance captures and three process records. Six recorded material dependencies exercised the filtering step.
+- The Blender smoke test used Blender 5.2.2 with evaluated geometry and a unit change. The C++17 tests ran under MSVC and checked camera behavior at 30 and 120 fps, mouth weights and map projection.
+- The Unreal capture adapter has a simulated API test. Material filtering uses recorded dependencies. The portable editor wrappers still need a fresh run in the receiving project's Unreal version. Recheck visual quality and collision in a package before accepting an asset. No private test data ships here.

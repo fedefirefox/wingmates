@@ -22,6 +22,9 @@ def main():
     for name, text in outputs().items():
         assert (SITE/name).read_text(encoding="utf8")==text, "Run tools/build.py"
     tree=read(SITE/'tree.json')
+    historical=re.compile(r"(?i)\b(?:Wings of Alaga[eë]sia|build [0-9]+|the (?:old|older|new|newer) (?:face|head|body|model|style)|in our trial)\b")
+    for guide in list((PLUGIN/'skills').rglob('*.md'))+[ROOT/'editorial/tree.json', ROOT/'editorial/tools.json']:
+        assert not historical.search(guide.read_text(encoding='utf8')),guide
     for manifest in ('plugin.json','.codex-plugin/plugin.json','.claude-plugin/plugin.json'):
         m=read(PLUGIN/manifest)
         assert m['version']==tree['version'] and m['name']=='wingmates'
@@ -58,10 +61,17 @@ def main():
             assert name=='docs/assets/'+path.name and path.stem in shots
             assert raw[8:12]==b'WEBP' and all(tag not in raw for tag in (b'EXIF',b'XMP '))
             continue
-        assert path.suffix.lower() in ('','.json','.css','.md','.py','.js','.html','.svg','.txt'),name
+        assert path.suffix.lower() in ('','.json','.css','.md','.py','.js','.html','.svg','.txt','.hpp','.cpp'),name
         text=raw.decode('utf8')
         assert not re.search(r'(?i)(?:\b[a-z]:[\\/](?!/)|file:/{2}|(?:gh[pousr]_|github_pat_)[a-zA-Z0-9_]{20,}|BEGIN [A-Z ]*PRIVATE KEY|[\w.-]+@[\w.-]+\.[a-z]{2,})',text),name
         if path.suffix=='.json': json.loads(text)
+    published=set(files)
+    for item in tree['tools']:
+        assert item['file'] in published and item['name'] in (ROOT/'TOOLKIT.md').read_text(encoding='utf8'), item
+    for p in (PLUGIN/'skills').rglob('*'):
+        if p.is_file() and p.suffix in {'.md','.py','.hpp'}:
+            assert p.relative_to(ROOT).as_posix() in published,p
+    print(len(tree['tools']),'portable tools')
     print(len(files)-1,"files,",total,"bytes,",len(tree["skills"]),"skills,",len(read(ROOT/'editorial/journal.json')),"journal entries")
     if args.live:
         for name in ('index.html','content.js','tree.json','app.js','site.css'):

@@ -12,6 +12,9 @@ Both Codex and Claude Code own this routine. The build lead names one publisher 
 
 ## Checks and boundaries
 
+- Design skills for a different game. State the task, art target, method, failure signal and proof. Separate blockout from final art styles. Keep historical comparisons in editorial/examples.json and editorial/journal.json.
+- At each build both agents inventory original scripts and C++ routines that solved an actual problem. Preserve the problem, reusable implementation, assumptions, invocation, tests and limits. Extract portable code under the matching skill's scripts/ folder. Link it from SKILL.md, editorial/tools.json and TOOLKIT.md. Verify that the original failure is caught and the correction passes. Record exclusions or missing host checks explicitly in the private handoff.
+- Exclude third-party assets and vendor code from the package. Do not mirror a game source tree, private reference or project configuration. Use synthetic fixtures in public tests. Cite separately obtained prerequisites. Check the executable tests listed in TOOLKIT.md and the interactive library, then compare installed helpers in both hosts.
 - Update one SKILL.md for both hosts. Keep the action path short. Move rare diagnostics under references/. Record the observable fault, intervention, verification and remaining limits. Distinguish project observations from tunable suggestions.
 - Keep human explanations in editorial/tree.json. Add only reviewed player-visible summaries to editorial/journal.json. Never ingest arbitrary tracker content.
 - For a plugin change bump all three manifests and the Claude marketplace entry together. Validate both catalogs, test an isolated install and rerun the board tests.

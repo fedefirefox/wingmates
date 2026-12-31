@@ -1,0 +1,30 @@
+{
+  "faces-hair": {
+    "title": "Faces & hair",
+    "q": "Why didn’t the game match the MetaHuman portrait?",
+    "detail": "A face on the body mesh obscured the separate MetaHuman head. We checked the visible components and isolated the portrait lighting. Reducing sky fill and moving the main light to one side restored the shape of the cheeks.",
+    "check": "Confirm the visible head, then match the light. Check the same haircut in a portrait and at four and ten metres.",
+    "image": "portrait.webp"
+  },
+  "combat": {
+    "title": "Combat animation",
+    "q": "Why did a successful hit feel wrong?",
+    "detail": "A swordsman snapped upright straight after a lunge. The hit was correct, but the animation skipped his recovery and blended into a walk.",
+    "check": "Follow the whole body through the strike, recovery and next input, one frame at a time.",
+    "image": "duel.webp"
+  },
+  "voice": {
+    "title": "Voice & expression",
+    "q": "How does a spell sound different under pressure?",
+    "detail": "We prepared several intensities of a short spell using an offline voice tool. For dialogue the mouth follows the sounds, while the eyes and expression hold through the pauses.",
+    "check": "Listen during play. Watch for late lips, interrupted lines and a beard left behind by the jaw.",
+    "image": "voice.webp"
+  },
+  "flight": {
+    "title": "Dragon flight",
+    "q": "Why did the dragon disappear behind its own tail?",
+    "detail": "The dragon descended at about 80 degrees. The camera sat just six degrees above its back. We kept the dive steep, angled the body a little flatter and raised the view. A swept wing pose kept the silhouette readable until the wings opened for the pull-out.",
+    "check": "Film the dive from the saddle. Check the outline through the pull-out, then test a bank, a roll and a narrow gap.",
+    "image": "flight.webp"
+  }
+}

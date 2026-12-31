@@ -35,7 +35,22 @@ def outputs():
     assert all(len(row)==6 and row[1] in ('checkpoint','development','playtest','trial') for row in journal)
     tree=dict(version=read(PLUGIN/'plugin.json')['version'],repository='https://github.com/fedefirefox/wingmates',
               root=nodes[0][0],branches=[dict(title=g['title'],skills=[s[0] for s in g['skills']]) for g in groups],skills=skills)
-    page=dict(tree=editorial,journal=journal,version=tree['version'])
+    cases=read(ROOT/'editorial/examples.json')
+    for sid, example in cases.items():
+        assert sid in skills and (SITE/'assets'/example['image']).is_file()
+        assert re.fullmatch(r'[a-z]+\.webp',example['image'])
+    tree['tools']=[]
+    indexed=set()
+    for sid, name, host, title, problem, usage, check in read(ROOT/'editorial/tools.json'):
+        source=f'plugins/wingmates/skills/{sid}/scripts/{name}'
+        assert source in skills[sid]['resources'] and source not in indexed, source
+        indexed.add(source)
+        tree['tools'].append(dict(skill=sid,name=name,host=host,title=title,problem=problem,
+                                  usage=usage,check=check,file=source))
+    scripts={p.relative_to(ROOT).as_posix() for p in (PLUGIN/'skills').glob('*/scripts/*')
+             if p.is_file() and p.suffix in {'.py','.hpp'}}
+    assert indexed==scripts, indexed^scripts
+    page=dict(tree=editorial,journal=journal,examples=cases,tools=tree['tools'],version=tree['version'])
     return {'tree.json':json.dumps(tree,indent=2,ensure_ascii=False)+'\n',
             'content.js':'window.wingmates = '+json.dumps(page,separators=(',',':'),ensure_ascii=False)+';\n'}
 

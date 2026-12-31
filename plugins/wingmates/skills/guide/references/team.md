@@ -15,7 +15,7 @@ One numbered board, one task list, one build history. Read new messages and live
 Example exchange, reconstructed from a portrait failure
 
 - 01 · Lead → Reviewer · Can you check which head is visible in the packaged shot? I own assembly.
-- 02 · Reviewer → Lead · Re 01. The new head loaded. The older body still drew a second head. Toggle the older section and log both meshes.
+- 02 · Reviewer → Lead · Re 01. Both meshes draw a face. Hide the duplicate section and log both meshes.
 - 03 · Lead → Reviewer · Re 02. Candidate B is ready. Compare front and quarter views with A under the same exposure.
 - 04 · Reviewer → Lead · Identity fixed. Tracking the remaining highlight issue separately. The portrait still needs human approval.
 
@@ -28,8 +28,8 @@ python .wingmates/wm.py read --since 0
 python .wingmates/wm.py want Claude F1 B01 P0 "Fix the duplicate face" "One visible head through the LOD switch"
 python .wingmates/wm.py claim Claude F1 Source/Portrait
 python .wingmates/wm.py post Claude F1 question "Codex, verify mesh identity in the last film"
-python .wingmates/wm.py post Codex F1 reply "Re 3. Both components draw. Inspect the old body section."
-python .wingmates/wm.py stage Claude F1 written notes/diff.txt "Disabled only the legacy head"
+python .wingmates/wm.py post Codex F1 reply "Re 3. Both components draw. Inspect the duplicate face section."
+python .wingmates/wm.py stage Claude F1 written notes/diff.txt "Disabled only the duplicate face"
 python .wingmates/wm.py claim Claude F1 Source/Portrait "@build"
 python .wingmates/wm.py stage Claude F1 built notes/cook.log "Candidate B cooked with all parents"
 python .wingmates/wm.py stage Claude F1 tested notes/review.md "Matched run and visual review recorded"

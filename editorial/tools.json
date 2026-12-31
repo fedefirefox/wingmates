@@ -1,0 +1,137 @@
+[
+  [
+    "guide",
+    "wm.py",
+    "Python",
+    "Coordinate two agents",
+    "Two agents can edit the same file or claim the same test. Give both one numbered local board, file reservations, evidence and an HTML tracker.",
+    "python wm.py init",
+    "Run from a shared game root only if no tracker exists. Use an absolute path to the script. Back up the private .wingmates folder."
+  ],
+  [
+    "blender-export",
+    "mesh_report.py",
+    "Blender",
+    "Measure a prop before export",
+    "A listed level of detail can be missing from the export. Record dimensions, evaluated triangles, UV layers and material use for each named mesh.",
+    "blender -b prop.blend --disable-autoexec --python-exit-code 1 -P mesh_report.py -- Prop Prop_LOD1",
+    "Save just the JSON after WM_MESH as source.json. Measure each level again after FBX reimport. Use the same origin and scene scale."
+  ],
+  [
+    "unreal-import",
+    "check_mesh.py",
+    "Unreal + Python",
+    "Catch a broken import",
+    "Catch missing collision, material slots, scale drift, dropped geometry and inactive LOD thresholds before walking the scene.",
+    "python check_mesh.py source.json engine.json --hulls 1",
+    "Use capture() in Unreal as described in the script. Compare one saved static mesh at a time. Verify axis orientation and passage clearance in play."
+  ],
+  [
+    "materials",
+    "material_children.py",
+    "Unreal",
+    "Find missing shader updates",
+    "A sharp line between terrain tiles can mean a material instance still uses a separately compiled shader. Find descendants of changed parents.",
+    "runpy.run_path('material_children.py')['audit'](['/Game/Art/M_Base'], '/Game/Art')",
+    "Import runpy in the editor console and use a small content folder. Review switches and unknown fields. Cook and inspect the affected instances separately."
+  ],
+  [
+    "faces-hair",
+    "portrait_metrics.py",
+    "Python + Pillow",
+    "Match two portraits",
+    "When the face looks flat in play, measure the same cheek, brow or hair patch in both images. Compare brightness and color ratios before resculpting.",
+    "python portrait_metrics.py studio.png game.png --point cheek 122 88 140 92",
+    "Supply paired pixel coordinates in two sRGB images. Positive delta means gameplay measured higher. Evaluate the face in motion too."
+  ],
+  [
+    "retarget",
+    "fbx_timing.py",
+    "Python",
+    "Check animation timing",
+    "A stride can change length on import. Check the take duration and frame rate in a Blender binary FBX before retargeting.",
+    "python fbx_timing.py stride.fbx --fps 30 --intervals 24",
+    "For a single take in the supported layout, count elapsed steps from start to end. Inspect unsupported files with the editor."
+  ],
+  [
+    "retarget",
+    "compare_rig.py",
+    "Python",
+    "Trace drifting joints",
+    "Check matched poses in centimetres and identify the bone with the largest position error after an axis conversion.",
+    "python compare_rig.py reference.json sampled.json --flip y --tolerance-cm 0.5",
+    "Use matching pose and bone keys. Each bone has three world coordinates. Check rotations and skin weights separately."
+  ],
+  [
+    "flight",
+    "chase.hpp",
+    "C++17",
+    "Keep the horizon readable",
+    "Give the chase camera a fraction of the bank, then ease it toward level during a roll. Keep the flight path under player control.",
+    "wingmates::ChaseRoll camera{}",
+    "Keep one camera per view. Call camera.update(dt, bankDegrees, speedMps, tiltGain, stunt) each frame. Reset on camera cuts and tune with matched routes."
+  ],
+  [
+    "terrain-water",
+    "atlas.hpp",
+    "C++17",
+    "Keep map pins aligned",
+    "Project world positions into the same map rectangle as the terrain. Preserve the correspondence while zooming near an edge.",
+    "wingmates::Atlas map{{0, 0}, 2048, 1024, 100}",
+    "Set world centre in cm, image width and height in pixels and cm per pixel. Check valid() before project(), unproject() and viewport(). North is positive world X."
+  ],
+  [
+    "voice",
+    "mouth.hpp",
+    "C++17",
+    "Time speech to playback",
+    "When timed phonemes are unavailable, blend neighboring letters into jaw, lip rounding, width and closure weights for a short cue.",
+    "auto pose = wingmates::mouth_at(\"map\", seconds, duration)",
+    "Use ASCII text and the audio playback clock in seconds. Map the four weights to your rig. Clear on interruption. Prefer timed phonemes when available."
+  ],
+  [
+    "voice",
+    "wav_check.py",
+    "Python + NumPy",
+    "Check sound before import",
+    "Measure peak, RMS, samples near full scale and the size of the jump at a loop boundary.",
+    "python wav_check.py cue.wav",
+    "Use local 16-bit PCM audio. The seam flag only matters for intended loops. Listen to the actual transition in the game."
+  ],
+  [
+    "playtest",
+    "check_run.py",
+    "Python",
+    "Catch false test passes",
+    "A clean exit can hide a test that never left the menu. Require the expected mode, ordered events, a final pass line and a log without fatal markers.",
+    "python check_run.py process.json report.txt game.log --mode Walk --event Spawn --event Land --pass-line \"PASS stage 2\"",
+    "Use isolated run files. The process record needs mode and exit. Check the video to confirm the intended action and pose."
+  ],
+  [
+    "performance",
+    "profile_summary.py",
+    "Python",
+    "Diagnose frame spikes",
+    "Compare game, render and GPU timings across the same window of a warmed Unreal CSV capture. Inspect p95 as well as the median.",
+    "python profile_summary.py Profile.csv --skip 700 --frames 2500",
+    "Choose the same route and window for each pass. Check missing samples. Use --column to select a custom timing heading."
+  ],
+  [
+    "release",
+    "check_size.py",
+    "Python",
+    "Measure an extracted game",
+    "Check logical file sizes including loose dependencies and identify missing required files before distribution.",
+    "python check_size.py Package --limit-gb 20 --require Launcher.exe",
+    "Set your own decimal budget and expected relative paths. Exit 1 means over budget and 2 means incomplete. Measure free disk space separately."
+  ],
+  [
+    "release",
+    "verify_copy.py",
+    "Python",
+    "Verify an independent copy",
+    "Compare every file in two frozen release folders by SHA-256. Detect missing files, changed bytes and a copy sharing the same file.",
+    "python verify_copy.py Package CleanCopy",
+    "Use independent idle folders before either launch. A match verifies files only. Test boot, save, reload and exit in the copy."
+  ]
+]

@@ -1,7 +1,7 @@
 {
   "name": "wingmates",
-  "version": "0.1.0",
-  "description": "Field-tested workflows and experiments for multi-agent Blender and Unreal Engine development.",
+  "version": "0.2.0",
+  "description": "Shared workflows, Python tools and C++ helpers for building games with Blender and Unreal Engine.",
   "author": {
     "name": "WingMates"
   },

@@ -46,53 +46,101 @@ for (const {title,icon,skills} of data.tree.branches){
   $('#branches').append(branch);
 }
 $('#total').textContent=all.length+' skills across '+data.tree.branches.length+' branches · v'+data.version;
-for(const id of ['faces-hair','flight','combat','voice']){
-  const [,title,question]=all.find(s=>s[0]===id);
-  const card=el('button');card.dataset.skill=id;
-  const img=el('img');img.alt='';img.loading='lazy';img.width=760;img.height=428;
-  img.src='assets/'+({'faces-hair':'portrait',combat:'duel'}[id]||id)+'.webp';
-  card.append(img,el('span',title),el('strong',question),ico('arrow'));$('#stories').append(card);
+const filters=['All tools','Python','Blender','Unreal','C++17'];
+const isMatch=(tool,filter)=>filter==='All tools'||(filter==='Python'?tool.name.endsWith('.py'):tool.host.includes(filter));
+const toolID=tool=>tool.name.split('.')[0];
+const previews={guide:[['Start a game','references/start.md'],['Team protocol','references/team.md']],
+  'asset-intake':[['Art direction','references/art-direction.md']],
+  flight:[['Flight tests','references/motion.md']], 'faces-hair':[['Portrait diagnosis','references/portrait.md']]};
+for(const filter of filters){
+  const count=data.tools.filter(t=>isMatch(t,filter)).length;
+  const btn=el('button',filter+' · '+count);
+  btn.setAttribute('aria-pressed',String(filter===filters[0]));
+  btn.onclick=()=>{
+    for(const b of $('#tool-filters').children)b.setAttribute('aria-pressed',String(b===btn));
+    for(const [i,node] of [...$('#tool-list').children].entries())node.hidden=!isMatch(data.tools[i],filter);
+  };
+  $('#tool-filters').append(btn);
 }
-const extra={guide:[['Team protocol','references/team.md'],['Local tracker','scripts/wm.py']],flight:[['Flight trials','references/motion.md']], 'faces-hair':[['Portrait diagnosis','references/portrait.md']]};
+for(const tool of data.tools){
+  const b=el('button');
+  b.dataset.tool=toolID(tool);
+  b.append(el('small',tool.host),el('strong',tool.title),el('code',tool.name),ico('arrow'));
+  $('#tool-list').append(b);
+}
+for(const id of ['faces-hair','flight','combat','voice']){
+  const item=data.examples[id];
+  const card=el('button');card.dataset.case=id;
+  const img=el('img');img.alt='';img.loading='lazy';img.width=760;img.height=428;
+  img.src='assets/'+item.image;
+  card.append(img,el('span',item.title),el('strong',item.q),ico('arrow'));$('#stories').append(card);
+}
 const dialog=$('#lesson');
 let active=0,trigger=null;
-function show(id){
+function resource(label,href){
+  const link=el('a',label,'line');link.href=href;
+  link.append(ico(href.startsWith('#')?'arrow':'external'));$('#resources').append(link);
+}
+function show(kind,key){
+  const tool=kind==='tool'&&data.tools.find(t=>toolID(t)===key);
+  const item=kind==='case'&&Object.hasOwn(data.examples,key)&&data.examples[key];
+  if((kind==='tool'&&!tool)||(kind==='case'&&!item))return false;
+  const id=tool?tool.skill:key;
   active=all.findIndex(s=>s[0]===id);
-  if(active<0)return;
+  if(active<0)return false;
   const [,label,question,story,test]=all[active];
-  $('#lessonbranch').textContent=branchNames[id]+' / '+label;$('#dialogtitle').textContent=question;
-  $('#story').textContent=story;$('#check').textContent=test;
+  $('#lessonbranch').textContent=tool?tool.host+' / '+tool.name:item?'Wings of Alagaësia / '+item.title:branchNames[id]+' / '+label;
+  $('#dialogtitle').textContent=tool?tool.title:item?item.q:question;
+  $('#story').replaceChildren(document.createTextNode(tool?tool.problem:item?item.detail:story));
+  if(tool)$('#story').append(el('code',tool.usage,'usage'));
+  $('#check').textContent=tool?tool.check:item?item.check:test;
   $('#readskill').href=base+id+'/SKILL.md';$('#resources').replaceChildren();
-  for(const [name,path] of extra[id]||[]){
-    const link=el('a',name,'line');link.href=base+id+'/'+path;link.append(ico('external'));$('#resources').append(link);
+  if(tool){
+    resource('Open '+tool.name+' on GitHub',base+id+'/scripts/'+tool.name);
+    resource('Explore '+label,'#skill-'+id);
+  } else if(item){
+    resource('Explore '+label,'#skill-'+id);
+  } else {
+    for(const [name,path] of previews[id]||[])resource(name,base+id+'/'+path);
+    for(const t of data.tools.filter(t=>t.skill===id))resource(t.name,'#tool-'+toolID(t));
+    if(data.examples[id])resource('See the game example','#case-'+id);
   }
   if(!dialog.open)dialog.showModal();
   dialog.scrollTop=0;$('.close').focus({preventScroll:true});
+  return true;
 }
 function followHash(){
-  const id=location.hash.slice(7);
-  if(location.hash.startsWith('#skill-')&&all.some(s=>s[0]===id)){show(id);return}
+  const match=location.hash.match(/^#(skill|case|tool)-([a-z_-]+)$/);
+  if(match&&show(match[1],match[2]))return;
   if(dialog.open)dialog.close();
 }
-function openSkill(id){
-  if(location.hash!=='#skill-'+id)history.pushState({from:location.hash||'#skills'},'','#skill-'+id);
-  show(id);
+function choose(kind,key,replace=false){
+  const fallback=kind==='tool'?'#toolkit':kind==='case'?'#case-study':'#skills';
+  const dest='#'+kind+'-'+key;
+  if(replace)history.replaceState(history.state,'',dest);
+  else if(location.hash!==dest)history.pushState({from:location.hash||fallback},'',dest);
+  show(kind,key);
 }
-document.querySelectorAll('[data-skill]').forEach(b=>{
+document.querySelectorAll('[data-skill],[data-tool],[data-case]').forEach(b=>{
   b.setAttribute('aria-haspopup','dialog');
-  b.onclick=()=>{trigger=b;openSkill(b.dataset.skill)};
+  const kind=['skill','tool','case'].find(k=>b.dataset[k]);
+  b.onclick=()=>{trigger=b;choose(kind,b.dataset[kind])};
 });
+$('#resources').onclick=e=>{
+  const link=e.target.closest('a');
+  if(!link||!link.getAttribute('href').startsWith('#')||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  e.preventDefault();
+  const [,kind,id]=link.hash.match(/^#(skill|case|tool)-([a-z_-]+)$/);
+  choose(kind,id,true);
+};
 window.addEventListener('hashchange',followHash);
 dialog.onclose=()=>{
-  if(location.hash.startsWith('#skill-'))history.replaceState(null,'',history.state?.from||'#skills');
+  if(/^#(skill|case|tool)-/.test(location.hash))history.replaceState(null,'',history.state?.from||'#skills');
   if(trigger)trigger.focus({preventScroll:true});
 };
 $('.close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
-$('#next').onclick=()=>{
-  const id=all[(active+1)%all.length][0];
-  history.replaceState(history.state,'','#skill-'+id);show(id);
-};
+$('#next').onclick=()=>choose('skill',all[(active+1)%all.length][0],true);
 followHash();
 let ascending=false,expanded=false;
 const statuses={playtest:'Private playtest',checkpoint:'Checkpoint',trial:'Trial',development:'In development'};
