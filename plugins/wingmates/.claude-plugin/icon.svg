@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+ <g fill="#f3d397">
+ <path id="flank" d="M36 41 21 27 2 17l8 17 12 2-8 2 5 7 10 1-7 2 7 6 8 3-5-11-16-18Z"/>
+ <path d="m33 57-4-7 7 7 4 11 4-11 7-7-4 7-7 17z"/>
+ <use href="#flank" transform="translate(80) scale(-1 1)"/>
+ <path d="m40 4 5 13 10 4-10 3-5 12-5-12-10-3 10-4zM40 39l4 6-4 10-4-10Z"/>
+ </g>
+</svg>

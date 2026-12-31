@@ -1,0 +1,175 @@
+{
+  "root": [
+    "guide",
+    "Team coordination",
+    "How do two agents share one project?",
+    "One agent owns the change. The other can reproduce the bug, inspect a rig or review a film. Each question and decision gets a number so the next session can pick up where the last one stopped.",
+    "The local board rejects overlapping claims. A release needs test evidence and a separate human decision."
+  ],
+  "branches": [
+    {
+      "title": "Blender & assets",
+      "icon": "cube",
+      "skills": [
+        [
+          "asset-intake",
+          "Asset selection",
+          "What makes a model usable?",
+          "A model that looks beautiful in a turntable can break the moment a character bends a knee. We check scale, joints, texture files and permission to use the asset before bringing it into a game.",
+          "Keep the master intact. Test the most demanding pose on one copy."
+        ],
+        [
+          "blender-export",
+          "Blender export",
+          "Where did the missing detail levels go?",
+          "The exporter reported several versions of a barrel, each meant for a different viewing distance. The file contained just one. Exporting each version separately let us check what actually crossed the boundary.",
+          "Reopen every file in a clean scene and compare the silhouette, size and materials."
+        ],
+        [
+          "unreal-import",
+          "Unreal import",
+          "Can you walk through the doorway?",
+          "A single invisible collision shape can seal an open door. For a doorway we check the two posts and the lintel separately. For our barrel we checked that one solid shape survived the import.",
+          "The barrel stayed 90 cm tall in the editor. Walking up to it in a packaged game is a separate test."
+        ],
+        [
+          "materials",
+          "Materials & textures",
+          "Why does steel look like gray paint?",
+          "Metal needs an environment to reflect. We move a light across the edge before touching the color. A normal map imported with one channel reversed can make raised details look carved in.",
+          "Compare one known ridge, its highlight and the surrounding surface up close and from a distance."
+        ],
+        [
+          "retarget",
+          "Rig retargeting",
+          "How can two bodies share a stride?",
+          "We tested movement from Unreal’s Game Animation Sample against the rider’s controls. Different proportions change where a foot lands even if every joint follows the original timing.",
+          "Compare the same planted foot across two loops, then try a turn and a stop."
+        ]
+      ]
+    },
+    {
+      "title": "Characters",
+      "icon": "person",
+      "skills": [
+        [
+          "faces-hair",
+          "Faces & hair",
+          "Why was the new face still the old one?",
+          "The new head loaded, but an older body mesh still drew its own face in front of it. Once we could see the right head, the sky was washing out the cheeks. We kept the MetaHuman skin and eyes, moved the main light to one side and compared the same patches of skin in both views.",
+          "Confirm the visible head, then match the light. Check the same haircut in a portrait and at four and ten metres."
+        ],
+        [
+          "clothing",
+          "Clothing & armor",
+          "Why did the coat tear at the waist?",
+          "Two neighboring points on a cloak followed different limbs. The gap only appeared when the wearer bent forward. We traced how each point followed the skeleton and checked the lining separately.",
+          "Test a crouch, long step, weapon draw and seated pose, then swap outfits."
+        ],
+        [
+          "locomotion",
+          "Character motion",
+          "Can a movement test pass while the pose fails?",
+          "A slide passed its route test while the character stayed upright. The test measured the destination. It never looked at the body during the slide.",
+          "Compare the input, hip height and foot contacts against the same frames of the recording."
+        ],
+        [
+          "combat",
+          "Combat",
+          "Why did a successful hit feel wrong?",
+          "A swordsman snapped upright straight after a lunge. The hit was correct, but the animation skipped his recovery and blended into a walk.",
+          "Follow the whole body through the strike, recovery and next input, one frame at a time."
+        ],
+        [
+          "voice",
+          "Voice & expression",
+          "How does a spell sound different under pressure?",
+          "We prepared several intensities of a short spell using an offline voice tool. For dialogue the mouth follows the sounds, while the eyes and expression hold through the pauses.",
+          "Listen during play. Watch for late lips, interrupted lines and a beard left behind by the jaw."
+        ]
+      ]
+    },
+    {
+      "title": "World building",
+      "icon": "mountain",
+      "skills": [
+        [
+          "terrain-water",
+          "Terrain & water",
+          "Why do rivers break after a mountain moves?",
+          "A river followed the old ground after the ridges changed. Rebuilding the water from the finished terrain lets us trace every crossing and shoreline on the same journey.",
+          "Follow the water downstream, then compare the ridge and river bends with the map."
+        ],
+        [
+          "cities",
+          "Cities & crowds",
+          "Why did riders disappear in some towns?",
+          "A search for the ground reached the streets in a high town and missed them in lower ones. Logging why each rider failed to appear revealed what the films could not.",
+          "Try high and low streets, a crowded gate and a return journey after the district unloads."
+        ],
+        [
+          "tunnels",
+          "Caves & passages",
+          "Where does the surface end?",
+          "A bend hides the point where the outdoor path meets a separate underground space. To keep the crossing continuous, the rider, mount and camera all have to move together.",
+          "Turn around halfway through, return to daylight and try loading a save underground."
+        ],
+        [
+          "lighting",
+          "Light & atmosphere",
+          "What cast a dark stripe across a city?",
+          "The culprit was a second camera used to draw reflections on the lake. Switching it off for one controlled comparison isolated the problem before we changed the entire landscape.",
+          "Repeat the view with the same time, weather and exposure. Change just one light or camera."
+        ],
+        [
+          "effects",
+          "Fire & magic",
+          "Why did a spell wash out the caster’s hand?",
+          "A small light sat so close to the skin that the hand went white. We check the position of the light, the flame and the hit separately before adjusting the overall exposure.",
+          "Cast in sunlight and at night, then cancel halfway and check for leftover particles or sound."
+        ]
+      ]
+    },
+    {
+      "title": "Gameplay & QA",
+      "icon": "sword",
+      "skills": [
+        [
+          "flight",
+          "Dragon flight",
+          "Why did a dive turn into a view of two feet?",
+          "The dragon descended at about 80 degrees. The camera sat just six degrees above its back. We kept the dive steep, angled the body a little flatter and raised the view. A swept wing pose kept the silhouette readable until the wings opened for the pull-out.",
+          "Film the dive from the saddle. Check the outline through the pull-out, then test a bank, a roll and a narrow gap."
+        ],
+        [
+          "controls",
+          "Player controls",
+          "When does running become a charge?",
+          "A player needs to run through a village without accidentally smashing houses. The game separates sprinting from the decision to charge. That distinction also has to survive a change of input device.",
+          "Repeat the same approach with tap, hold, cancellation and a controller switch."
+        ],
+        [
+          "playtest",
+          "Gameplay tests",
+          "Did all the tunnels really disappear?",
+          "Several routes failed in exactly the same way. The test player was still looking at the start menu. Checking the first playable frame saved us from rebuilding working tunnels.",
+          "Prove the journey started before testing the destination. Keep a frame alongside the test result."
+        ],
+        [
+          "performance",
+          "Performance",
+          "Where did the free disk space go?",
+          "While recording a castle, available storage fell by several gigabytes. The movie was much smaller. Windows had expanded its paging file under memory pressure.",
+          "Track memory and minimum free space throughout a run. Compare frame times with and without recording."
+        ],
+        [
+          "release",
+          "Build history",
+          "What does a passing build actually mean?",
+          "Build 22 passed 168 of 172 distinct checks. Two high-speed forest routes still had collisions. Two more tests expected mountains from an older build.",
+          "Record failed cases separately from outdated tests. Keep the previous working version and its saves."
+        ]
+      ]
+    }
+  ]
+}

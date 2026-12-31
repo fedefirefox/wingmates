@@ -1,0 +1,17 @@
+{
+  "name": "wingmates-lab",
+  "plugins": [
+    {
+      "name": "wingmates",
+      "source": {
+        "source": "local",
+        "path": "./plugins/wingmates"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

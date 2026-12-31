@@ -1,0 +1,15 @@
+{
+  "name": "wingmates-lab",
+  "description": "Shared development skills for Blender and Unreal Engine.",
+  "owner": {
+    "name": "WingMates"
+  },
+  "plugins": [
+    {
+      "name": "wingmates",
+      "source": "./plugins/wingmates",
+      "description": "Field-tested workflows and experiments for multi-agent Blender and Unreal Engine development.",
+      "version": "0.1.0"
+    }
+  ]
+}
