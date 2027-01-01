@@ -40,6 +40,13 @@ def main():
     pages={(SITE/name).resolve():html for name,html in generated.items() if name.endswith('.html')}
     assert set(pages)=={p.resolve() for p in SITE.rglob('*.html')}, 'Check for stale pages'
     page=generated['index.html']
+    latest = next(r[0] for r in read(ROOT/'editorial/journal.json') if r[1] == 'public')
+    cta = f'Play Build {latest[1:]} free on itch.io'
+    for name, html in generated.items():
+        if name == 'index.html' or (name.startswith('journal/') and name.endswith('.html')):
+            assert cta in html and '{{PUBLIC_BUILD}}' not in html, name
+            assert 'Build '+latest[1:]+' · Private playtest' not in html, name
+    assert f'Build {latest[1:]} · Public playtest' in page
     tool_ids={Path(t['name']).stem for t in tree['tools']}
     for path, html in pages.items():
         ids=re.findall(r'\sid="([^"]+)"',html)
@@ -126,7 +133,7 @@ def main():
     print(len(files)-1,"files,",total,"bytes,",len(tree["skills"]),"skills,",len(read(ROOT/'editorial/journal.json')),"journal entries")
     if args.live:
         for name in ('index.html','content.js','tree.json','app.js','site.css','journal.js','journal.css',
-                     'journal/index.html','journal/flight/index.html','journal/workshop/index.html','skills/index.html','skills/flight/index.html'):
+                     'journal/index.html','journal/flight/index.html','journal/workshop/index.html','skills/index.html','skills/flight/index.html','skills/release/index.html'):
             local=(SITE/name).read_bytes().replace(b'\r\n',b'\n')
             with urlopen('https://fedefirefox.github.io/wingmates/'+name,timeout=20) as response:
                 deployed=response.read().replace(b'\r\n',b'\n')

@@ -262,6 +262,15 @@
   ],
   [
     "release",
+    "verify_stage.py",
+    "Python",
+    "Check an approved upload folder",
+    "Catch extra files, missing launcher settings and substitutions of the same size. Check the file list against an independently recorded SHA-256 digest before reading the package.",
+    "python verify_stage.py Upload reviewed.json APPROVED_SHA256",
+    "Keep verify_copy.py beside it. Supply a JSON object keyed by relative paths with bytes and lowercase sha256 per file. Test with an extra save and a changed file. Never treat staging as an independent backup."
+  ],
+  [
+    "release",
     "verify_copy.py",
     "Python",
     "Verify an independent copy",

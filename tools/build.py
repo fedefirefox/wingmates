@@ -16,7 +16,11 @@ def read(path):
 def chapters(catalog, visible):
     """Keep one editable article per topic, with static links that work offline."""
     source = ROOT/'editorial'
-    home = (source/'index.html').read_text(encoding='utf8')
+    latest = next(r[0] for r in read(source/'journal.json') if r[1] == 'public')
+    if not re.fullmatch(r'A[0-9]+[a-zA-Z]*', latest):
+        raise ValueError('Expected a public build tag')
+    public_build = 'Build ' + latest[1:]
+    home = (source/'index.html').read_text(encoding='utf8').replace('{{PUBLIC_BUILD}}', public_build)
     groups = read(source/'topics.json')
     topics = [row for _,entries in groups for row in entries]
     routes = [row[1] for row in topics]
@@ -91,7 +95,7 @@ def chapters(catalog, visible):
                 +escape(group)+'</span><details class="topic-menu"><summary>Jump to</summary><div>'+all_topics+
                 '</div></details></div>\n'+story+'<div class="chapter-pager">'+prev+nxt+'</div>\n'
                 '<div class="play-foot"><a href="../../journal/index.html">Explore the journal</a>'
-                '<a href="https://fedefirefox96.itch.io/wings-of-alagaesia#download">Play Build 22 free on itch.io ↗</a>'
+                f'<a href="https://fedefirefox96.itch.io/wings-of-alagaesia#download">Play {public_build} free on itch.io ↗</a>'
                 '</div></div></div></main>\n'+foot)
             n += 1
         tree.append('</ul></details>')

@@ -38,6 +38,22 @@ These are portable versions of development tools and gameplay calculations. The 
 | [paired_frames.py](plugins/wingmates/skills/performance/scripts/paired_frames.py) | Python | Compare matching views at equal render scale |
 | [check_size.py](plugins/wingmates/skills/release/scripts/check_size.py) | Python | Measure an extracted game |
 | [verify_copy.py](plugins/wingmates/skills/release/scripts/verify_copy.py) | Python | Verify an independent copy |
+| [verify_stage.py](plugins/wingmates/skills/release/scripts/verify_stage.py) | Python | Compare a staged upload to an approved inventory |
+
+### Check a release before uploading
+
+Keep both verification scripts together. Record the digest of the reviewed JSON file separately at approval time. Each key is a case-sensitive relative path using forward slashes. Include every launcher file. This example describes one empty file.
+
+```json
+{
+  "Content/empty.dat": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
+```
+
+Run `python verify_stage.py Upload reviewed.json APPROVED_SHA256` with the recorded digest. The tool reads an idle folder, rejects links that redirect traversal, common private data paths, and unexpected, missing or altered files. Hard links between a stage and a frozen source are allowed. Keep the folder unchanged during upload. Review content and rights separately. A matching stage says nothing about the remote copy. For that, compare an independent download with `verify_copy.py` before launch.
 
 ## Use the tools
 

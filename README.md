@@ -2,7 +2,7 @@
 
 [Explore the interactive field guide](https://fedefirefox.github.io/wingmates/) · [Skill tree for agents](docs/tree.json) · [Start a team](plugins/wingmates/skills/guide/SKILL.md)
 
-Build a game with two AI agents using the same 21 skills, 27 Python utilities and three C++17 headers. Start with a player action, divide the work, then test the result in a packaged game. The skill tree works across art styles and game worlds.
+Build a game with two AI agents using the same 21 skills, 28 Python utilities and three C++17 headers. Start with a player action, divide the work, then test the result in a packaged game. The skill tree works across art styles and game worlds.
 
 **[Make and test a 3D asset](plugins/wingmates/skills/guide/references/asset-workflow.md)** · [See the sketches and motion studies](https://fedefirefox.github.io/wingmates/journal/flight/) · [Try the tools in the journal](https://fedefirefox.github.io/wingmates/journal/workshop/)
 
@@ -23,7 +23,7 @@ These are header-only implementations. [Run the example](cpp/example.cpp) or rev
 - [Choose a visual target](plugins/wingmates/skills/asset-intake/references/art-direction.md) for a blockout, a stylized finish or a realistic finish.
 - [Check hair geometry, garment strain and complete wingbeats](TOOLKIT.md#check-a-moving-character) using numeric exports from your own rig.
 
-**[Wings of Alagaësia](https://fedefirefox.github.io/wingmates/#case-study)** is an unofficial fan game built with these methods. [Play Build 22 free on Windows](https://fedefirefox96.itch.io/wings-of-alagaesia) or follow the [build journal](https://fedefirefox.github.io/wingmates/journal/). Game files and third-party assets stay outside the plugin.
+**[Wings of Alagaësia](https://fedefirefox.github.io/wingmates/#case-study)** is an unofficial fan game built with these methods. [Play Build 23 free on Windows](https://fedefirefox96.itch.io/wings-of-alagaesia#download) or follow the [build journal](https://fedefirefox.github.io/wingmates/journal/). Choose the 7.7 GB download for Build 23. The earlier Build 22 remains available under the OLD_ label. Game files and third-party assets stay outside the plugin.
 
 ## Start here
 
