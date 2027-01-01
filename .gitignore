@@ -147,5 +147,8 @@
 !/docs/catalogue/
 !/docs/catalogue/index.html
 !/docs/catalogue/library.js
+!/docs/catalogue/workshop.js
+!/docs/catalogue/landforms.js
+!/generators/edge-wear.hlsl
 !/docs/catalogue/catalogue.css
 !/docs/catalogue/catalogue.js

@@ -162,11 +162,17 @@ def chapters(catalog, visible):
     models = read(source/'catalogue.json')
     maps = read(source/'textures-index.json')
     library = dict(models=models, maps=maps)
-    count = f'{len(models)} models and {len(maps)} texture sets'
+    count_models = len(models)
+    for part in ('workshop', 'landforms'):
+        extra = read(source/(part+'.json'))
+        count_models += len(extra)
+        data = json.dumps(extra,separators=(',',':'),ensure_ascii=False)
+        outputs['catalogue/'+part+'.js'] = 'window.library.models.push(...'+data+');\n'
+    count = f'{count_models:,} models and {len(maps)} texture sets'
     outputs['catalogue/index.html'] = (source/'catalogue.html').read_text(encoding='utf8').replace('{{COUNT}}',count)
     outputs['catalogue/library.js'] = 'window.library = '+json.dumps(library,separators=(',',':'),ensure_ascii=False)+';\n'
     # Refresh cached resources whenever the library or its renderer changes.
-    for filename in ('library.js','catalogue.js','catalogue.css'):
+    for filename in ('library.js','workshop.js','landforms.js','catalogue.js','catalogue.css'):
         key = 'catalogue/'+filename
         body = outputs[key] if key in outputs else (SITE/key).read_text(encoding='utf8')
         version = hashlib.sha256(body.encode('utf8')).hexdigest()[:12]

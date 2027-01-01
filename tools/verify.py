@@ -116,18 +116,26 @@ def main():
             assert name=='docs/assets/'+path.name and path.stem in shots
             assert raw[8:12]==b'WEBP' and all(tag not in raw for tag in (b'EXIF',b'XMP '))
             continue
-        assert name in ('generators/ember-grain.hlsl','generators/dragon-surface.hlsl') or path.suffix.lower() in ('','.json','.css','.md','.py','.js','.html','.svg','.txt','.hpp','.cpp'),name
+        assert name in ('generators/ember-grain.hlsl','generators/dragon-surface.hlsl','generators/edge-wear.hlsl') or path.suffix.lower() in ('','.json','.css','.md','.py','.js','.html','.svg','.txt','.hpp','.cpp'),name
         text=raw.decode('utf8')
         assert not re.search(r'(?i)(?:\b[a-z]:[\\/](?!/)|file:/{2}|(?:gh[pousr]_|github_pat_)[a-zA-Z0-9_]{20,}|BEGIN [A-Z ]*PRIVATE KEY|[\w.-]+@[\w.-]+\.[a-z]{2,})',text),name
         if path.suffix=='.json': json.loads(text)
     published=set(files)
     models=read(ROOT/'editorial/catalogue.json')
+    for part in ('workshop','landforms'):
+        models.extend(read(ROOT/'editorial'/(part+'.json')))
     maps=read(ROOT/'editorial/textures-index.json')
     ids=[item['id'] for item in models]+['map-'+key.lower() for key in maps]
     assert len(set(ids))==len(ids) and 'ember' in ids and 'map-wing' in ids
     assert all(re.fullmatch('[a-z0-9-]+',key) for key in ids)
-    assert all(item['license']=='CC-BY-NC-4.0' and item['preview']=='previews/'+item['id']+'.jpg' for item in models)
-    assets=[f for item in models for f in [item,*item['lods']]]+[f for group in maps.values() for f in group]
+    assert all(item['license']=='CC-BY-NC-4.0' and item['preview']=={'terrain':'land-previews','build':'workshop-previews','piece':'props-previews'}.get(item['id'].split('-')[0],'previews')+'/'+item['id']+'.jpg' for item in models)
+    assets=[f for item in models for f in [item,*item['lods'],*item.get('edges',[]),*item.get('actions',[])]]+[f for group in maps.values() for f in group]
+    assert len({f.get('file_name') or f.get('file') for f in assets})==len(assets)
+    assert sum(len(r.get('edges',[])) for r in models)==223
+    assert sum(len(r['lods']) for r in models)==152
+    assert sum(len(a['clips']) for r in models for a in r.get('actions',[]))==22
+    assert {'EdgeStone','EdgeIron','EdgeWood'} <= maps.keys()
+    assert 'generators/edge-wear.hlsl' in published
     trio=[item for item in models if item['id'] in ('blue-dragon','black-dragon','golden-dragon')]
     assert len(trio)==3 and sum('rest' in item for item in trio)==2
     for item in trio:
@@ -142,7 +150,7 @@ def main():
     assert {'generators/dragon-surface.hlsl','generators/dragon_maps.py','generators/dragon_rest.py'} <= published
     for item in assets:
         filename=item.get('file_name') or item['file']
-        assert re.fullmatch(r'(models|dragon|textures)/[\w-]+\.(glb|png|jpg)',filename),filename
+        assert re.fullmatch(r'(models|dragon|textures|edging|props|levels|motion|workshop|landforms)/[\w-]+\.(glb|png|jpg)',filename),filename
         assert re.fullmatch('[a-f0-9]{64}',item['sha256']) and item['bytes']>0
     assert {'docs/catalogue/catalogue.js','docs/catalogue/catalogue.css','CATALOGUE.md','generators/README.md',
             'generators/wingbeat.py','generators/materials.py','generators/wing_mask.py','generators/ember-grain.hlsl'}<=published
@@ -161,7 +169,7 @@ def main():
     print(len(tree['tools']),'portable tools')
     print(len(files)-1,"files,",total,"bytes,",len(tree["skills"]),"skills,",len(read(ROOT/'editorial/journal.json')),"journal entries")
     if args.live:
-        for name in ('catalogue/index.html','catalogue/catalogue.js','catalogue/library.js','catalogue/catalogue.css',
+        for name in ('catalogue/index.html','catalogue/catalogue.js','catalogue/library.js','catalogue/workshop.js','catalogue/landforms.js','catalogue/catalogue.css',
                      'index.html','content.js','tree.json','app.js','site.css','journal.js','journal.css',
                      'journal/index.html','journal/flight/index.html','journal/workshop/index.html','skills/index.html','skills/flight/index.html','skills/release/index.html'):
             local=(SITE/name).read_bytes().replace(b'\r\n',b'\n')

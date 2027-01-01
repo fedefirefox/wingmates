@@ -63,3 +63,18 @@ The [wing mask](wing_mask.py) uses red for large vessels and green for fine bran
 [ember-grain.hlsl](ember-grain.hlsl) takes rest and world positions in centimetres. Supply an orthonormal tangent frame in world space and a tangent-space normal. Feed the result into the colour and roughness helpers. Test that grain remains attached during a flap. The helper was compiled in a DirectX pixel shader harness. GLB viewers use the simpler embedded materials.
 
 [Shader integration and motion credits](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/blob/main/dragon/README.md) · [Texture guide](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/blob/main/textures/README.md)
+
+## Weathered edges
+
+Place the overlay at the main mesh’s transform and turn off collision. The material name ends in Stone, Wood or Iron. Pick that pair of maps and sample both as linear data. Repeat along U every four metres for stone and wood, two for iron. Convert signed V to 0–1 with `0.5 + 0.5 * V`. The mask stores coverage in red, half the light multiplier in green and roughness in blue. Use the separate normal map in tangent space. [HLSL example](edge-wear.hlsl).
+
+[Try the barn frame](https://fedefirefox.github.io/wingmates/catalogue/?asset=piece-039) or [browse all the new collections](../CATALOGUE.md#using-the-new-collections). The edge shader uses [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
+## Dragon actions
+
+Both downloads include the Blue Dragon at LOD2 so you can preview the actions immediately. Use the animation selector in your importer. To apply a clip to another compatible WingMates flight rig, match all 109 joints by name and keep the centimetre-to-metre parent. The resting dragons use a different setup.
+
+- [Combat and flight at 60 fps](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/resolve/main/motion/dragon-combat.glb) includes Buffet, DiveHold, DiveIn, Pounce, PullOut, Snap, SwipeL, SwipeR, TailLash, TailSlam, TailWhip and Wingbeat.
+- [Revised actions at 30 fps](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/resolve/main/motion/dragon-travel.glb) includes Bite, Claw, Fire, Fly, Land, Roar, Run, TailSweep, Takeoff and Walk. They adapt Daniel Gruginski’s CC0 motion. These ten names also occur in the standard flight set.
+
+[Open the Blue Dragon in the catalogue](https://fedefirefox.github.io/wingmates/catalogue/?asset=blue-dragon).

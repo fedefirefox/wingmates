@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="catalogue.css">
 <script defer src="library.js"></script>
+<script defer src="workshop.js"></script>
+<script defer src="landforms.js"></script>
 <script defer src="catalogue.js"></script>
 </head>
 <body>
@@ -19,21 +21,21 @@
 <main>
 <section class="banner"><div><span class="eyebrow">WingMates &nbsp; / &nbsp; Art library</span>
 <h1>3D asset catalogue</h1>
-<p>Build a harbour, pitch a tent or animate a dragon. Explore {{COUNT}} made for <a href="https://fedefirefox96.itch.io/wings-of-alagaesia">Wings of Alagaësia</a>.</p>
+<p>Build a mountain village, explore a cave or animate a dragon. Explore {{COUNT}} made for <a href="https://fedefirefox96.itch.io/wings-of-alagaesia">Wings of Alagaësia</a>.</p>
 <p class="terms"><a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> &nbsp; Credit WingMates · Noncommercial use</p></div>
-<a class="feature" href="https://fedefirefox.github.io/wingmates/catalogue/?asset=blue-dragon" aria-label="Explore Blue Dragon"><img src="https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/resolve/main/previews/blue-dragon.jpg" alt="Blue Dragon in flight"><span>Blue Dragon &nbsp; / &nbsp; 14 clips · 3 LODs &nbsp; ↗</span></a></section>
+<a class="feature" href="https://fedefirefox.github.io/wingmates/catalogue/?asset=blue-dragon" aria-label="Explore Blue Dragon"><img src="https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/resolve/main/previews/blue-dragon.jpg" alt="Blue Dragon in flight"><span>Blue Dragon &nbsp; / &nbsp; 14 clips + 2 packs · 3 LODs &nbsp; ↗</span></a></section>
 <form id="filters">
 <label>Search<input id="search" type="search" placeholder="Dragon, ship, oak…" autocomplete="off"></label>
 <label>Collection<select id="collection"><option value="">All collections</option></select></label>
 <label>Category<select id="category"><option value="">All categories</option></select></label>
-<label>Includes<select id="type"><option value="">All files</option><option>Rig &amp; clips</option><option>LODs</option><option>Resting motion</option><option>Shader</option><option>Embedded PBR</option><option>Vertex colour</option><option>Texture maps</option></select></label>
+<label>Includes<select id="type"><option value="">All files</option><option>Rig &amp; clips</option><option>LODs</option><option>Edge overlays</option><option>Action packs</option><option>Embedded colour</option><option>Resting motion</option><option>Shader</option><option>Embedded PBR</option><option>Vertex colour</option><option>Texture maps</option></select></label>
 <label>Sort<select id="sort"><option>Featured</option><option>Name</option><option>Fewest triangles</option><option>Smallest file</option></select></label>
 </form>
 <div class="bar"><span role="status" id="count"></span><button id="clear">Reset filters</button></div>
 <noscript><a href="https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/tree/main">Browse the files on Hugging Face</a></noscript>
 <div id="cards"></div>
 <button id="more" hidden>Show more assets</button>
-<p class="footnote"><a href="https://github.com/fedefirefox/wingmates/tree/main/generators">Generators and shader source</a> · <a href="../skills/index.html">WingMates skills</a> · <a href="https://fedefirefox96.itch.io/wings-of-alagaesia">Play and support the game</a><br>The three new dragon previews show the GLBs rendered in Blender. Scenery previews illustrate mesh shapes. Inspect the GLB for final materials. <a href="https://github.com/fedefirefox/wingmates/blob/main/CATALOGUE.md">Read the asset guide</a> or <a href="https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/blob/main/LICENSE.md">check attribution and third-party credits</a>.</p>
+<p class="footnote"><a href="https://github.com/fedefirefox/wingmates/tree/main/generators">Generators and shader source</a> · <a href="../skills/index.html">WingMates skills</a> · <a href="https://fedefirefox96.itch.io/wings-of-alagaesia">Play and support the game</a><br>The three flight dragon previews show the GLBs rendered in Blender. Scenery previews illustrate mesh shapes. Inspect the GLB for final materials. <a href="https://github.com/fedefirefox/wingmates/blob/main/CATALOGUE.md">Read the asset guide</a> or <a href="https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/blob/main/LICENSE.md">check attribution and third-party credits</a>.</p>
 </main></div>
 <dialog id="detail" aria-labelledby="name"><button id="close" aria-label="Close details">×</button><div id="inside"></div></dialog>
 </body></html>
