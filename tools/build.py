@@ -158,6 +158,7 @@ def chapters(catalog, visible):
         token = '<!-- '+marker+' -->'
         assert home.count(token)==1
         home = home.replace(token,'\n      '.join(content))
+    outputs['player-terms/index.html'] = (source/'player-terms.html').read_text(encoding='utf8')
     outputs['index.html'] = home.replace('</head>',
         '<link rel="alternate" type="application/json" title="WingMates 3D asset index" href="catalogue/index.json">\n</head>')
     # Keep the opening links legible when returning visitors have the previous CSS.
