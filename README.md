@@ -1,5 +1,11 @@
 # WingMates
 
+**WingMates on GitHub** brings together the [skills](plugins/wingmates/skills), [generators](generators) and [source code](TOOLKIT.md) behind our game.
+
+[Browse the full 3D catalogue](https://fedefirefox.github.io/wingmates/catalogue/) · [GitHub asset index](CATALOGUE.md) · [Download from Hugging Face](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets) · [Play and support Wings of Alagaësia](https://fedefirefox96.itch.io/wings-of-alagaesia)
+
+The collection includes scenery, texture maps and an animated dragon with three levels of detail. WingMates artwork in the collection and the files under [generators/](generators) use [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Credit WingMates and indicate changes. Commercial use requires separate permission. [Scope and credits](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/blob/main/LICENSE.md).
+
 [Explore the interactive field guide](https://fedefirefox.github.io/wingmates/) · [Skill tree for agents](docs/tree.json) · [Start a team](plugins/wingmates/skills/guide/SKILL.md)
 
 Build a game with two AI agents using the same 21 skills, 30 Python utilities and three C++17 headers. Start with a player action, divide the work, then test the result in a packaged game. The skill tree works across art styles and game worlds.
@@ -68,6 +74,6 @@ Use [AGENTS.md](AGENTS.md) for the publication boundary. Edit the introduction i
 
 ## Rights
 
-The [MIT license](LICENSE) applies to original WingMates skill guides, scripts, plugin manifests and site code. The game, story world, names, editorial content, branding, screenshots and gameplay footage are outside this grant. The images and silent clips in this issue come from Build 23 gameplay trials. Cinzel is distributed with its [SIL Open Font License](docs/assets/OFL.txt). WingMates is independent of the author, publishers, platform providers and engine vendors.
+The [MIT license](LICENSE) applies to original WingMates skill guides, plugin scripts, C++ toolkit, plugin manifests and site code. The separately licensed artwork and generators above are excluded from this MIT grant. The game, story world, names, editorial content, branding, screenshots and gameplay footage are outside this grant. The images and silent clips in this issue come from Build 23 gameplay trials. Cinzel is distributed with its [SIL Open Font License](docs/assets/OFL.txt). WingMates is independent of the author, publishers, platform providers and engine vendors.
 
 Watch the [two-agent workflow](https://www.youtube.com/watch?v=eUz0AhaVVbY) and [the flight to Tronjheim](https://www.youtube.com/watch?v=N-orBDEcN98) on [FedePhysics](https://www.youtube.com/@fedephysics8100).

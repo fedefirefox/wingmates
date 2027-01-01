@@ -158,6 +158,12 @@ def chapters(catalog, visible):
         assert home.count(token)==1
         home = home.replace(token,'\n      '.join(content))
     outputs['index.html'] = home
+    models = read(source/'catalogue.json')
+    maps = read(source/'textures-index.json')
+    library = dict(models=models, maps=maps)
+    count = f'{len(models)} models and {len(maps)} texture sets'
+    outputs['catalogue/index.html'] = (source/'catalogue.html').read_text(encoding='utf8').replace('{{COUNT}}',count)
+    outputs['catalogue/library.js'] = 'window.library = '+json.dumps(library,separators=(',',':'),ensure_ascii=False)+';\n'
     # A short URL with game-specific link previews. Keep the original #journal link working.
     start = home.index('<section class="section journal"')
     article = home[start:home.index('<section class="section install"',start)]

@@ -115,11 +115,27 @@ def main():
             assert name=='docs/assets/'+path.name and path.stem in shots
             assert raw[8:12]==b'WEBP' and all(tag not in raw for tag in (b'EXIF',b'XMP '))
             continue
-        assert path.suffix.lower() in ('','.json','.css','.md','.py','.js','.html','.svg','.txt','.hpp','.cpp'),name
+        assert name=='generators/ember-grain.hlsl' or path.suffix.lower() in ('','.json','.css','.md','.py','.js','.html','.svg','.txt','.hpp','.cpp'),name
         text=raw.decode('utf8')
         assert not re.search(r'(?i)(?:\b[a-z]:[\\/](?!/)|file:/{2}|(?:gh[pousr]_|github_pat_)[a-zA-Z0-9_]{20,}|BEGIN [A-Z ]*PRIVATE KEY|[\w.-]+@[\w.-]+\.[a-z]{2,})',text),name
         if path.suffix=='.json': json.loads(text)
     published=set(files)
+    models=read(ROOT/'editorial/catalogue.json')
+    maps=read(ROOT/'editorial/textures-index.json')
+    ids=[item['id'] for item in models]+['map-'+key.lower() for key in maps]
+    assert len(set(ids))==len(ids) and 'ember' in ids and 'map-wing' in ids
+    assert all(re.fullmatch('[a-z0-9-]+',key) for key in ids)
+    assert all(item['license']=='CC-BY-NC-4.0' and item['preview']=='previews/'+item['id']+'.jpg' for item in models)
+    assets=[f for item in models for f in [item,*item['lods']]]+[f for group in maps.values() for f in group]
+    for item in assets:
+        filename=item.get('file_name') or item['file']
+        assert re.fullmatch(r'(models|dragon|textures)/[\w-]+\.(glb|png|jpg)',filename),filename
+        assert re.fullmatch('[a-f0-9]{64}',item['sha256']) and item['bytes']>0
+    assert {'docs/catalogue/catalogue.js','docs/catalogue/catalogue.css','CATALOGUE.md','generators/README.md',
+            'generators/wingbeat.py','generators/materials.py','generators/wing_mask.py','generators/ember-grain.hlsl'}<=published
+    guide=(ROOT/'CATALOGUE.md').read_text(encoding='utf8')
+    assert set(re.findall(r'catalogue/\?asset=([\w-]+)',guide))==set(ids)
+    print(len(models),'models,',len(maps),'texture sets')
     assert {'docs/'+name for name in gallery}<=published
     assert {'docs/journal.js','docs/journal.css'}<=published
     assert {'docs/'+path for path in generated} <= published
@@ -132,7 +148,8 @@ def main():
     print(len(tree['tools']),'portable tools')
     print(len(files)-1,"files,",total,"bytes,",len(tree["skills"]),"skills,",len(read(ROOT/'editorial/journal.json')),"journal entries")
     if args.live:
-        for name in ('index.html','content.js','tree.json','app.js','site.css','journal.js','journal.css',
+        for name in ('catalogue/index.html','catalogue/catalogue.js','catalogue/library.js','catalogue/catalogue.css',
+                     'index.html','content.js','tree.json','app.js','site.css','journal.js','journal.css',
                      'journal/index.html','journal/flight/index.html','journal/workshop/index.html','skills/index.html','skills/flight/index.html','skills/release/index.html'):
             local=(SITE/name).read_bytes().replace(b'\r\n',b'\n')
             with urlopen('https://fedefirefox.github.io/wingmates/'+name,timeout=20) as response:

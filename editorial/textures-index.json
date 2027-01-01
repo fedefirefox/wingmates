@@ -1,0 +1,332 @@
+{
+ "Earth": [
+  {
+   "file": "textures/Earth_BaseColor.jpg",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "3be3855accfea8fb0dddfd48eb5caa7c06d29db311b315c52d4d324b00dab4f9",
+   "bytes": 1413756
+  },
+  {
+   "file": "textures/Earth_Normal.jpg",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "05df2153a44766a2fd125ae67b265bd0488c113b874db4fde7b24363070cbe41",
+   "bytes": 4202693
+  },
+  {
+   "file": "textures/Earth_Roughness.jpg",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "0467b87cdeb1eca3b1dcdd95bb542cf51629df71a0a7a6d77961616e42fef7dd",
+   "bytes": 1096611
+  }
+ ],
+ "Iron": [
+  {
+   "file": "textures/Iron_BaseColor.jpg",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "c021631abf027f0d7f3338b5a415217a471f50f0bf5e9e89d0a9878eb2650e4b",
+   "bytes": 1447729
+  },
+  {
+   "file": "textures/Iron_Normal.jpg",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "673fabb6906e63e3881ce431a2f3ab45477ecc6a7b184c67767d94bb05e6836e",
+   "bytes": 3438934
+  },
+  {
+   "file": "textures/Iron_Roughness.jpg",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "3aa6b17e49a9782fc52db274cd224f4427fd1dddb1cd37ed450df3f97978cd4b",
+   "bytes": 1352502
+  }
+ ],
+ "Oak": [
+  {
+   "file": "textures/Oak_BaseColor.jpg",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "a7053b0fa33a50e760ffaa553ba3556be2e2f6018c11934b26779896f75c8f96",
+   "bytes": 1532525
+  },
+  {
+   "file": "textures/Oak_Normal.jpg",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "6a5c29a3272527b763f96ec3dcf207e148351ad0f97b364474f61d75a834799d",
+   "bytes": 3801731
+  },
+  {
+   "file": "textures/Oak_Roughness.jpg",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "a54103704d86690a88c3340674d02945b75440abd2f11222d689eacde0c4ba3f",
+   "bytes": 1723176
+  }
+ ],
+ "Plaster": [
+  {
+   "file": "textures/Plaster_BaseColor.jpg",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "d12c36f879fb1fa04fcbe20a790603a36875bf6bbd83bdf6eb50da6bc8bda8b5",
+   "bytes": 1007694
+  },
+  {
+   "file": "textures/Plaster_Normal.jpg",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "a6a2fa41859071b91c77e3bdde1f1f61d60a522b88e14facff707c9a6fab3084",
+   "bytes": 2786988
+  },
+  {
+   "file": "textures/Plaster_Roughness.jpg",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "8443d9fcd845a08962f429340803bbc99e5b836f2fd27bfb8bae0c0042fed4d4",
+   "bytes": 1390868
+  }
+ ],
+ "Rock": [
+  {
+   "file": "textures/Rock_BaseColor.jpg",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "c602cc675adba7d7ce1b0d3272267fcaad6aaacf9c0d37a70ed3a8df159e8dab",
+   "bytes": 1748698
+  },
+  {
+   "file": "textures/Rock_Normal.jpg",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "70cd5e87bce9ce36310a2c7effb4730274d4933a475a42b1862dd8e7df1c6cb6",
+   "bytes": 4208770
+  },
+  {
+   "file": "textures/Rock_Roughness.jpg",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "534da75bb93636f51a882282d036036a205e07db0c090615a474e80dd474c9c1",
+   "bytes": 1629240
+  }
+ ],
+ "Slate": [
+  {
+   "file": "textures/Slate_BaseColor.jpg",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "13dac325db850c78266a3af8d702574d362e710c3f7363ae63f01cda871613c9",
+   "bytes": 1604571
+  },
+  {
+   "file": "textures/Slate_Normal.jpg",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "da47df82bebd42de950ca07c77ae4ffeb89ef46d8d8afce2fbd935430f820b59",
+   "bytes": 4063820
+  },
+  {
+   "file": "textures/Slate_Roughness.jpg",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "a95bfb03aa12e87c0bb36f148038e127990df5db22ed8292316b725fcfc597e7",
+   "bytes": 2210577
+  }
+ ],
+ "Stone": [
+  {
+   "file": "textures/Stone_BaseColor.jpg",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "e55b3423c4b69485f492f57e7b468e5b0a2e2235bd2e8ad7a547a1aec2f8f421",
+   "bytes": 1859787
+  },
+  {
+   "file": "textures/Stone_Normal.jpg",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "6d4ebee21024b914be5adfac6543aad431f51ae621016ffe44d459b58bbb9a3d",
+   "bytes": 3988867
+  },
+  {
+   "file": "textures/Stone_Roughness.jpg",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "2e232fdbea78f4f2835879d96a3e7eebbeda2d75258de682b27f12e85e80e9a1",
+   "bytes": 1805910
+  }
+ ],
+ "CampFire": [
+  {
+   "file": "textures/T_CampFire_Colour.png",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "e24780b8531f7dd3746bde5889b0694a007d29717da657ee518248c8fe53052c",
+   "bytes": 3643398
+  },
+  {
+   "file": "textures/T_CampFire_Normal.png",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "1bc65f888b2edc4d21962c4fa9f8278e8224eaea3ccaddf3d1c2c0607e09e9ad",
+   "bytes": 6838022
+  },
+  {
+   "file": "textures/T_CampFire_ORM.png",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "d4822620e49ea93a38d42adf0eed54b62b4f5024a2ba7c43198a8409c6d7c0cb",
+   "bytes": 3491239
+  }
+ ],
+ "CampStores": [
+  {
+   "file": "textures/T_CampStores_Colour.png",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "7401cdc9c6c3badcf144f280e4b09037c5521bad002450e675a9a54d9ae97ddf",
+   "bytes": 3773448
+  },
+  {
+   "file": "textures/T_CampStores_Normal.png",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "1443eeb95822ce4c58200d7087301b635bc02ac59e4c4da64828ea70feb420b0",
+   "bytes": 4433517
+  },
+  {
+   "file": "textures/T_CampStores_ORM.png",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "d5ddd8b6d63c77f90791523db59302a0629aebeac2ce8b7a834cfcc1ac1d5fa2",
+   "bytes": 2432221
+  }
+ ],
+ "CampTent": [
+  {
+   "file": "textures/T_CampTent_Colour.png",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "cad0b66ddbf1eca740b6fda3da0b9d5ea460311ada0ff74f35e2896f0f6b5f54",
+   "bytes": 3475889
+  },
+  {
+   "file": "textures/T_CampTent_Normal.png",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "8ec7d2be8090c3b14df22051daf88e5136615eb3fa393526ff54fe74a2608d62",
+   "bytes": 2476518
+  },
+  {
+   "file": "textures/T_CampTent_ORM.png",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "ad7dfcdc5ab607b90896fddc73694f23eb5a0aafd98614317108b4b780d90445",
+   "bytes": 2797328
+  }
+ ],
+ "CampWood": [
+  {
+   "file": "textures/T_CampWood_Colour.png",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "b6f1c6e0c08954b247b486b2b152c1c7c5e2f83eb69f71b885ec890afba1d16e",
+   "bytes": 5196176
+  },
+  {
+   "file": "textures/T_CampWood_Normal.png",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "b2f603bdfd8e0546b0bcaf445286962ffa18bc701c831a4e58b7dd261ff2923e",
+   "bytes": 7848810
+  },
+  {
+   "file": "textures/T_CampWood_ORM.png",
+   "px": [
+    2048,
+    2048
+   ],
+   "sha256": "f850db30ab660e8f7a93be5c4d16d23194344ba8e94e44c414d2809178cc6dec",
+   "bytes": 3272399
+  }
+ ],
+ "wing": [
+  {
+   "file": "textures/wing_veins.png",
+   "px": [
+    4096,
+    2048
+   ],
+   "sha256": "97dfa288737d365893f1cd763e6279ec49490297ef47c029fc9dd287e5bce7e9",
+   "bytes": 4669212
+  }
+ ]
+}

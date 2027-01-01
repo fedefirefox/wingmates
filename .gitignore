@@ -133,3 +133,16 @@
 !/editorial/journal/
 !/editorial/journal/*.html
 !/editorial/*.json
+!/CATALOGUE.md
+!/generators/
+!/generators/README.md
+!/generators/materials.py
+!/generators/wing_mask.py
+!/generators/wingbeat.py
+!/generators/ember-grain.hlsl
+!/editorial/catalogue.html
+!/docs/catalogue/
+!/docs/catalogue/index.html
+!/docs/catalogue/library.js
+!/docs/catalogue/catalogue.css
+!/docs/catalogue/catalogue.js

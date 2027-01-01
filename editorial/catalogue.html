@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D asset catalogue · WingMates</title>
+<meta name="description" content="Browse downloadable GLB ships, buildings, campsite props and a rigged dragon by WingMates. Compare dimensions, materials and levels of detail.">
+<link rel="canonical" href="https://fedefirefox.github.io/wingmates/catalogue/">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="catalogue.css">
+<script defer src="library.js"></script>
+<script defer src="catalogue.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Library"><a class="wordmark" href="../index.html"><img src="../assets/mark.svg" width="42" height="42" alt="">WingMates</a>
+<a href="https://github.com/fedefirefox/wingmates/blob/main/CATALOGUE.md">GitHub guide</a><a href="https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets">Hugging Face ↗</a></nav>
+<main>
+<section class="banner"><div><span class="eyebrow">WingMates &nbsp; / &nbsp; Art library</span>
+<h1>3D asset catalogue</h1>
+<p>Build a harbour, pitch a tent or animate a dragon. Explore {{COUNT}} made for <a href="https://fedefirefox96.itch.io/wings-of-alagaesia">Wings of Alagaësia</a>.</p>
+<p class="terms"><a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> &nbsp; Credit WingMates · Noncommercial use</p></div>
+<a class="feature" href="https://fedefirefox.github.io/wingmates/catalogue/?asset=ember" aria-label="Explore Ember dragon"><img src="https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/resolve/main/previews/ember.jpg" alt="Ember, a winged copper dragon"><span>Ember &nbsp; / &nbsp; 14 clips · 3 LODs &nbsp; ↗</span></a></section>
+<form id="filters">
+<label>Search<input id="search" type="search" placeholder="Dragon, ship, oak…" autocomplete="off"></label>
+<label>Collection<select id="collection"><option value="">All collections</option></select></label>
+<label>Category<select id="category"><option value="">All categories</option></select></label>
+<label>Includes<select id="type"><option value="">All files</option><option>Rig &amp; clips</option><option>LODs</option><option>Shader</option><option>Embedded PBR</option><option>Vertex colour</option><option>Texture maps</option></select></label>
+<label>Sort<select id="sort"><option>Featured</option><option>Name</option><option>Fewest triangles</option><option>Smallest file</option></select></label>
+</form>
+<div class="bar"><span role="status" id="count"></span><button id="clear">Reset filters</button></div>
+<noscript><a href="https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/tree/main">Browse the files on Hugging Face</a></noscript>
+<div id="cards"></div>
+<button id="more" hidden>Show more assets</button>
+<p class="footnote"><a href="https://github.com/fedefirefox/wingmates/tree/main/generators">Generators and shader source</a> · <a href="../skills/index.html">WingMates skills</a> · <a href="https://fedefirefox96.itch.io/wings-of-alagaesia">Play and support the game</a><br>These previews illustrate mesh shapes. Inspect the GLB for final materials. <a href="https://github.com/fedefirefox/wingmates/blob/main/CATALOGUE.md">Read the asset guide</a> or <a href="https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/blob/main/LICENSE.md">check attribution and third-party credits</a>.</p>
+</main></div>
+<dialog id="detail" aria-labelledby="name"><button id="close" aria-label="Close details">×</button><div id="inside"></div></dialog>
+</body></html>
