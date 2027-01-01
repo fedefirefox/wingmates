@@ -4,10 +4,10 @@
 
 **[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)** covers WingMates contributions to the collection and the generators. Credit WingMates, link the source and license, and state your changes. Commercial use requires separate permission. [Read the scope and exclusions](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/blob/main/LICENSE.md).
 
-Choose a title to see its preview, dimensions, materials, download links and SHA-256 digest. Use the collection headings to browse all 420 models and 12 texture sets here on GitHub.
+Choose a title to see its preview, dimensions, materials, download links and SHA-256 digest. Use the collection headings to browse all 437 models and 12 texture sets here on GitHub.
 
 - **Dragon**. [Ember](https://fedefirefox.github.io/wingmates/catalogue/?asset=ember) includes 109 joints, 14 clips and three alternative mesh resolutions. Choose one LOD per viewing distance. Its [scale shader](generators/ember-grain.hlsl), [wing mask](https://fedefirefox.github.io/wingmates/catalogue/?asset=map-wing) and [procedural wingbeat](generators/wingbeat.py) are separate resources. The base mesh and clips use CC0 sources by Daniel Gruginski and Grab3D. [Setup and credits](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/blob/main/dragon/README.md).
-- **Scenery**. Import GLBs in metres with Y up. The 412 architectural and maritime meshes have UVs and vertex colours. Assign tiled surfaces to the material slots for closer shots. Port includes individual paving, road and stair sections.
+- **Scenery**. Import GLBs in metres with Y up. The 429 architectural and maritime meshes have UVs and vertex colours. Assign tiled surfaces to the material slots for closer shots. Port includes individual paving, road and stair sections.
 - **Campsite**. Seven props include 1K texture maps. For close shots, match each material name to its full atlas. The atlases incorporate [Poly Haven CC0 inputs](https://polyhaven.com/license).
 - **Textures**. [Read the channel guide](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/blob/main/textures/README.md) before importing. Use linear sampling for normal, mask and packed data. [Generate new maps](generators/README.md).
 
@@ -540,3 +540,34 @@ The original CC0 inputs remain CC0. This collection excludes the game executable
 | [River stairs](https://fedefirefox.github.io/wingmates/catalogue/?asset=river-hstair) | Infrastructure | 3,706 |
 
 </details>
+
+## Bridges
+
+The 13 great bridge parts make a ten-arch crossing. Coordinates below use the GLB axes in metres, with Y up. Start with every part at Y and Z zero. Keep the original pivot.
+
+1. Place arches 1 through 5 at X = 8, 24, 40, 56 and 72.
+2. Place piers 1 through 5 at X = 0, 16, 32, 48 and 64.
+3. Repeat each positive X placement at its negative X position, turning each copy 180 degrees around Y. Keep just one middle pier.
+4. Put both the gate approach and the gate tower at X = 80. Put the abutment at X = -80 and turn it 180 degrees around Y. The reference water level is Y = -1.62.
+
+For a smaller crossing, use the freestanding footbridge or humpback bridge. The oak trestle bay repeats every eight metres.
+
+| Model | Category | Triangles |
+| --- | --- | ---: |
+| [Great bridge arch 1](https://fedefirefox.github.io/wingmates/catalogue/?asset=bridges-great-arch0) | Infrastructure | 9,412 |
+| [Great bridge arch 2](https://fedefirefox.github.io/wingmates/catalogue/?asset=bridges-great-arch1) | Infrastructure | 9,104 |
+| [Great bridge arch 3](https://fedefirefox.github.io/wingmates/catalogue/?asset=bridges-great-arch2) | Infrastructure | 8,752 |
+| [Great bridge arch 4](https://fedefirefox.github.io/wingmates/catalogue/?asset=bridges-great-arch3) | Infrastructure | 9,280 |
+| [Great bridge arch 5](https://fedefirefox.github.io/wingmates/catalogue/?asset=bridges-great-arch4) | Infrastructure | 8,928 |
+| [Great bridge pier 1](https://fedefirefox.github.io/wingmates/catalogue/?asset=bridges-great-pier0) | Infrastructure | 8,660 |
+| [Great bridge pier 2](https://fedefirefox.github.io/wingmates/catalogue/?asset=bridges-great-pier1) | Infrastructure | 7,856 |
+| [Great bridge pier 3](https://fedefirefox.github.io/wingmates/catalogue/?asset=bridges-great-pier2) | Infrastructure | 7,824 |
+| [Great bridge pier 4](https://fedefirefox.github.io/wingmates/catalogue/?asset=bridges-great-pier3) | Infrastructure | 5,656 |
+| [Great bridge pier 5](https://fedefirefox.github.io/wingmates/catalogue/?asset=bridges-great-pier4) | Infrastructure | 3,996 |
+| [Bridge abutment](https://fedefirefox.github.io/wingmates/catalogue/?asset=bridges-great-end) | Infrastructure | 1,704 |
+| [Gate approach](https://fedefirefox.github.io/wingmates/catalogue/?asset=bridges-great-gate-end) | Infrastructure | 2,468 |
+| [Bridge gate tower](https://fedefirefox.github.io/wingmates/catalogue/?asset=bridges-great-tower) | Infrastructure | 37,422 |
+| [Oak trestle bay](https://fedefirefox.github.io/wingmates/catalogue/?asset=bridges-bridge-bay) | Infrastructure | 7,560 |
+| [Trestle approach](https://fedefirefox.github.io/wingmates/catalogue/?asset=bridges-bridge-end) | Infrastructure | 13,012 |
+| [Stone humpback bridge](https://fedefirefox.github.io/wingmates/catalogue/?asset=bridges-bridge-stone) | Infrastructure | 28,774 |
+| [Stone footbridge](https://fedefirefox.github.io/wingmates/catalogue/?asset=bridges-bridge-foot) | Infrastructure | 9,602 |

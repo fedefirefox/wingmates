@@ -66,6 +66,7 @@ function show(r,write){
     }else{
       inside.append(node('p',r.collection==='Campsite'?'Static prop with embedded 1K maps. Use the full atlas for a closer camera. Underlying Poly Haven inputs remain CC0.':'Static mesh with vertex colours and UVs. Use the material sections to replace colours with tiled surfaces. One resolution, no animation or collision.'));
       inside.append(node('p','Material slots · '+r.materials.join(', ')));
+      if(r.collection==='Bridges')inside.append(link('Bridge assembly guide',git+'CATALOGUE.md#bridges'),node('br'));
       for(const m of r.materials)if(maps[m])inside.append(link(m+' maps','?asset=map-'+m.toLowerCase()),'  ');
     }
   }
