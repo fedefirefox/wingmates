@@ -170,6 +170,9 @@ def chapters(catalog, visible):
         all_models.extend(extra)
         data = json.dumps(extra,separators=(',',':'),ensure_ascii=False)
         outputs['catalogue/'+part+'.js'] = 'window.library.models.push(...'+data+');\n'
+    for key, total in [('SKILLS',len(catalog['skills'])), ('TOOLS',len(catalog['tools'])),
+                       ('MODELS',len(all_models)), ('MAPS',len(maps))]:
+        outputs['index.html'] = outputs['index.html'].replace('{{'+key+'}}', f'{total:,}')
     outputs.update(asset_index.generate(all_models, maps, read(source/'companions.json')))
     count = f'{len(all_models):,} models and {len(maps)} texture sets'
     outputs['catalogue/index.html'] = (source/'catalogue.html').read_text(encoding='utf8').replace('{{COUNT}}',count)

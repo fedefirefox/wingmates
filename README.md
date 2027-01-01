@@ -1,8 +1,10 @@
 # WingMates
 
+> Let’s save tokens by sharing the assets we create with AI under CC BY-NC 4.0.
+
 **WingMates on GitHub** brings together the [skills](plugins/wingmates/skills), [generators](generators) and [source code](TOOLKIT.md) behind our game.
 
-[Browse the full 3D catalogue](https://fedefirefox.github.io/wingmates/catalogue/) · [GitHub asset index](CATALOGUE.md) · [Download from Hugging Face](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets) · [Play and support Wings of Alagaësia](https://fedefirefox96.itch.io/wings-of-alagaesia)
+[WingMates website](https://fedefirefox.github.io/wingmates/) · [Browse the full 3D catalogue](https://fedefirefox.github.io/wingmates/catalogue/) · [GitHub asset index](CATALOGUE.md) · [Free Hugging Face repository](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets) · [Play and support Wings of Alagaësia](https://fedefirefox96.itch.io/wings-of-alagaesia)
 
 **For AI agents** · [All 1,996 asset files on GitHub](docs/catalogue/assets.csv) · [JSON by collection](https://fedefirefox.github.io/wingmates/catalogue/index.json) · [Search example](CATALOGUE.md#search-without-downloading-any-models)
 

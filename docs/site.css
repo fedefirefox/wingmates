@@ -21,7 +21,7 @@ i svg{width:1.3em;height:1.3em}
 .skip{position:absolute;top:-80px;left:16px;background:#173935;z-index:20;padding:12px}
 .skip:focus{top:10px}
 header{background:#081515;border-bottom:1px solid #eaca8a32;position:relative;z-index:3}
-.nav,nav,.wordmark,.btn,.line,.buttons,.kicker,.heading,.treefoot,.root,.filters,.find,.dialoglinks,footer .wrap{display:flex;align-items:center}
+.nav,nav,.wordmark,.btn,.line,.kicker,.heading,.treefoot,.root,.filters,.find,.dialoglinks,footer .wrap{display:flex;align-items:center}
 .nav{height:76px;gap:clamp(30px,5vw,90px)}
 .wordmark{font:600 23px/1 var(--title);letter-spacing:.018em;gap:10px;color:#f8efd9}
 nav{margin-left:auto;gap:clamp(24px,2.9vw,48px);font-size:14px;color:#d4dfdb}
@@ -41,7 +41,7 @@ nav a:hover,footer a:hover{color:var(--gold)}
 .hero:before{left:31%;background:url("assets/sunrise.webp") 50% 60%/cover no-repeat}
 .hero:after{background:linear-gradient(90deg,#071516 0%,#071516 31%,rgba(7,21,22,.82) 37%,rgba(7,21,22,.28) 50%,transparent 65%),linear-gradient(0deg,#071517ad,transparent 24%)}
 .hero .wrap{min-height:clamp(494px,37.5vw,630px);display:flex;align-items:center;padding-block:48px 54px}
-.intro{max-width:540px}
+.intro{width:100%;max-width:540px}
 .kicker{gap:14px;text-transform:uppercase;color:var(--gold);font-size:11px;font-weight:600;letter-spacing:.2em;line-height:1.6}
 .rune{display:inline-block;position:relative;background:linear-gradient(90deg,#b99d66,#ffdda0);height:1px;width:40px}
 .rune:after{content:'';position:absolute;right:0;top:-2px;transform:rotate(45deg);width:5px;height:5px;background:var(--gold)}
@@ -49,13 +49,14 @@ h1{font:500 clamp(58px,5.4vw,92px)/1.03 var(--title);letter-spacing:-.034em;marg
 h1 span{color:#f5d89e}
 .intro p{max-width:465px;font-size:clamp(16px,1.24vw,19px);line-height:1.58;color:#e0e5dd;text-wrap:pretty;text-shadow:1px 1px 5px #051212}
 .intro .mission{font-size:clamp(20px,1.62vw,26px);font-weight:600;line-height:1.3;letter-spacing:-.015em;color:#fff3d9;margin-bottom:12px;text-wrap:balance}
-.intro .hero-licenses{font-size:13px;color:#c8d3ca;margin-top:13px}
-.hero-licenses a:hover,.hero-licenses a:focus-visible{color:var(--gold);text-decoration:underline}
-.buttons{gap:15px;margin-top:24px;flex-wrap:wrap}
-@media(max-width:480px){
-.intro .buttons{display:grid;grid-template-columns:1fr}
-.intro .hero-licenses{font-size:12px;max-width:none}
-}
+.motto a{color:var(--gold);white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.repos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;max-width:490px;margin-top:23px}
+.repos .btn{justify-content:flex-start;text-align:left;padding:13px 15px;font-size:15px;line-height:1.35}
+.repos .textlink{background:#102827f2;border-color:#e4c58d9e}
+.repos .textlink:hover{background:#193a38;border-color:var(--gold)}
+.repos .btn small{display:block;margin-top:3px;font-size:12px;font-weight:450}
+.repo-guide{display:flex;align-items:center;flex-wrap:wrap;gap:0 22px;margin-top:9px}
+.repo-guide a{padding-block:10px}
 .art-credit{position:absolute;bottom:16px;right:2.4%;font-size:10px;letter-spacing:.08em;color:#d4ddcfb0}
 .section{padding:78px 0;border-bottom:1px solid var(--line)}
 .tree{padding-top:59px;background:radial-gradient(ellipse at 50% 48%,#15343477,transparent 61%),#091718}
@@ -193,7 +194,6 @@ h1{font-size:6.3vw}
 .branch h3 i{font-size:16px}
 .nodes{padding-inline:12px}
 .nodes button{font-size:13px;gap:9px}
-.buttons .btn{padding-inline:14px;font-size:13px}
 .stages{gap:20px}
 .builds article{padding:20px}
 }
@@ -212,8 +212,6 @@ nav a{padding:9px 0}
 .nodes{padding-inline:19px}
 .intro{max-width:49vw}
 .hero .wrap{min-height:425px}
-.buttons{gap:10px}
-.buttons .btn{font-size:13px;padding-inline:12px;gap:7px}
 .intro p{font-size:15px;max-width:350px}
 .installgrid{gap:32px;grid-template-columns:1fr}
 .heading{align-items:start;flex-direction:column}
@@ -237,7 +235,6 @@ footer .wrap{flex-direction:column;align-items:start;gap:15px}
 .intro p{max-width:95%;font-size:16px}
 h1{font-size:clamp(37px,11.9vw,70px);margin:14px 0}
 .art-credit{top:12px;right:12px;bottom:auto;padding:3px 6px;background:#051211ad;border-radius:3px}
-.buttons{margin-top:22px;flex-wrap:wrap}
 .kicker{font-size:10px}
 .treefoot{align-items:start;flex-direction:column;gap:9px}
 .treebody{margin-top:22px}
@@ -271,8 +268,6 @@ h1{font-size:clamp(37px,11.9vw,70px);margin:14px 0}
 .root{min-width:0;width:min(100%,285px)}
 }
 @media(max-width:380px){
-.buttons .btn{padding-inline:9px;font-size:12px;min-height:44px}
-.buttons{gap:6px}
 .nav .github{font-size:0;gap:0}
 .nav .github i{font-size:14px}
 .branch h3{font-size:15px}

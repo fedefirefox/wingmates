@@ -86,6 +86,12 @@ def main():
     pages={(SITE/name).resolve():html for name,html in generated.items() if name.endswith('.html')}
     assert set(pages)=={p.resolve() for p in SITE.rglob('*.html')}, 'Check for stale pages'
     page=generated['index.html']
+    hero=page.split('<section class="hero"',1)[1].split('</section>',1)[0]
+    for url in ('https://github.com/fedefirefox/wingmates',
+                'https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets',
+                'catalogue/index.html','catalogue/index.json'):
+        assert f'href="{url}"' in hero, url
+    assert '{{' not in hero and 'CC BY-NC 4.0' in hero
     latest = next(r[0] for r in read(ROOT/'editorial/journal.json') if r[1] == 'public')
     cta = f'Play Build {latest[1:]} free on itch.io'
     for name, html in generated.items():
