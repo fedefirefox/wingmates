@@ -1,5 +1,5 @@
 {
-  "version": "0.4.1",
+  "version": "0.4.2",
   "repository": "https://github.com/fedefirefox/wingmates",
   "root": "guide",
   "branches": [
@@ -241,6 +241,7 @@
       "file": "plugins/wingmates/skills/release/SKILL.md",
       "resources": [
         "plugins/wingmates/skills/release/scripts/check_size.py",
+        "plugins/wingmates/skills/release/scripts/verify_stage.py",
         "plugins/wingmates/skills/release/scripts/verify_copy.py"
       ]
     }
@@ -535,6 +536,16 @@
       "usage": "python check_size.py Package --limit-gb 20 --require Launcher.exe",
       "check": "Set your own decimal budget and expected relative paths. Exit 1 means over budget and 2 means incomplete. Measure free disk space separately.",
       "file": "plugins/wingmates/skills/release/scripts/check_size.py"
+    },
+    {
+      "skill": "release",
+      "name": "verify_stage.py",
+      "host": "Python",
+      "title": "Check an approved upload folder",
+      "problem": "Catch extra files, missing launcher settings and substitutions of the same size. Check the file list against an independently recorded SHA-256 digest before reading the package.",
+      "usage": "python verify_stage.py Upload reviewed.json APPROVED_SHA256",
+      "check": "Keep verify_copy.py beside it. Supply a JSON object keyed by relative paths with bytes and lowercase sha256 per file. Test with an extra save and a changed file. Never treat staging as an independent backup.",
+      "file": "plugins/wingmates/skills/release/scripts/verify_stage.py"
     },
     {
       "skill": "release",

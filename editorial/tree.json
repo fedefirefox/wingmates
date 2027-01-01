@@ -165,9 +165,9 @@
         [
           "release",
           "Build history",
-          "What makes a build reproducible?",
-          "Record the source revision, dependencies and packaging settings alongside the test results. Keep unresolved issues, the release decision and rollback instructions together.",
-          "Verify a clean launch, gameplay, save migration and exit. Count distinct tests separately from retries."
+          "Did players get the build you tested?",
+          "Playing can leave personal saves and logs beside the game. Keep the tested version and its rollback instructions. Prepare a separate upload folder and check every file against the approved list, including the launcher.",
+          "After processing, open the page signed out. Check which download appears first and read the instructions a player sees. Compare a fresh download before launching it, then try loading a copy of a saved game."
         ]
       ]
     }

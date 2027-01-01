@@ -9,7 +9,7 @@
       "name": "wingmates",
       "source": "./plugins/wingmates",
       "description": "Shared workflows, Python tools and C++ helpers for building games with Blender and Unreal Engine.",
-      "version": "0.4.1"
+      "version": "0.4.2"
     }
   ]
 }

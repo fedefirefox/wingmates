@@ -3,7 +3,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
+import hashlib
 import io
+import json
 import os
 import runpy
 import shutil
@@ -23,6 +25,48 @@ def tool(skill, filename):
 
 
 class Tools(unittest.TestCase):
+    def test_upload_approval(self):
+        with patch.object(sys, 'path', [str(ROOT/'release/scripts'), *sys.path]):
+            stage = tool('release', 'verify_stage')
+        with TemporaryDirectory() as directory:
+            folder = Path(directory)/'Upload'
+            folder.mkdir()
+            manifest = folder.parent/'approval.json'
+            sample = {'game.bin': b'1234', '.launcher': b'run'}
+            for name, data in sample.items():
+                (folder/name).write_bytes(data)
+            entries = {k: {'bytes': len(v), 'sha256': hashlib.sha256(v).hexdigest()}
+                       for k, v in sample.items()}
+            manifest.write_bytes(json.dumps(entries).encode())
+            pin = hashlib.sha256(manifest.read_bytes()).hexdigest()
+            self.assertEqual(stage.verify(folder, manifest, pin), (2, 7))
+            with self.assertRaisesRegex(ValueError, 'approved'):
+                stage.verify(folder, manifest, '0'*64)
+            extra = folder/'play.sav'
+            extra.write_bytes(b'personal')
+            with self.assertRaisesRegex(ValueError, 'Unexpected files'):
+                stage.verify(folder, manifest, pin)
+            extra.unlink()
+            (folder/'game.bin').write_bytes(b'4321')
+            with self.assertRaisesRegex(ValueError, 'SHA-256 mismatch'):
+                stage.verify(folder, manifest, pin)
+            (folder/'game.bin').unlink()
+            with self.assertRaisesRegex(ValueError, 'Missing files'):
+                stage.verify(folder, manifest, pin)
+
+    def test_bad_upload_inventory(self):
+        with patch.object(sys, 'path', [str(ROOT/'release/scripts'), *sys.path]):
+            stage = tool('release', 'verify_stage')
+        entry = {'bytes': 1, 'sha256': 'f'*64}
+        for name in ['Game/Saved/Slot1', 'a.sav', 'Logs/player.txt', '../outside',
+                     '/root', 'dir//item', 'name:stream', 'bad./file', 'GAME.BIN']:
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                raw = json.dumps({'game.bin': entry, name: entry}).encode()
+                stage.inventory(raw, hashlib.sha256(raw).hexdigest())
+        with self.assertRaisesRegex(ValueError, 'Duplicate'):
+            raw = b'{"item": {}, "item": {}}'
+            stage.inventory(raw, hashlib.sha256(raw).hexdigest())
+
     @unittest.skipUnless(os.environ.get('WINGMATES_FFMPEG') or shutil.which('ffmpeg'), 'Optional FFmpeg executable missing')
     def test_ffmpeg_connector(self):
         ffmpeg = os.environ.get('WINGMATES_FFMPEG') or shutil.which('ffmpeg')
