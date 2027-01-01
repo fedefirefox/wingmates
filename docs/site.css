@@ -48,7 +48,14 @@ nav a:hover,footer a:hover{color:var(--gold)}
 h1{font:500 clamp(58px,5.4vw,92px)/1.03 var(--title);letter-spacing:-.034em;margin:20px 0 15px;text-shadow:0 2px 16px #06151657}
 h1 span{color:#f5d89e}
 .intro p{max-width:465px;font-size:clamp(16px,1.24vw,19px);line-height:1.58;color:#e0e5dd;text-wrap:pretty;text-shadow:1px 1px 5px #051212}
-.buttons{gap:15px;margin-top:29px}
+.intro .mission{font-size:clamp(20px,1.62vw,26px);font-weight:600;line-height:1.3;letter-spacing:-.015em;color:#fff3d9;margin-bottom:12px;text-wrap:balance}
+.intro .hero-licenses{font-size:13px;color:#c8d3ca;margin-top:13px}
+.hero-licenses a:hover,.hero-licenses a:focus-visible{color:var(--gold);text-decoration:underline}
+.buttons{gap:15px;margin-top:24px;flex-wrap:wrap}
+@media(max-width:480px){
+.intro .buttons{display:grid;grid-template-columns:1fr}
+.intro .hero-licenses{font-size:12px;max-width:none}
+}
 .art-credit{position:absolute;bottom:16px;right:2.4%;font-size:10px;letter-spacing:.08em;color:#d4ddcfb0}
 .section{padding:78px 0;border-bottom:1px solid var(--line)}
 .tree{padding-top:59px;background:radial-gradient(ellipse at 50% 48%,#15343477,transparent 61%),#091718}
