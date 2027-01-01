@@ -27,6 +27,7 @@ These are portable versions of development tools and gameplay calculations. The 
 | [strand_shape.py](plugins/wingmates/skills/faces-hair/scripts/strand_shape.py) | Python + NumPy | Find kinks in a groom |
 | [cloth_strain.py](plugins/wingmates/skills/clothing/scripts/cloth_strain.py) | Python + NumPy | Locate stretched edges and new creases |
 | [wing_motion.py](plugins/wingmates/skills/flight/scripts/wing_motion.py) | Python | Measure wingbeats and reach |
+| [camera_steps.py](plugins/wingmates/skills/flight/scripts/camera_steps.py) | Python | Rank abrupt changes in camera or body velocity and turn rate |
 | [fbx_timing.py](plugins/wingmates/skills/retarget/scripts/fbx_timing.py) | Python | Check animation timing |
 | [compare_rig.py](plugins/wingmates/skills/retarget/scripts/compare_rig.py) | Python | Trace drifting joints |
 | [chase.hpp](plugins/wingmates/skills/flight/scripts/chase.hpp) | C++17 | Keep the horizon readable |
@@ -36,6 +37,7 @@ These are portable versions of development tools and gameplay calculations. The 
 | [check_run.py](plugins/wingmates/skills/playtest/scripts/check_run.py) | Python | Catch false test passes |
 | [profile_summary.py](plugins/wingmates/skills/performance/scripts/profile_summary.py) | Python | Diagnose frame spikes |
 | [paired_frames.py](plugins/wingmates/skills/performance/scripts/paired_frames.py) | Python | Compare matching views at equal render scale |
+| [lod_steps.py](plugins/wingmates/skills/performance/scripts/lod_steps.py) | Python | Locate persistent scenery changes in a moving shot |
 | [check_size.py](plugins/wingmates/skills/release/scripts/check_size.py) | Python | Measure an extracted game |
 | [verify_copy.py](plugins/wingmates/skills/release/scripts/verify_copy.py) | Python | Verify an independent copy |
 | [verify_stage.py](plugins/wingmates/skills/release/scripts/verify_stage.py) | Python | Compare a staged upload to an approved inventory |
@@ -131,6 +133,12 @@ On Windows, use a Visual Studio developer prompt for the C++ check.
 cl /nologo /EHsc /std:c++17 /W4 /WX tools\test_motion.cpp
 test_motion.exe
 ```
+
+## Separate scenery jumps from camera jolts
+
+1. Run `python lod_steps.py approach.mp4 --fps 60` with NumPy and a separate FFmpeg executable on PATH. Supply the actual constant recording rate. Review the preceding and reported frames at the normalized coordinates. Use `frame_flash.py` for a one-frame change. Compare equivalent routes only. See the [LOD field guide](plugins/wingmates/skills/performance/references/continuous-lod.md) for controls and blind spots.
+2. Run `python camera_steps.py camera.csv` and repeat with the subject. Use one shot per file with increasing `time_s,x_cm,y_cm,z_cm,yaw_deg` samples. Review acceleration peaks in cm/s² and degrees/s² against contact or camera release. A stationary hold and steady travel should read zero within rounding error.
+3. Recheck the route without recording. Neither tool measures live frame time or proves which system caused a jump.
 
 ## Validation scope
 

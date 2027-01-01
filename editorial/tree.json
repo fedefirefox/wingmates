@@ -30,7 +30,7 @@
           "Unreal import",
           "Does collision match the visible shape?",
           "Build collision around solid surfaces and leave openings clear. A doorway needs separate shapes for the posts and lintel. A convex prop may need only one.",
-          "Inspect the saved mesh in Unreal, then walk up to it in a packaged game. Test a solid surface and an empty opening."
+          "Walk through an opening and test a solid wall. Force each level of detail, then approach and retreat in the packaged game. Check the outline, material slots and leaf colour after cooking."
         ],
         [
           "materials",
@@ -71,7 +71,7 @@
           "Character movement",
           "How do you give movement weight?",
           "Match travel speed to the recorded stride. Keep each planted foot still on the ground while the body passes over it. Blend automatic transitions without delaying deliberate input.",
-          "Trace foot contacts and hip height through a turn, stop and landing. Check the pose as well as the destination."
+          "Trace foot contacts through turns and landings. For a horse, check the diagonal trot and the four distinct hoof beats of a gallop in slow motion. Watch the rider through each change of pace."
         ],
         [
           "combat",
@@ -97,14 +97,14 @@
           "terrain-water",
           "Terrain & water",
           "How do you connect a landscape?",
-          "Shape ridges and drainage together. After erosion, follow the river across tile boundaries. A lake hidden by a ridge may still cost a second render. Try skipping hidden water and capturing just the visible area at the same detail.",
-          "Check the banks, bridge clearance and map pins. Fly low, then bank sharply. Watch the far edges for clipped reflections, flashes or water showing an earlier view."
+          "Shape ridges and drainage together. Load the next stretch ahead of the player. Keep the old skyline until its replacement and the ground below it are ready. Blend the heights and fly along a tile edge to reveal repeated switches.",
+          "Test banks, bridges and map pins. Compare a full reflection with a smaller capture. A wing crossing the camera should never change the whole lake. Check hidden water for wasted work."
         ],
         [
           "cities",
           "Settlements & crowds",
           "How do you keep a place inhabited as the player moves?",
-          "Design routes and destinations before placing buildings. Load people near the player and keep named characters consistent across visits. Log why each rejected spawn failed.",
+          "Design routes and destinations before placing buildings. Load people near the player and keep named characters consistent across visits. Log why each rejected spawn failed. Keep the distant roofs visible as the nearest districts fill in over several frames.",
           "Find the narrowest clearance along the rider’s route. Test the gate, busy street and return visit at different elevations, logging visible people and frame time together."
         ],
         [
@@ -119,7 +119,7 @@
           "Lighting & exposure",
           "How do you keep a subject readable in changing light?",
           "Lock the lens and exposure for comparisons. Change one light, reflection capture or shadow setting at a time. Restore gameplay exposure to see how the image adapts.",
-          "Walk from sunlight to shade to an interior and back. Check what disappears into shadow or clips to white."
+          "Turn around inside a hall. If the back of the throne disappears, check the geometry and try a little reflected light. Keep the stone neutral, faces readable and the doorway bright without losing detail."
         ],
         [
           "effects",
@@ -139,14 +139,14 @@
           "Flight & camera",
           "How do you make a dive feel fast and stay readable?",
           "Control the flight path, body angle and camera separately. A glider, a flying creature and an aircraft can follow the same path with different silhouettes and responses. Blend the recovery without a sudden change in speed.",
-          "Change segment lengths in a copy of the joint trace. Sample the tips relative to the chest in Blender. Time complete strokes and measure clearance at the widest point of the visible wings."
+          "Trace the body and the camera separately. If the camera jolts just after touchdown, check the instant its landing lock releases. Ease back into the chase view while the feet take the weight. Measure wing clearance through the next bank."
         ],
         [
           "controls",
           "Input & controls",
           "How do you keep similar actions distinct?",
           "Map each action to its context. Decide what a press, hold, release or interruption should do. Keep the on-screen prompt synchronized with the active device.",
-          "Switch between keyboard and gamepad during a menu, then repeat the action. Check for unintended input on release."
+          "Switch devices in a menu and check the release action. Change one graphics option, restart and compare the same view. Verify both the saved setting and the effect on screen."
         ],
         [
           "playtest",
@@ -158,9 +158,9 @@
         [
           "performance",
           "Performance",
-          "Where is the frame time going?",
-          "A faster run can finish its first thousand frames before it reaches the busy street. Pair the same camera views at the same internal resolution, even if the screen size never changes. Check time on the CPU and GPU, memory use and storage separately.",
-          "Compare the full trip and the shared views. Look at slow frames when a face enters or leaves the shot. Repeat with recording off."
+          "Why does the skyline jump even at a steady frame rate?",
+          "A roof that flashes as you approach may be switching between levels of detail (LOD). Check the colour and shape of the distant roof first. Blend only the surfaces that still jump. A fade on one shared material can make every wall or tree more expensive.",
+          "Fly the same route in both directions at the same internal resolution. Inspect the exact frame where each roof changes. Repeat without recording and compare the slowest frames, GPU cost and memory use."
         ],
         [
           "release",

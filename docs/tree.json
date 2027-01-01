@@ -1,5 +1,5 @@
 {
-  "version": "0.4.2",
+  "version": "0.5.0",
   "repository": "https://github.com/fedefirefox/wingmates",
   "root": "guide",
   "branches": [
@@ -202,6 +202,7 @@
       "resources": [
         "plugins/wingmates/skills/flight/references/motion.md",
         "plugins/wingmates/skills/flight/scripts/chase.hpp",
+        "plugins/wingmates/skills/flight/scripts/camera_steps.py",
         "plugins/wingmates/skills/flight/scripts/resize_chain.py",
         "plugins/wingmates/skills/flight/scripts/blender_trace.py",
         "plugins/wingmates/skills/flight/scripts/wing_motion.py"
@@ -230,6 +231,8 @@
       "description": "Measure Unreal frame pacing, memory and disk headroom under real gameplay before adjusting quality or LODs.",
       "file": "plugins/wingmates/skills/performance/SKILL.md",
       "resources": [
+        "plugins/wingmates/skills/performance/references/continuous-lod.md",
+        "plugins/wingmates/skills/performance/scripts/lod_steps.py",
         "plugins/wingmates/skills/performance/scripts/profile_summary.py",
         "plugins/wingmates/skills/performance/scripts/paired_frames.py"
       ]
@@ -438,6 +441,16 @@
       "file": "plugins/wingmates/skills/flight/scripts/wing_motion.py"
     },
     {
+      "skill": "flight",
+      "name": "camera_steps.py",
+      "host": "Python",
+      "title": "Find a camera jolt at touchdown",
+      "problem": "Rank sudden changes of velocity and turn rate. Compare separate camera and body traces to see which moves first when a landing lock releases.",
+      "usage": "python camera_steps.py camera.csv",
+      "check": "Use time_s,x_cm,y_cm,z_cm,yaw_deg for a continuous shot. Try steady motion across the angle wrap, then a sudden stop. Check the peak time against the footage.",
+      "file": "plugins/wingmates/skills/flight/scripts/camera_steps.py"
+    },
+    {
       "skill": "retarget",
       "name": "fbx_timing.py",
       "host": "Python",
@@ -526,6 +539,16 @@
       "usage": "python paired_frames.py before.csv after.csv",
       "check": "Prepare unique view, scale_pct and frame_ms columns. Match the camera and gameplay first. Inspect coverage, FPS and slow frames alongside the full trip.",
       "file": "plugins/wingmates/skills/performance/scripts/paired_frames.py"
+    },
+    {
+      "skill": "performance",
+      "name": "lod_steps.py",
+      "host": "Python",
+      "title": "Find a sudden change in scenery",
+      "problem": "Locate the frame and area where a colour or shape changes and stays changed. Check tree crowns, rooftops and distant ridges in a single continuous shot.",
+      "usage": "python lod_steps.py approach.mp4 --fps 60",
+      "check": "Use NumPy and FFmpeg. Supply the real constant frame rate. Review each hit against the previous frame and the next four. Coordinates run from 0 to 1 from the top left. A hit can also be an object moving into view.",
+      "file": "plugins/wingmates/skills/performance/scripts/lod_steps.py"
     },
     {
       "skill": "release",

@@ -13,6 +13,6 @@ For a flying creature use the [wing and body tests](references/motion.md). Separ
 4. When resizing, inspect local translations and rotations across every clip. Membrane bones can translate. Measure outer skinned vertices through bank, spread and fold. Derive collision sweep, margins, trails and camera clearance together.
 5. Compare a wide lane, narrow gap, canopy and stone wall against baseline at matched speed. Log unintended breakage, forced recovery and the worst continuous-frame jump.
 
-For a banked chase camera, sample [chase.hpp](scripts/chase.hpp) each frame. Tune for the vehicle or creature, reset on cuts and test with tilt disabled.
+Sample [chase.hpp](scripts/chase.hpp) each frame. Reset on cuts. Compare [camera and body traces](scripts/camera_steps.py) through landing and recovery. Ramp chase lag when releasing a camera lock.
 
 Preview proportions with [resize_chain.py](scripts/resize_chain.py). Export a continuous take with [blender_trace.py](scripts/blender_trace.py). Time complete strokes with [wing_motion.py](scripts/wing_motion.py) and check the rendered outline.

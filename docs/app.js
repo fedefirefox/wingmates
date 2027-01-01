@@ -52,6 +52,7 @@ const isMatch=(tool,filter)=>filter==='All tools'||(filter==='Python'?tool.name.
 const toolID=tool=>tool.name.split('.')[0];
 const previews={guide:[['Start a game','references/start.md'],['Team protocol','references/team.md'],['3D asset walkthrough','references/asset-workflow.md']],
   'asset-intake':[['Art direction','references/art-direction.md']],
+  performance:[['Continuous LOD field guide','references/continuous-lod.md']],
   flight:[['Flight tests','references/motion.md']], 'faces-hair':[['Portrait diagnosis','references/portrait.md']]};
 if(home)for(const filter of filters){
   const count=data.tools.filter(t=>isMatch(t,filter)).length;

@@ -20,6 +20,13 @@
     "check": "Listen during play. Watch for late lips, interrupted lines and a beard left behind by the jaw.",
     "image": "voice.webp"
   },
+  "performance": {
+    "title": "A city seen from the air",
+    "q": "Should every wall fade as you fly into town?",
+    "detail": "In a Build 24 trial at Urû’baen, blending detail levels on the shared wall material cost about 10 ms per frame. Matching distant roofs to the brightness of the buildings below gave a similarly steady approach. The castle rock kept its own fade. The forest experiment gives the giant trees separate bark and leaves so common trees avoid the extra work.",
+    "check": "At 1440p on Balanced, frames averaged 21.0 ms at Dras-Leona, 21.4 ms at Urû’baen and 14.7 ms in the forest. A later valley trial averaged 19.05 ms but one frame took 53.8 ms. Replay each route in the packaged game and inspect the longest frames.",
+    "image": "city.webp"
+  },
   "flight": {
     "title": "Dragon flight",
     "q": "Why did the dragon disappear behind its own tail?",

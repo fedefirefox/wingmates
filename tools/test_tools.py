@@ -25,6 +25,44 @@ def tool(skill, filename):
 
 
 class Tools(unittest.TestCase):
+    def test_lod_change_localizes_a_persistent_colour_step(self):
+        scan = tool('performance', 'lod_steps').scan
+        clip = np.full((26, 90, 160, 3), 50, dtype=np.uint8)
+        clip[12:, 10:13, 100:102] = [120, 15, 45]
+        result = scan(iter(clip), 24)
+        self.assertEqual((result['flagged'],result['tested']), (1,9))
+        event, = result['peaks']
+        self.assertEqual((event['frame'],event['seconds'],event['cells']), (12,.5,6))
+        self.assertAlmostEqual(event['x'],100.5/160)
+        self.assertAlmostEqual(event['y'],10.5/90)
+        self.assertGreater(result['score_per_second'],0)
+
+    def test_lod_excludes_flash_fade_and_global_light(self):
+        scan = tool('performance', 'lod_steps').scan
+        clip = np.full((24, 90, 160, 3), 40, dtype=np.uint8)
+        clip[11:, :, :] += 55
+        clip[12, 10:20, 10:20] += 125
+        clip[:, 20:30, 30:60] += (np.arange(24,dtype=np.uint8)*5)[:,None,None,None]
+        self.assertEqual(scan(clip, 60)['flagged'],0)
+        for frames, rate in [(clip[:17],60),(clip,0),(clip,float('nan')),(clip[:,:,:80],30)]:
+            with self.assertRaises(ValueError):
+                scan(frames,rate)
+
+    def test_camera_step_and_wrapped_turn(self):
+        measure = tool('flight','camera_steps').measure
+        rows = [dict(time_s=t, x_cm=t*100, y_cm=0, z_cm=0, yaw_deg=yaw)
+                for t,yaw in [(0,178),(.1,179),(.3,-179),(.4,-178),(.5,-177)]]
+        smooth = measure(rows)
+        for k in ('acceleration_cm_s2','yaw_acceleration_deg_s2'):
+            self.assertLess(smooth[k][0]['value'], 1e-8)
+        rows[-1].update(x_cm=40,yaw_deg=-166)
+        jump = measure(rows,1)
+        self.assertAlmostEqual(jump['acceleration_cm_s2'][0]['value'],1000)
+        self.assertEqual(jump['yaw_acceleration_deg_s2'][0]['seconds'],.4)
+        for bad in [rows[:2], rows+[rows[-1]], [{}], [dict(rows[0],x_cm='nan')]]:
+            with self.assertRaises(ValueError):
+                measure(bad)
+
     def test_upload_approval(self):
         with patch.object(sys, 'path', [str(ROOT/'release/scripts'), *sys.path]):
             stage = tool('release', 'verify_stage')
@@ -80,6 +118,15 @@ class Tools(unittest.TestCase):
                             '-c:v','ffv1',str(clip)],input=take.tobytes(),check=True,timeout=30)
             frames = toolset.decode(clip,ffmpeg)
             self.assertEqual(list(toolset.flashes(frames,35)),[(2,8,16,100.0)])
+            lod = tool('performance','lod_steps')
+            approach = np.full((24,180,320,3),40,dtype=np.uint8)
+            approach[11:,60:80,80:100] = (130,70,100)
+            movie = Path(directory)/'level switch.mkv'
+            subprocess.run([ffmpeg,'-nostdin','-v','error','-n','-f','rawvideo','-s','320x180',
+                            '-pix_fmt','rgb24','-r','24','-i','pipe:0','-an','-threads','1',
+                            '-c:v','ffv1',str(movie)],input=approach.tobytes(),check=True,timeout=30)
+            hit, = lod.scan(lod.decode(movie,ffmpeg),24)['peaks']
+            self.assertEqual(hit['frame'],11)
 
     def test_capsule_fit(self):
         fit = tool('blender-export', 'capsule_fit').fit

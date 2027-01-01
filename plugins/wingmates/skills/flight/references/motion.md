@@ -13,6 +13,16 @@ Choose a permitted motion reference and count complete cycles over a timed inter
 
 Start with a clear power stroke and a folded recovery. Delay tip flex behind the wrist. Blend into the glide at the same pose and velocity. Test the launch and braking transitions independently. A wider span changes the swept volume, close-camera framing and obstacle margins. Remeasure those after every scale change.
 
+## Landing and recovery
+
+Record separate camera and root transforms, ground clearance, support, velocity, bank, state age, camera lag and obstruction hits on the same clock. Compare a clear glide, banked approach, abort, slope, narrow gorge and a low pass that should stay airborne. Include the second after touchdown.
+
+- A jolt after an otherwise smooth landing can start when the landing camera unlocks. Plot desired and actual position. Ramp the lag parameter over elapsed time, keep the filter state and retest. Reset only on a deliberate cut or teleport.
+- If the body moves first, inspect every writer of vertical speed. Limit braking, distinguish ground from roofs and cliffs, and check support under both feet again at contact. Preserve forward speed into a short run-out, with knee compression and a settled pose. Reject sliding feet or a sudden stop. Cancel into controlled flight if support disappears.
+- In a narrow passage, log repeated contact normals, wing clearance and camera sweeps. Retest the same gap with a clear background to distinguish a camera avoidance move from a physical bounce. Verify ordinary movement does not destroy obstacles.
+
+Run `python camera_steps.py camera.csv` and repeat for the body. Each CSV uses `time_s,x_cm,y_cm,z_cm,yaw_deg`. Record actual sample times at sufficient precision, unwrap large rotations before resampling and split cuts. Adjacent yaw changes must be under 180 degrees. Rounding positions to whole centimetres can invent a velocity step of 60 cm/s at 60 Hz. Inspect the largest accelerations on film and at two frame rates. A purposeful pull-out can rank above a fault.
+
 ## Read a flight trace
 
 Export one uninterrupted, powered take to CSV with header `seconds,lx,ly,lz,rx,ry,rz`. Track corresponding left and right landmarks. Subtract the moving chest position and undo the body's world rotation so a bank cannot masquerade as a stroke. Use Z up and one length unit. Split at cuts, teleports and glides. At 60 Hz try `python wing_motion.py take.csv --low -0.4 --high 0.8 --max-gap 0.03` with distances in metres. Choose two heights the mean of the tips crosses on every complete stroke.

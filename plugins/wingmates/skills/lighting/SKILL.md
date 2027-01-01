@@ -10,3 +10,4 @@ description: "Trace changes in exposure, skin light, reflections, vegetation, em
 3. For a hard dark band over a city, disable the secondary reflection camera for one capture. Check its shadow and capture settings before editing terrain. Inspect leaf opacity mips at distance against sky.
 4. Check a fire card from the side for a flat base. Fade intersections against scene depth. Drive synchronized emission, motion and sound from compatible clocks.
 5. Restore gameplay exposure. Travel from sun to shade to interior and back. Compare settling time, lost silhouettes and GPU cost. Save the same view before and after.
+6. Turn around at the rear entrance. If architecture goes black, inspect unlit geometry and reversed faces first. Compare a local bounce light against a global exposure change. Check neutral stone, skin, contact shadows and folded surfaces from both sides. Keep the brightest doorway readable.

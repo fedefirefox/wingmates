@@ -171,6 +171,15 @@
     "Use a continuous flight segment with the same landmarks on both sides. Check crossings against the film and measure the visible outline separately."
   ],
   [
+    "flight",
+    "camera_steps.py",
+    "Python",
+    "Find a camera jolt at touchdown",
+    "Rank sudden changes of velocity and turn rate. Compare separate camera and body traces to see which moves first when a landing lock releases.",
+    "python camera_steps.py camera.csv",
+    "Use time_s,x_cm,y_cm,z_cm,yaw_deg for a continuous shot. Try steady motion across the angle wrap, then a sudden stop. Check the peak time against the footage."
+  ],
+  [
     "retarget",
     "fbx_timing.py",
     "Python",
@@ -250,6 +259,15 @@
     "A faster run can miss the expensive part of a route or lower the resolution. Compare each shared view at the same render scale and count what was excluded.",
     "python paired_frames.py before.csv after.csv",
     "Prepare unique view, scale_pct and frame_ms columns. Match the camera and gameplay first. Inspect coverage, FPS and slow frames alongside the full trip."
+  ],
+  [
+    "performance",
+    "lod_steps.py",
+    "Python",
+    "Find a sudden change in scenery",
+    "Locate the frame and area where a colour or shape changes and stays changed. Check tree crowns, rooftops and distant ridges in a single continuous shot.",
+    "python lod_steps.py approach.mp4 --fps 60",
+    "Use NumPy and FFmpeg. Supply the real constant frame rate. Review each hit against the previous frame and the next four. Coordinates run from 0 to 1 from the top left. A hit can also be an object moving into view."
   ],
   [
     "release",

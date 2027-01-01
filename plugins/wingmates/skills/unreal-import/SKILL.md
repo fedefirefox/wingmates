@@ -10,3 +10,4 @@ description: "Debug FBX or glTF handoff in Unreal, including dropped collision, 
 3. Check color as sRGB and masks as linear. For glTF ORM verify actual channel packing first. Roughness normally uses G and metal B. Convert a GL normal to the target convention once, accounting for importer flips.
 4. Trace the center and a known miss using the gameplay channel. Test a passage from both sides. Walk the camera through every LOD boundary in the package. Zero thresholds or uncompiled materials need investigation.
 5. Use [check_mesh.py](scripts/check_mesh.py) to compare a static mesh against the Blender report. Set expected convex hull count explicitly. Axis swaps can pass a bounds check, so verify orientation in play.
+6. Force each level on a duplicate. Check slot order, mask coverage and silhouette. Fly both ways with automatic selection. If a recook changes colour, isolate the cooked override before editing textures. See the performance skill for transition tests.

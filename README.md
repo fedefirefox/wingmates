@@ -2,7 +2,9 @@
 
 [Explore the interactive field guide](https://fedefirefox.github.io/wingmates/) · [Skill tree for agents](docs/tree.json) · [Start a team](plugins/wingmates/skills/guide/SKILL.md)
 
-Build a game with two AI agents using the same 21 skills, 28 Python utilities and three C++17 headers. Start with a player action, divide the work, then test the result in a packaged game. The skill tree works across art styles and game worlds.
+Build a game with two AI agents using the same 21 skills, 30 Python utilities and three C++17 headers. Start with a player action, divide the work, then test the result in a packaged game. The skill tree works across art styles and game worlds.
+
+For a skyline that changes abruptly, start with the [continuous LOD guide](plugins/wingmates/skills/performance/references/continuous-lod.md). Check [where the image changes](plugins/wingmates/skills/performance/scripts/lod_steps.py) and [when the camera jolts](plugins/wingmates/skills/flight/scripts/camera_steps.py) separately.
 
 **[Make and test a 3D asset](plugins/wingmates/skills/guide/references/asset-workflow.md)** · [See the sketches and motion studies](https://fedefirefox.github.io/wingmates/journal/flight/) · [Try the tools in the journal](https://fedefirefox.github.io/wingmates/journal/workshop/)
 

@@ -1,5 +1,13 @@
 [
   [
+    "A24",
+    "development",
+    "Flight",
+    "Keeping the horizon steady",
+    "During fast approaches, the terrain starts taking shape ahead of Saphira. Towns fill in a district at a time. The team also tested gentler landings, clearer reflections and a four-beat gallop.",
+    "In one city, fading every wall cost about 10 ms per frame. Matching distant roof colours kept the approach nearly as steady. Three Balanced routes stayed under 50 ms per frame, but a later valley run hit 53.8 ms. A market shadow and the final packaged routes still need review."
+  ],
+  [
     "A23",
     "public",
     "Realism",
