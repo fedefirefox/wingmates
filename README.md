@@ -4,7 +4,9 @@
 
 [Browse the full 3D catalogue](https://fedefirefox.github.io/wingmates/catalogue/) · [GitHub asset index](CATALOGUE.md) · [Download from Hugging Face](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets) · [Play and support Wings of Alagaësia](https://fedefirefox96.itch.io/wings-of-alagaesia)
 
-The collection includes scenery, texture maps and an animated dragon with three levels of detail. WingMates artwork in the collection and the files under [generators/](generators) use [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Credit WingMates and indicate changes. Commercial use requires separate permission. [Scope and credits](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/blob/main/LICENSE.md).
+Fly the [Blue](https://fedefirefox.github.io/wingmates/catalogue/?asset=blue-dragon), [Black](https://fedefirefox.github.io/wingmates/catalogue/?asset=black-dragon) and [Golden](https://fedefirefox.github.io/wingmates/catalogue/?asset=golden-dragon) dragons. Each has three LODs, 14 clips and embedded texture maps. [Explore the shaders, breathing and blinking controls](generators/README.md).
+
+The collection also includes scenery, tileable surfaces and the Ember study. WingMates artwork in the collection and the files under [generators/](generators) use [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Credit WingMates and indicate changes. Commercial use requires separate permission. [Scope and credits](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/blob/main/LICENSE.md).
 
 [Explore the interactive field guide](https://fedefirefox.github.io/wingmates/) · [Skill tree for agents](docs/tree.json) · [Start a team](plugins/wingmates/skills/guide/SKILL.md)
 

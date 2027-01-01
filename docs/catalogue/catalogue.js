@@ -17,7 +17,7 @@ const textureRows=Object.entries(maps).map(([name,files])=>({
 }));
 const rows=[...models,...textureRows];
 const byId=new Map(rows.map(r=>[r.id,r]));
-const kinds=r=>[r.surface,r.rigged?'Rig & clips':'',r.lods.length?'LODs':'',r.shader?'Shader':''].filter(Boolean);
+const kinds=r=>[r.surface,r.rigged?'Rig & clips':'',r.lods.length?'LODs':'',r.shader?'Shader':'',r.rest?'Resting motion':''].filter(Boolean);
 for(const key of ['collection','category']){
   for(const value of [...new Set(rows.map(r=>r[key]))].sort())$(key).add(new Option(value,value));
 }
@@ -40,7 +40,7 @@ function apply(){
   filtered=rows.filter(r=>{
     if(['collection','category'].some(k=>$(k).value&&r[k]!==$(k).value))return false;
     if($('type').value&&!kinds(r).includes($('type').value))return false;
-    const hay=[r.id,r.title,r.collection,r.category,...r.materials,...r.clips,...kinds(r),r.rigged?'dragon wingbeat flight animation skin hlsl wings':r.files?'texture '+r.files.map(f=>f.file).join(' '):'static model glb'].join(' ').toLowerCase();
+    const hay=[r.id,r.title,r.collection,r.category,...r.materials,...r.clips,...kinds(r),r.rest?'breath breathing blink blinking coiled resting morph eyelids':'',r.rigged&&r.id!=='ember'?'texture normal 4K maps':'',r.rigged?'dragon wingbeat flight animation skin hlsl wings':r.files?'texture '+r.files.map(f=>f.file).join(' '):'static model glb'].join(' ').toLowerCase();
     return q.every(w=>hay.includes(w));
   });
   if($('sort').selectedIndex)filtered.sort([null,(a,b)=>a.title.localeCompare(b.title),(a,b)=>(a.triangles||Infinity)-(b.triangles||Infinity),(a,b)=>a.bytes-b.bytes][$('sort').selectedIndex]);
@@ -60,9 +60,23 @@ function show(r,write){
     for(const [i,lod] of r.lods.entries())actions.append(link('LOD'+(i+1)+' · '+int(lod.triangles)+' triangles',dl(lod.file_name)));
     inside.append(node('p',r.metres.join(' × ')+' m · X, Y, Z · Y up'+(r.rigged?' · Rest mesh':'')+' · '+r.surface));
     if(r.rigged){
+      if(r.rest){
+        const rest=r.rest,description=node('details'),view=image({title:r.title+' at rest',preview:rest.preview});
+        description.append(node('summary','Resting pose \u00b7 breathing and blinking'),view,
+          node('p',rest.metres.join(' \u00d7 ')+' m. The coiled model uses '+(r.id==='black-dragon'?'5':'3')+' times the flight scale. Play Rest or Blink. For independent timing use the CSV or Python generator.'),
+          node('p','Breath every '+rest.breath+' s \u00b7 Blink every '+rest.blink+' s'),
+          link('Preview resting GLB',hub+'/blob/main/'+rest.file_name),' \u00b7 ',link('Motion CSV',dl(rest.motion)),' \u00b7 ',link('Python controls',git+'generators/dragon_rest.py'));
+        description.open=true;
+        actions.append(link('Resting GLB \u00b7 '+size(rest.bytes),dl(rest.file_name)));
+        inside.append(description);
+      }
+      if(r.id!=='ember'){
+        inside.append(node('p','Six embedded maps cover the hide, head and wings. LOD0 uses 4K, LOD1 uses 2K and LOD2 uses 1K.'),
+          link('Extract textures',git+'generators/dragon_maps.py'),' \u00b7 ',link('Surface and motion HLSL',git+'generators/dragon-surface.hlsl'));
+      }
       inside.append(node('p',r.bones+' joints · '+r.clips.length+' clips. '+r.clips.join(', ')+'. Each LOD includes the rig and all clips. Set switch distances in your engine.'),
        node('p','The scale shader, wing mask and additive wingbeat curves are optional. They are separate from the GLB. Base geometry and motion use CC0 sources by Daniel Gruginski and Grab3D.'),
-       link('Scale shader',dl(r.shader)),' · ',link('Wing mask', '?asset=map-wing'),' · ',link('Wingbeat CSV',dl('dragon/wingbeat.csv')),' · ',link('Motion code',git+'generators/wingbeat.py'),' · ',link('Setup and credits',hub+'/blob/main/dragon/README.md'));
+       link(r.id==='ember'?'Scale shader':'Download HLSL',dl(r.shader)),' · ',link('Wing mask', '?asset=map-wing'),' · ',link('Wingbeat CSV',dl('dragon/wingbeat.csv')),' · ',link('Motion code',git+'generators/wingbeat.py'),' · ',link('Setup and credits',hub+'/blob/main/dragon/README.md'));
     }else{
       inside.append(node('p',r.collection==='Campsite'?'Static prop with embedded 1K maps. Use the full atlas for a closer camera. Underlying Poly Haven inputs remain CC0.':'Static mesh with vertex colours and UVs. Use the material sections to replace colours with tiled surfaces. One resolution, no animation or collision.'));
       inside.append(node('p','Material slots · '+r.materials.join(', ')));
@@ -75,7 +89,7 @@ function show(r,write){
   const line=node('div',null,'actions');line.append(link('CC BY-NC 4.0',hub+'/blob/main/LICENSE.md'),copy);
   inside.append(node('p','Credit WingMates and describe your changes. Commercial use requires separate permission.'),line);
   const proof=node('details');proof.append(node('summary','Verify SHA-256'));
-  for(const file of r.files||[r,...r.lods])proof.append(node('p',file.file||file.file_name),node('code',file.sha256));
+  for(const file of r.files||[r,...r.lods,...(r.rest?[r.rest]:[])])proof.append(node('p',file.file||file.file_name),node('code',file.sha256));
   inside.append(proof);
   if(!$('detail').open)$('detail').showModal();$('detail').scrollTop=0;
 }

@@ -4,6 +4,35 @@
 
 The original files in this directory are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Credit WingMates, link the source and license, and indicate changes. Commercial use requires separate permission. The repository's MIT license excludes this directory. External libraries keep their own licenses.
 
+## Blue, Black and Golden Dragons
+
+[Download the rigs and resting poses](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/tree/main/dragon) · [Setup, credits and LOD table](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/blob/main/dragon/README.md)
+
+Use Python 3 from the repository root. Both scripts use the standard library.
+
+```sh
+python generators/dragon_maps.py blue-lod0.glb blue-textures
+python generators/dragon_rest.py black --seconds 40
+python generators/dragon_rest.py golden --seconds 40
+```
+
+[dragon_maps.py](dragon_maps.py) writes six JPEGs and credit information into a new directory. It accepts every flight LOD and both resting GLBs in this trio. Base colours use sRGB. Import normals as linear data. The full detail rig uses 4K maps, midrange and coiled variants use 2K, and distant versions use 1K.
+
+[dragon_rest.py](dragon_rest.py) prints time, Inhale, Blink and LidArc at 30 samples per second. Import black-rest.glb or golden-rest.glb and use the three weights on the corresponding morph targets. Disable the built-in Rest and Blink clips when driving these values. Use weights(seconds, dragon, phase) each frame for continuous timing. The single Rest clip has a blink in each loop. The generator gives the eyelids a separate clock.
+
+[dragon-surface.hlsl](dragon-surface.hlsl) provides the following optional material and motion functions.
+
+| Function | Inputs and result |
+| --- | --- |
+| WMDragonSurface | Feed the linear value sampled from a finished GLB colour map. Set Gap to 0 and Sky to 1 if the host has no scale crevice and visibility masks. Look returns metallic, roughness, coat and scale coverage. |
+| WMDragonPalette | For custom red hide, yellow belly and grey horn inputs. Select blue, black or gold with 0, 1 or 2. The embedded GLB colour maps already have their palette baked in. |
+| WMDragonNormal | Combine signed tangent-space normals for the base shape and the fine scales. |
+| WMDragonEye | Set inner and outer iris colours. Use the original local mesh coordinates before skinning. |
+| WMRestWeights | Drive the coiled model's three morph targets. Use periods of 12.5 and 19 seconds for Black or 9.5 and 13 seconds for Golden. |
+| WMDragonOffset | Apply breathing and lid displacement to custom geometry. Supply the bind pose, normal, full lid displacement and arc amplitude. The resting GLBs already contain these displacements. |
+
+For the rigged dragon shader, Rest is the unskinned position in centimetres, X forward, Y left and Z up. Before applying the GLB hierarchy, map the local position p to float3(p.x, -p.z, p.y). A host that bakes the transform into metres must also multiply by 100. Preserve the bind coordinates to keep scales from sliding during wing movement. The shader compiled in DirectX Shader Model 6 vertex and pixel harnesses. Test blending and normal orientation in your own engine.
+
 ## Animate a wing
 
 [wingbeat.py](wingbeat.py) uses only Python 3. Run from the repository root.

@@ -36,6 +36,11 @@ main p a,dialog a{color:var(--gold);text-decoration:underline;text-underline-off
 #inside .actions a:first-child{background:var(--gold);color:var(--ink)}
 #inside code{overflow-wrap:anywhere;font-size:12px;color:var(--muted)}
 #inside details{margin-top:16px}
+#inside summary{cursor:pointer;color:var(--gold)}
+#inside details img{margin:10px 0}
+#inside details[open]{margin-bottom:16px}
+#inside details a{font-size:14px}
+#inside details:not(:last-child){padding:14px;border-radius:8px;background:var(--soft)}
 @media(max-width:980px){#filters{grid-template-columns:1fr 1fr}#filters label:first-child{grid-column:1/-1}}
 @media(max-width:690px){.banner{grid-template-columns:1fr;padding:22px 0;gap:12px}.feature img{height:190px}.feature span{font-size:10px}.banner p{font-size:16px}nav{gap:10px;font-size:12px}nav .wordmark{font-size:16px;gap:4px}nav .wordmark img{width:26px}#filters{gap:10px}#inside{padding:16px}.card img{object-fit:contain;max-height:225px}.banner .eyebrow{font-size:10px}}
 @media(max-width:420px){nav{flex-wrap:wrap;justify-content:space-between;gap:0 14px}nav .wordmark{width:100%;padding-bottom:0}nav a{padding:4px 0}#filters input,#filters select{font-size:14px;padding:0 6px}}

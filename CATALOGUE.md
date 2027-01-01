@@ -4,9 +4,10 @@
 
 **[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)** covers WingMates contributions to the collection and the generators. Credit WingMates, link the source and license, and state your changes. Commercial use requires separate permission. [Read the scope and exclusions](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/blob/main/LICENSE.md).
 
-Choose a title to see its preview, dimensions, materials, download links and SHA-256 digest. Use the collection headings to browse all 437 models and 12 texture sets here on GitHub.
+Choose a title to see its preview, dimensions, materials, download links and SHA-256 digest. Use the collection headings to browse all 440 models and 12 texture sets here on GitHub.
 
-- **Dragon**. [Ember](https://fedefirefox.github.io/wingmates/catalogue/?asset=ember) includes 109 joints, 14 clips and three alternative mesh resolutions. Choose one LOD per viewing distance. Its [scale shader](generators/ember-grain.hlsl), [wing mask](https://fedefirefox.github.io/wingmates/catalogue/?asset=map-wing) and [procedural wingbeat](generators/wingbeat.py) are separate resources. The base mesh and clips use CC0 sources by Daniel Gruginski and Grab3D. [Setup and credits](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/blob/main/dragon/README.md).
+- **Flight and resting dragons**. [Blue Dragon](https://fedefirefox.github.io/wingmates/catalogue/?asset=blue-dragon) carries a saddle. [Black Dragon](https://fedefirefox.github.io/wingmates/catalogue/?asset=black-dragon) and [Golden Dragon](https://fedefirefox.github.io/wingmates/catalogue/?asset=golden-dragon) have different ringed spines and separate coiled poses with breathing and blinking. All three flight rigs feature 14 clips across three LODs, with embedded maps up to 4K. [Extract maps](generators/dragon_maps.py), [adjust the shader](generators/dragon-surface.hlsl) or [generate motion](generators/dragon_rest.py). [Download and import guide](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/blob/main/dragon/README.md).
+- **Ember study**. [Ember](https://fedefirefox.github.io/wingmates/catalogue/?asset=ember) includes 109 joints, 14 clips and three alternative mesh resolutions. Choose one LOD per viewing distance. Its [scale shader](generators/ember-grain.hlsl), [wing mask](https://fedefirefox.github.io/wingmates/catalogue/?asset=map-wing) and [procedural wingbeat](generators/wingbeat.py) are separate resources. The base mesh and clips use CC0 sources by Daniel Gruginski and Grab3D. [Setup and credits](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/blob/main/dragon/README.md).
 - **Scenery**. Import GLBs in metres with Y up. The 429 architectural and maritime meshes have UVs and vertex colours. Assign tiled surfaces to the material slots for closer shots. Port includes individual paving, road and stair sections.
 - **Campsite**. Seven props include 1K texture maps. For close shots, match each material name to its full atlas. The atlases incorporate [Poly Haven CC0 inputs](https://polyhaven.com/license).
 - **Textures**. [Read the channel guide](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/blob/main/textures/README.md) before importing. Use linear sampling for normal, mask and packed data. [Generate new maps](generators/README.md).
@@ -34,10 +35,13 @@ The original CC0 inputs remain CC0. This collection excludes the game executable
 </details>
 
 <details>
-<summary>Dragons (1)</summary>
+<summary>Dragons (4)</summary>
 
 | Model | Category | Triangles |
 | --- | --- | ---: |
+| [Blue Dragon](https://fedefirefox.github.io/wingmates/catalogue/?asset=blue-dragon) | Creatures | 308,655 |
+| [Black Dragon](https://fedefirefox.github.io/wingmates/catalogue/?asset=black-dragon) | Creatures | 262,351 |
+| [Golden Dragon](https://fedefirefox.github.io/wingmates/catalogue/?asset=golden-dragon) | Creatures | 262,351 |
 | [Ember dragon](https://fedefirefox.github.io/wingmates/catalogue/?asset=ember) | Creatures | 270,039 |
 
 </details>

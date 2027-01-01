@@ -116,7 +116,7 @@ def main():
             assert name=='docs/assets/'+path.name and path.stem in shots
             assert raw[8:12]==b'WEBP' and all(tag not in raw for tag in (b'EXIF',b'XMP '))
             continue
-        assert name=='generators/ember-grain.hlsl' or path.suffix.lower() in ('','.json','.css','.md','.py','.js','.html','.svg','.txt','.hpp','.cpp'),name
+        assert name in ('generators/ember-grain.hlsl','generators/dragon-surface.hlsl') or path.suffix.lower() in ('','.json','.css','.md','.py','.js','.html','.svg','.txt','.hpp','.cpp'),name
         text=raw.decode('utf8')
         assert not re.search(r'(?i)(?:\b[a-z]:[\\/](?!/)|file:/{2}|(?:gh[pousr]_|github_pat_)[a-zA-Z0-9_]{20,}|BEGIN [A-Z ]*PRIVATE KEY|[\w.-]+@[\w.-]+\.[a-z]{2,})',text),name
         if path.suffix=='.json': json.loads(text)
@@ -128,6 +128,18 @@ def main():
     assert all(re.fullmatch('[a-z0-9-]+',key) for key in ids)
     assert all(item['license']=='CC-BY-NC-4.0' and item['preview']=='previews/'+item['id']+'.jpg' for item in models)
     assets=[f for item in models for f in [item,*item['lods']]]+[f for group in maps.values() for f in group]
+    trio=[item for item in models if item['id'] in ('blue-dragon','black-dragon','golden-dragon')]
+    assert len(trio)==3 and sum('rest' in item for item in trio)==2
+    for item in trio:
+        assert len(item['lods'])==2 and len(item['clips'])==14 and item['bones']==109
+        assert item['shader']=='dragon/dragon-surface.hlsl'
+        key=item['id'].removesuffix('-dragon')
+        if key!='blue':
+            rest=item['rest']
+            assert rest['file_name']==f'dragon/{key}-rest.glb' and rest['preview']==f'previews/{key}-rest.jpg'
+            assert rest['motion']==f'dragon/{key}-motion.csv'
+            assets.append(rest)
+    assert {'generators/dragon-surface.hlsl','generators/dragon_maps.py','generators/dragon_rest.py'} <= published
     for item in assets:
         filename=item.get('file_name') or item['file']
         assert re.fullmatch(r'(models|dragon|textures)/[\w-]+\.(glb|png|jpg)',filename),filename

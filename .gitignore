@@ -140,6 +140,9 @@
 !/generators/wing_mask.py
 !/generators/wingbeat.py
 !/generators/ember-grain.hlsl
+!/generators/dragon-surface.hlsl
+!/generators/dragon_maps.py
+!/generators/dragon_rest.py
 !/editorial/catalogue.html
 !/docs/catalogue/
 !/docs/catalogue/index.html
