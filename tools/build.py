@@ -1,5 +1,6 @@
 """Create the static, offline-capable catalog. Never read game or local tracker files."""
 import argparse
+import hashlib
 import json
 import re
 from html import escape
@@ -164,6 +165,13 @@ def chapters(catalog, visible):
     count = f'{len(models)} models and {len(maps)} texture sets'
     outputs['catalogue/index.html'] = (source/'catalogue.html').read_text(encoding='utf8').replace('{{COUNT}}',count)
     outputs['catalogue/library.js'] = 'window.library = '+json.dumps(library,separators=(',',':'),ensure_ascii=False)+';\n'
+    # Refresh cached resources whenever the library or its renderer changes.
+    for filename in ('library.js','catalogue.js','catalogue.css'):
+        key = 'catalogue/'+filename
+        body = outputs[key] if key in outputs else (SITE/key).read_text(encoding='utf8')
+        version = hashlib.sha256(body.encode('utf8')).hexdigest()[:12]
+        outputs['catalogue/index.html'] = outputs['catalogue/index.html'].replace(
+            '"'+filename+'"', '"'+filename+'?v='+version+'"')
     # A short URL with game-specific link previews. Keep the original #journal link working.
     start = home.index('<section class="section journal"')
     article = home[start:home.index('<section class="section install"',start)]

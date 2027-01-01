@@ -56,6 +56,7 @@ def main():
         for url in re.findall(r'\s(?:src|href|poster|data-clip)="([^"]+)"',html):
             if url.startswith('https://'): continue
             name, marker, fragment=url.partition('#')
+            name=re.sub(r'\?v=[0-9a-f]{12}$','',name)
             dest=(path.parent/name).resolve() if name else path
             assert dest.is_relative_to(SITE) and dest.is_file(),(path,url)
             if marker:
