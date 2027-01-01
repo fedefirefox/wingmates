@@ -4,6 +4,51 @@ from urllib.request import urlopen
 from pathlib import Path
 from build import outputs, ROOT, SITE, PLUGIN, read
 
+def verify_assets(live):
+    import csv
+    import asset_index as api
+    index = read(SITE/'catalogue/index.json')
+    with (SITE/'catalogue/assets.csv').open(encoding='utf8', newline='') as f:
+        rows = list(csv.DictReader(f))
+    files = {r['download_url']:r for r in rows}
+    assert len(files) == len(rows) == sum(index['files_by_kind'].values())
+    seen = set()
+    pages = set()
+    for group in index['collections']:
+        count = 0
+        for page in group['pages']:
+            assert page['url'].startswith(api.CAT+'data/')
+            path = SITE/page['url'].removeprefix(api.SITE)
+            pages.add(path)
+            data = read(path)
+            assert data['collection'] == group['name'] and 0 < len(data['records']) <= api.PAGE_SIZE
+            count += len(data['records'])
+            for record in data['records']:
+                assert set(record.get('companion_urls', [])) <= files.keys()
+                for entry in record['files']:
+                    url = entry['download_url']
+                    assert url.startswith(api.FILES) and url not in seen, url
+                    seen.add(url)
+                    row = files[url]
+                    assert row['kind'] == entry['kind'] and row['collection'] == group['name']
+                    assert row['asset_id'] == record['id'] and row['license'] == record['license'] == api.LICENSE
+                    assert int(row['bytes']) == entry['bytes'] and row['sha256'] == entry['sha256']
+        assert count == group['records']
+    assert pages == set((SITE/'catalogue/data').glob('*.json'))
+    assert seen == files.keys()
+    if live:
+        with urlopen(index['checksums'], timeout=35) as response:
+            pairs = [line.decode().strip().split('  ', 1) for line in response]
+        expected = {api.FILES+path:digest for digest,path in pairs
+                    if not path.startswith(('previews/', 'land-previews/', 'props-previews/', 'workshop-previews/'))
+                    and path not in ('catalogue.json', 'textures-index.json', 'metadata.csv')}
+        assert files.keys() == expected.keys(), list(files.keys() ^ expected.keys())[:5]
+        for url, row in files.items():
+            assert expected[url] == row['sha256'], url
+        print('Hugging Face file list and SHA-256 values match.')
+    print(len(files), 'files across', len(pages), 'agent pages checked')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--build', help='Game build tag expected in the journal')
@@ -20,6 +65,7 @@ def main():
             parser.error('Unexpected stage for '+args.build+': '+rows[0][1])
         print('Journal:',args.build,rows[0][1])
     generated=outputs()
+    verify_assets(args.live)
     for name, text in generated.items():
         assert (SITE/name).read_text(encoding="utf8")==text, "Run tools/build.py"
     tree=read(SITE/'tree.json')
@@ -116,7 +162,7 @@ def main():
             assert name=='docs/assets/'+path.name and path.stem in shots
             assert raw[8:12]==b'WEBP' and all(tag not in raw for tag in (b'EXIF',b'XMP '))
             continue
-        assert name in ('generators/ember-grain.hlsl','generators/dragon-surface.hlsl','generators/edge-wear.hlsl') or path.suffix.lower() in ('','.json','.css','.md','.py','.js','.html','.svg','.txt','.hpp','.cpp'),name
+        assert name in ('docs/catalogue/assets.csv','generators/ember-grain.hlsl','generators/dragon-surface.hlsl','generators/edge-wear.hlsl') or path.suffix.lower() in ('','.json','.css','.md','.py','.js','.html','.svg','.txt','.hpp','.cpp'),name
         text=raw.decode('utf8')
         assert not re.search(r'(?i)(?:\b[a-z]:[\\/](?!/)|file:/{2}|(?:gh[pousr]_|github_pat_)[a-zA-Z0-9_]{20,}|BEGIN [A-Z ]*PRIVATE KEY|[\w.-]+@[\w.-]+\.[a-z]{2,})',text),name
         if path.suffix=='.json': json.loads(text)
@@ -169,7 +215,7 @@ def main():
     print(len(tree['tools']),'portable tools')
     print(len(files)-1,"files,",total,"bytes,",len(tree["skills"]),"skills,",len(read(ROOT/'editorial/journal.json')),"journal entries")
     if args.live:
-        for name in ('catalogue/index.html','catalogue/catalogue.js','catalogue/library.js','catalogue/workshop.js','catalogue/landforms.js','catalogue/catalogue.css',
+        for name in ('llms.txt','catalogue/index.json','catalogue/assets.csv','catalogue/data/dragons-01.json','catalogue/index.html','catalogue/catalogue.js','catalogue/library.js','catalogue/workshop.js','catalogue/landforms.js','catalogue/catalogue.css',
                      'index.html','content.js','tree.json','app.js','site.css','journal.js','journal.css',
                      'journal/index.html','journal/flight/index.html','journal/workshop/index.html','skills/index.html','skills/flight/index.html','skills/release/index.html'):
             local=(SITE/name).read_bytes().replace(b'\r\n',b'\n')

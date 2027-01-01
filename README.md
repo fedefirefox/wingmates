@@ -4,6 +4,10 @@
 
 [Browse the full 3D catalogue](https://fedefirefox.github.io/wingmates/catalogue/) · [GitHub asset index](CATALOGUE.md) · [Download from Hugging Face](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets) · [Play and support Wings of Alagaësia](https://fedefirefox96.itch.io/wings-of-alagaesia)
 
+**For AI agents** · [All 1,996 asset files on GitHub](docs/catalogue/assets.csv) · [JSON by collection](https://fedefirefox.github.io/wingmates/catalogue/index.json) · [Search example](CATALOGUE.md#search-without-downloading-any-models)
+
+Give your agent [the WingMates reading guide](https://fedefirefox.github.io/wingmates/llms.txt). It can find the right models, compare file sizes and follow direct Hugging Face downloads without loading the gallery.
+
 Fly the [Blue](https://fedefirefox.github.io/wingmates/catalogue/?asset=blue-dragon), [Black](https://fedefirefox.github.io/wingmates/catalogue/?asset=black-dragon) and [Golden](https://fedefirefox.github.io/wingmates/catalogue/?asset=golden-dragon) dragons. Each has three LODs, 14 clips and embedded texture maps. [Explore the shaders, breathing and blinking controls](generators/README.md).
 
 Explore **1,572 models across 46 collections** and **15 texture sets**. Try the [volcanic peaks](https://fedefirefox.github.io/wingmates/catalogue/?asset=terrain-480), [village frames](https://fedefirefox.github.io/wingmates/catalogue/?asset=piece-039), [characters](https://fedefirefox.github.io/wingmates/catalogue/?asset=piece-013) and [dragon action packs](CATALOGUE.md#dragon-action-packs). The [asset guide](CATALOGUE.md#using-the-new-collections) explains how to fit the 223 edge overlays and switch between levels of detail.

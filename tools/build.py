@@ -158,17 +158,20 @@ def chapters(catalog, visible):
         token = '<!-- '+marker+' -->'
         assert home.count(token)==1
         home = home.replace(token,'\n      '.join(content))
-    outputs['index.html'] = home
+    outputs['index.html'] = home.replace('</head>',
+        '<link rel="alternate" type="application/json" title="WingMates 3D asset index" href="catalogue/index.json">\n</head>')
     models = read(source/'catalogue.json')
     maps = read(source/'textures-index.json')
     library = dict(models=models, maps=maps)
-    count_models = len(models)
+    import asset_index
+    all_models = list(models)
     for part in ('workshop', 'landforms'):
         extra = read(source/(part+'.json'))
-        count_models += len(extra)
+        all_models.extend(extra)
         data = json.dumps(extra,separators=(',',':'),ensure_ascii=False)
         outputs['catalogue/'+part+'.js'] = 'window.library.models.push(...'+data+');\n'
-    count = f'{count_models:,} models and {len(maps)} texture sets'
+    outputs.update(asset_index.generate(all_models, maps, read(source/'companions.json')))
+    count = f'{len(all_models):,} models and {len(maps)} texture sets'
     outputs['catalogue/index.html'] = (source/'catalogue.html').read_text(encoding='utf8').replace('{{COUNT}}',count)
     outputs['catalogue/library.js'] = 'window.library = '+json.dumps(library,separators=(',',':'),ensure_ascii=False)+';\n'
     # Refresh cached resources whenever the library or its renderer changes.

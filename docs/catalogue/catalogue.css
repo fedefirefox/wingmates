@@ -44,3 +44,11 @@ main p a,dialog a{color:var(--gold);text-decoration:underline;text-underline-off
 @media(max-width:980px){#filters{grid-template-columns:1fr 1fr}#filters label:first-child{grid-column:1/-1}}
 @media(max-width:690px){.banner{grid-template-columns:1fr;padding:22px 0;gap:12px}.feature img{height:190px}.feature span{font-size:10px}.banner p{font-size:16px}nav{gap:10px;font-size:12px}nav .wordmark{font-size:16px;gap:4px}nav .wordmark img{width:26px}#filters{gap:10px}#inside{padding:16px}.card img{object-fit:contain;max-height:225px}.banner .eyebrow{font-size:10px}}
 @media(max-width:420px){nav{flex-wrap:wrap;justify-content:space-between;gap:0 14px}nav .wordmark{width:100%;padding-bottom:0}nav a{padding:4px 0}#filters input,#filters select{font-size:14px;padding:0 6px}}
+
+.agent-index,.agent-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.agent-index{justify-content:space-between;background:var(--soft);border:1px solid var(--line);border-radius:12px;margin-bottom:22px;padding:16px 20px;font-size:14px}
+.agent-index span{display:block;color:var(--muted);margin-top:3px}
+.agent-links a,.agent-links button{color:var(--gold);padding:6px 0}
+.agent-links a{text-decoration:underline;text-underline-offset:4px}
+.agent-links button{border:1px solid #526e67;border-radius:6px;padding:8px 12px;overflow-wrap:anywhere;min-width:0}
+.agent-links button:hover{border-color:var(--gold)}

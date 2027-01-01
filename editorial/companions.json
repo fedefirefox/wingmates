@@ -1,0 +1,27 @@
+[
+  {
+    "file_name": "dragon/black-motion.csv",
+    "bytes": 32208,
+    "sha256": "798a1425720c10ce4600971c2c0db726935001e80b197ebb8a3e2ef01c3d9bf6"
+  },
+  {
+    "file_name": "dragon/dragon-surface.hlsl",
+    "bytes": 6894,
+    "sha256": "f5a3c5dd61bc16220a631f3c0e9eee656d7b1aa16e0b3d251f856007f06cc106"
+  },
+  {
+    "file_name": "dragon/ember-grain.hlsl",
+    "bytes": 2480,
+    "sha256": "903936e3c5a373ec6f7309e9841a1cb7f872f46a02d69a501ed242eef2fbe62f"
+  },
+  {
+    "file_name": "dragon/golden-motion.csv",
+    "bytes": 32785,
+    "sha256": "eff1e007bf79c489dbc8da9fb3cec4f56b6b23045efb711e49385af7a2698a7f"
+  },
+  {
+    "file_name": "dragon/wingbeat.csv",
+    "bytes": 9642,
+    "sha256": "4fa0eb1b8af4024d6d138417a75e711a980ff8b85853224d884059303970d490"
+  }
+]

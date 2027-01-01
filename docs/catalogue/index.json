@@ -1,0 +1,706 @@
+{
+  "version": 1,
+  "dataset": "https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets",
+  "catalogue": "https://fedefirefox.github.io/wingmates/catalogue/",
+  "license": "CC-BY-NC-4.0",
+  "license_url": "https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/blob/main/LICENSE.md",
+  "units": "metres",
+  "up": "Y",
+  "checksums": "https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/resolve/main/SHA256SUMS",
+  "csv_url": "https://fedefirefox.github.io/wingmates/catalogue/assets.csv",
+  "files_by_kind": {
+    "base": 1572,
+    "edge": 223,
+    "lod": 152,
+    "rest": 2,
+    "action": 2,
+    "texture": 40,
+    "curve": 3,
+    "shader": 2
+  },
+  "collections": [
+    {
+      "name": "Ancient relics",
+      "records": 34,
+      "pages": [
+        {
+          "first": "Crack A",
+          "last": "Wild Stone",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/ancient-relics-01.json"
+        },
+        {
+          "first": "Wildring",
+          "last": "Wildshard",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/ancient-relics-02.json"
+        }
+      ]
+    },
+    {
+      "name": "Arcades",
+      "records": 1,
+      "pages": [
+        {
+          "first": "Arcade",
+          "last": "Arcade",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/arcades-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Bridges",
+      "records": 17,
+      "pages": [
+        {
+          "first": "Bridge abutment",
+          "last": "Trestle approach",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/bridges-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Camp ground",
+      "records": 1,
+      "pages": [
+        {
+          "first": "Camp soil",
+          "last": "Camp soil",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/camp-ground-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Campsite",
+      "records": 7,
+      "pages": [
+        {
+          "first": "Camp provisions",
+          "last": "Wooden stakes",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/campsite-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Canal",
+      "records": 29,
+      "pages": [
+        {
+          "first": "Bridge end",
+          "last": "Weir",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/canal-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Cave fortress",
+      "records": 26,
+      "pages": [
+        {
+          "first": "Altar 2",
+          "last": "Throat",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/cave-fortress-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Cavern bridges",
+      "records": 5,
+      "pages": [
+        {
+          "first": "Basin",
+          "last": "Water",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/cavern-bridges-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Citadel",
+      "records": 14,
+      "pages": [
+        {
+          "first": "Barbican",
+          "last": "Yard",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/citadel-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Cliff galleries",
+      "records": 16,
+      "pages": [
+        {
+          "first": "Cliff gallery 104",
+          "last": "Portal",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/cliff-galleries-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Cliffs",
+      "records": 1,
+      "pages": [
+        {
+          "first": "Rock outcrop",
+          "last": "Rock outcrop",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/cliffs-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Dragon companions",
+      "records": 5,
+      "pages": [
+        {
+          "first": "black-motion.csv",
+          "last": "wingbeat.csv",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/dragon-companions-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Dragon studies",
+      "records": 4,
+      "pages": [
+        {
+          "first": "Dragon wing plates • broad",
+          "last": "Mounted dragon with swept wings",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/dragon-studies-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Dragons",
+      "records": 4,
+      "pages": [
+        {
+          "first": "Black Dragon",
+          "last": "Golden Dragon",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/dragons-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Farmstead",
+      "records": 29,
+      "pages": [
+        {
+          "first": "Barrel",
+          "last": "Woodshed",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/farmstead-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Fields",
+      "records": 1,
+      "pages": [
+        {
+          "first": "Wheat patch",
+          "last": "Wheat patch",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/fields-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Forest library",
+      "records": 3,
+      "pages": [
+        {
+          "first": "Hut",
+          "last": "Shelves",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/forest-library-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Forest stand-ins",
+      "records": 9,
+      "pages": [
+        {
+          "first": "Beech",
+          "last": "Redwood C",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/forest-stand-ins-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Forest terraces",
+      "records": 18,
+      "pages": [
+        {
+          "first": "Ascent",
+          "last": "Wing door",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/forest-terraces-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Fortress",
+      "records": 13,
+      "pages": [
+        {
+          "first": "Bridge pier",
+          "last": "Watchtower",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/fortress-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Giant roots",
+      "records": 2,
+      "pages": [
+        {
+          "first": "Ancient tree",
+          "last": "Hollow",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/giant-roots-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Grotto details",
+      "records": 24,
+      "pages": [
+        {
+          "first": "Crack",
+          "last": "Tomb",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/grotto-details-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Harbour",
+      "records": 11,
+      "pages": [
+        {
+          "first": "Cargo hulk",
+          "last": "Quay wall",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/harbour-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Keep interiors",
+      "records": 5,
+      "pages": [
+        {
+          "first": "Attic",
+          "last": "Library",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/keep-interiors-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Lake houses",
+      "records": 5,
+      "pages": [
+        {
+          "first": "Bridge Gate",
+          "last": "Narrow 4",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/lake-houses-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Lakeside",
+      "records": 43,
+      "pages": [
+        {
+          "first": "Barge",
+          "last": "Rail",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/lakeside-01.json"
+        },
+        {
+          "first": "Shore stairs",
+          "last": "Yard wall",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/lakeside-02.json"
+        }
+      ]
+    },
+    {
+      "name": "Log houses",
+      "records": 17,
+      "pages": [
+        {
+          "first": "Butcher",
+          "last": "Smithy",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/log-houses-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Mountain chambers",
+      "records": 204,
+      "pages": [
+        {
+          "first": "Chamber A / 01",
+          "last": "Chamber A / 32",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/mountain-chambers-01.json"
+        },
+        {
+          "first": "Chamber A / 33",
+          "last": "Chamber B / 29",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/mountain-chambers-02.json"
+        },
+        {
+          "first": "Chamber B / 30",
+          "last": "Chamber C / 25",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/mountain-chambers-03.json"
+        },
+        {
+          "first": "Chamber C / 26",
+          "last": "Chamber D / 18",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/mountain-chambers-04.json"
+        },
+        {
+          "first": "Chamber D / 19",
+          "last": "Chamber E / 16",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/mountain-chambers-05.json"
+        },
+        {
+          "first": "Chamber E / 17",
+          "last": "Chamber F / 21",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/mountain-chambers-06.json"
+        },
+        {
+          "first": "Chamber F / 22",
+          "last": "Chamber F / 33",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/mountain-chambers-07.json"
+        }
+      ]
+    },
+    {
+      "name": "Mountain city",
+      "records": 55,
+      "pages": [
+        {
+          "first": "Arcade",
+          "last": "Mountain guardian 2",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/mountain-city-01.json"
+        },
+        {
+          "first": "Niche",
+          "last": "White court gate",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/mountain-city-02.json"
+        }
+      ]
+    },
+    {
+      "name": "Mountain trails",
+      "records": 162,
+      "pages": [
+        {
+          "first": "Trail A / 01",
+          "last": "Trail B / 19",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/mountain-trails-01.json"
+        },
+        {
+          "first": "Trail B / 20",
+          "last": "Trail C / 23",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/mountain-trails-02.json"
+        },
+        {
+          "first": "Trail C / 24",
+          "last": "Trail E / 15",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/mountain-trails-03.json"
+        },
+        {
+          "first": "Trail E / 16",
+          "last": "Trail F / 25",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/mountain-trails-04.json"
+        },
+        {
+          "first": "Trail F / 26",
+          "last": "Trail G / 23",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/mountain-trails-05.json"
+        },
+        {
+          "first": "Trail G / 24",
+          "last": "Trail G / 25",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/mountain-trails-06.json"
+        }
+      ]
+    },
+    {
+      "name": "Natural caves",
+      "records": 284,
+      "pages": [
+        {
+          "first": "Cave section A / 01",
+          "last": "Cave section A / 32",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/natural-caves-01.json"
+        },
+        {
+          "first": "Cave section A / 33",
+          "last": "Cave section B / 16",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/natural-caves-02.json"
+        },
+        {
+          "first": "Cave section B / 17",
+          "last": "Cave section B / 48",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/natural-caves-03.json"
+        },
+        {
+          "first": "Cave section C / 01",
+          "last": "Cave section D / 07",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/natural-caves-04.json"
+        },
+        {
+          "first": "Cave section D / 08",
+          "last": "Cave section E / 03",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/natural-caves-05.json"
+        },
+        {
+          "first": "Cave section E / 04",
+          "last": "Cave section F / 12",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/natural-caves-06.json"
+        },
+        {
+          "first": "Cave section F / 13",
+          "last": "Cave section F / 44",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/natural-caves-07.json"
+        },
+        {
+          "first": "Cave section F / 45",
+          "last": "Cave section G / 31",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/natural-caves-08.json"
+        },
+        {
+          "first": "Cave section G / 32",
+          "last": "Pool G / 53",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/natural-caves-09.json"
+        }
+      ]
+    },
+    {
+      "name": "Pasture",
+      "records": 14,
+      "pages": [
+        {
+          "first": "Awning",
+          "last": "Well",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/pasture-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Port",
+      "records": 211,
+      "pages": [
+        {
+          "first": "Bell tower",
+          "last": "Cart road 8 0",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/port-01.json"
+        },
+        {
+          "first": "Cart road 9 0",
+          "last": "Narrow townhouse",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/port-02.json"
+        },
+        {
+          "first": "North bastion 1",
+          "last": "South bastion 7",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/port-03.json"
+        },
+        {
+          "first": "South bastion 8",
+          "last": "Steps 0 0",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/port-04.json"
+        },
+        {
+          "first": "Steps 0 1",
+          "last": "Street section 2 4",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/port-05.json"
+        },
+        {
+          "first": "Street section 3 0",
+          "last": "Street section 9 2",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/port-06.json"
+        },
+        {
+          "first": "Street section 9 3",
+          "last": "Wide house",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/port-07.json"
+        }
+      ]
+    },
+    {
+      "name": "River",
+      "records": 28,
+      "pages": [
+        {
+          "first": "Boom",
+          "last": "River stairs",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/river-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Ruined city",
+      "records": 18,
+      "pages": [
+        {
+          "first": "Aqueduct A",
+          "last": "Wing B",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/ruined-city-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Stone hut",
+      "records": 1,
+      "pages": [
+        {
+          "first": "Hut",
+          "last": "Hut",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/stone-hut-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Texture sets",
+      "records": 15,
+      "pages": [
+        {
+          "first": "CampFire",
+          "last": "wing",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/texture-sets-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Throne hall",
+      "records": 11,
+      "pages": [
+        {
+          "first": "Banner",
+          "last": "Shell",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/throne-hall-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Timber cottages",
+      "records": 16,
+      "pages": [
+        {
+          "first": "Butcher",
+          "last": "Smithy",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/timber-cottages-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Town",
+      "records": 49,
+      "pages": [
+        {
+          "first": "Aqueduct",
+          "last": "Stalls",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/town-01.json"
+        },
+        {
+          "first": "Terrace",
+          "last": "Yard outer",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/town-02.json"
+        }
+      ]
+    },
+    {
+      "name": "Tree towers",
+      "records": 7,
+      "pages": [
+        {
+          "first": "Iris tower",
+          "last": "Umbel tower",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/tree-towers-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Underground passages",
+      "records": 73,
+      "pages": [
+        {
+          "first": "Altar",
+          "last": "Delve Up",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/underground-passages-01.json"
+        },
+        {
+          "first": "Dome",
+          "last": "Slit",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/underground-passages-02.json"
+        },
+        {
+          "first": "Stone",
+          "last": "Way Up",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/underground-passages-03.json"
+        }
+      ]
+    },
+    {
+      "name": "Village figures",
+      "records": 13,
+      "pages": [
+        {
+          "first": "Armoured scout A",
+          "last": "Woodcutter",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/village-figures-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Village frames",
+      "records": 18,
+      "pages": [
+        {
+          "first": "Barn frame",
+          "last": "Well canopy",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/village-frames-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Volcanic peaks",
+      "records": 20,
+      "pages": [
+        {
+          "first": "Blade",
+          "last": "Twin",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/volcanic-peaks-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Wharf",
+      "records": 16,
+      "pages": [
+        {
+          "first": "Boat",
+          "last": "Town Scale",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/wharf-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Woodland village",
+      "records": 23,
+      "pages": [
+        {
+          "first": "Bloom",
+          "last": "Wall",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/woodland-village-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Workshop tools",
+      "records": 10,
+      "pages": [
+        {
+          "first": "Axe",
+          "last": "Sickle",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/workshop-tools-01.json"
+        }
+      ]
+    }
+  ]
+}

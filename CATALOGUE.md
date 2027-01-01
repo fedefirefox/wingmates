@@ -4,6 +4,41 @@
 
 **[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)** covers WingMates contributions to the collection and the generators. Credit WingMates, link the source and license, and state your changes. Commercial use requires separate permission. [Read the scope and exclusions](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/blob/main/LICENSE.md).
 
+## Find 3D assets with an AI agent
+
+[Agent instructions](https://fedefirefox.github.io/wingmates/llms.txt) · [JSON collection index](https://fedefirefox.github.io/wingmates/catalogue/index.json) · [Complete CSV on GitHub](docs/catalogue/assets.csv) · [Raw CSV](https://fedefirefox.github.io/wingmates/catalogue/assets.csv) · [Hugging Face files](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/tree/main)
+
+The CSV lists 1,996 downloadable files, including all 1,951 GLBs. Each row includes the parent asset ID, file type, size, SHA-256 and direct Hugging Face URL. Preview images are linked from JSON and excluded from the file counts.
+
+| File kind | Count | How to use it |
+| --- | ---: | --- |
+| `base` | 1,572 | Start here for a standalone model. |
+| `lod` | 152 | Substitute for the matching base at a distance. |
+| `edge` | 223 | Align over the matching base to add surface wear. |
+| `rest` | 2 | Load a separate resting dragon. |
+| `action` | 2 | Preview clips on the included rig. |
+| `texture` | 40 | Group by asset ID to collect a full map set. |
+| `shader`, `curve` | 5 | Check `applies_to` in Dragon companions. |
+
+For a small context window, choose a collection in `index.json` and fetch one `pages[].url`. Each page has at most 32 records. Read `files[].kind` and `download_url` to select a file. For example, [Dragons](https://fedefirefox.github.io/wingmates/catalogue/data/dragons-01.json) includes named clips and [Village frames](https://fedefirefox.github.io/wingmates/catalogue/data/village-frames-01.json) includes fitted overlays. Use `catalogue_url` for attribution.
+
+### Search without downloading any models
+
+This Python example prints the three smallest base meshes matching “tower”. It works from any folder with Python 3, including without a GitHub checkout.
+
+```python
+import csv
+from urllib.request import urlopen
+
+with urlopen("https://fedefirefox.github.io/wingmates/catalogue/assets.csv", timeout=30) as response:
+    rows = csv.DictReader(line.decode("utf-8") for line in response)
+    towers = [r for r in rows if r["kind"] == "base" and "tower" in r["title"].lower()]
+for row in sorted(towers, key=lambda r: int(r["bytes"]))[:3]:
+    print(row["asset_id"], row["title"], row["download_url"], row["sha256"])
+```
+
+Use the same `asset_id` to find variants. Verify the SHA-256 after download. WingMates contributions require credit and noncommercial use under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Keep the source link and describe your changes. Check the [license scope](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/blob/main/LICENSE.md) for third-party inputs.
+
 Choose a title to see its preview, dimensions, materials, download links and SHA-256 digest. Use the collection headings to browse all 1,572 models and 15 texture sets here on GitHub.
 
 - **Flight and resting dragons**. [Blue Dragon](https://fedefirefox.github.io/wingmates/catalogue/?asset=blue-dragon) carries a saddle. [Black Dragon](https://fedefirefox.github.io/wingmates/catalogue/?asset=black-dragon) and [Golden Dragon](https://fedefirefox.github.io/wingmates/catalogue/?asset=golden-dragon) have different ringed spines and separate coiled poses with breathing and blinking. All three flight rigs feature 14 clips across three LODs, with embedded maps up to 4K. [Extract maps](generators/dragon_maps.py), [adjust the shader](generators/dragon-surface.hlsl) or [generate motion](generators/dragon_rest.py). [Download and import guide](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/blob/main/dragon/README.md).

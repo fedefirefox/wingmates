@@ -2,6 +2,10 @@
 
 Read plugins/wingmates/skills/guide/SKILL.md first. Treat the two hosts as peers. Use existing project coordination if present. This public repository is never the private board.
 
+## Finding reusable assets
+
+Read [the asset guide](docs/llms.txt). Filter [the CSV](docs/catalogue/assets.csv) by kind and asset_id or follow one collection in [the JSON index](docs/catalogue/index.json). Check the license and SHA-256 before using downloads. Regenerate these files with tools/build.py when the editorial catalogue changes.
+
 ## Every game build
 
 Both Codex and Claude Code own this routine. The build lead names one publisher and records the handoff. At session start check for any build or lesson still missing from the live guide. Finish those updates before closing the build.

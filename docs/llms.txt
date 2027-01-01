@@ -1,0 +1,22 @@
+# WingMates game assets
+
+> 1,572 base models, 15 texture sets and related files. No JavaScript or account required.
+
+- [Start with the JSON index](https://fedefirefox.github.io/wingmates/catalogue/index.json)
+- [All 1,996 files in one CSV](https://fedefirefox.github.io/wingmates/catalogue/assets.csv)
+- [Human catalogue](https://fedefirefox.github.io/wingmates/catalogue/)
+- [Setup and credits](https://github.com/fedefirefox/wingmates/blob/main/CATALOGUE.md)
+- [Hugging Face dataset](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets)
+- [SHA-256 list](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/resolve/main/SHA256SUMS)
+
+Choose a collection by name in collections[]. Follow pages[].url for up to 32 records.
+Each record has an id and files[]. Select kind=base for a complete model, then download only
+the chosen download_url. Verify sha256 against the downloaded bytes. GLBs use metres and Y up.
+For full-text searches across collections, filter CSV rows by title, collection, category or asset_id.
+Group variants by asset_id. A lod replaces the base. An edge is a fitted overlay. A rest file
+is a separate pose. An action pack carries a preview rig. Dragon companions list applies_to IDs.
+Use the catalogue_url for a human-readable credit link. Leave preview images out of model counts.
+
+WingMates contributions use [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+Credit WingMates, link the source and license and describe changes. Commercial use requires
+separate permission. Original CC0 inputs remain CC0. [Scope and exceptions](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/blob/main/LICENSE.md).

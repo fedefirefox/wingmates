@@ -127,6 +127,12 @@
 !/docs/assets/journal/water.webp
 !/tools/
 !/tools/build.py
+!/tools/asset_index.py
+!/docs/llms.txt
+!/docs/catalogue/index.json
+!/docs/catalogue/assets.csv
+!/docs/catalogue/data/
+!/docs/catalogue/data/*.json
 !/tools/verify.py
 !/editorial/
 !/editorial/index.html

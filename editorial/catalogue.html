@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/json" title="3D assets by collection" href="index.json">
+<link rel="alternate" type="text/csv" title="All asset files" href="assets.csv">
 <title>3D asset catalogue · WingMates</title>
 <meta name="description" content="Browse downloadable GLB ships, buildings, campsite props and four rigged dragons by WingMates. Compare dimensions, materials and levels of detail.">
 <link rel="canonical" href="https://fedefirefox.github.io/wingmates/catalogue/">
@@ -24,6 +26,17 @@
 <p>Build a mountain village, explore a cave or animate a dragon. Explore {{COUNT}} made for <a href="https://fedefirefox96.itch.io/wings-of-alagaesia">Wings of Alagaësia</a>.</p>
 <p class="terms"><a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> &nbsp; Credit WingMates · Noncommercial use</p></div>
 <a class="feature" href="https://fedefirefox.github.io/wingmates/catalogue/?asset=blue-dragon" aria-label="Explore Blue Dragon"><img src="https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/resolve/main/previews/blue-dragon.jpg" alt="Blue Dragon in flight"><span>Blue Dragon &nbsp; / &nbsp; 14 clips + 2 packs · 3 LODs &nbsp; ↗</span></a></section>
+<section aria-label="Asset files for AI agents" class="agent-index">
+  <div><strong>For AI agents</strong>
+    <span>Find models and variants by ID, then download only the files you need.</span>
+  </div>
+  <div class="agent-links">
+    <a href="../llms.txt">Agent guide</a>
+    <a href="index.json" id="json-index">JSON index</a>
+    <a href="assets.csv">All files (CSV)</a>
+    <button type="button" id="copy-index" aria-live="polite">Copy index URL</button>
+  </div>
+</section>
 <form id="filters">
 <label>Search<input id="search" type="search" placeholder="Dragon, ship, oak…" autocomplete="off"></label>
 <label>Collection<select id="collection"><option value="">All collections</option></select></label>

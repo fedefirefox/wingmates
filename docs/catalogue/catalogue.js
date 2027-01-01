@@ -2,6 +2,16 @@
 const hub='https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets', git='https://github.com/fedefirefox/wingmates/blob/main/';
 const $=id=>document.getElementById(id);
 const {models,maps}=window.library;
+$('copy-index').onclick=async()=>{
+  const button=$('copy-index');
+  const index=$('json-index').href;
+  try{
+    await navigator.clipboard.writeText(index);
+    button.textContent='URL copied';
+  }catch{
+    button.textContent=index;
+  }
+};
 const url=path=>hub+'/resolve/main/'+path;
 const dl=path=>url(path)+'?download=true';
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
