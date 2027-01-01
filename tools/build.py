@@ -160,6 +160,9 @@ def chapters(catalog, visible):
         home = home.replace(token,'\n      '.join(content))
     outputs['index.html'] = home.replace('</head>',
         '<link rel="alternate" type="application/json" title="WingMates 3D asset index" href="catalogue/index.json">\n</head>')
+    # Keep the opening links legible when returning visitors have the previous CSS.
+    style = hashlib.sha256((SITE/'site.css').read_bytes()).hexdigest()[:12]
+    outputs['index.html'] = outputs['index.html'].replace('href="site.css"', f'href="site.css?v={style}"')
     models = read(source/'catalogue.json')
     maps = read(source/'textures-index.json')
     library = dict(models=models, maps=maps)
