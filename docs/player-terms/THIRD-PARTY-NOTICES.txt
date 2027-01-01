@@ -9,7 +9,7 @@ Player agreement and Unreal Engine credits
 https://fedefirefox.github.io/wingmates/player-terms/
 
 Additional ONNX Runtime component notices
-https://github.com/microsoft/onnxruntime/blob/v1.24.1/ThirdPartyNotices.txt
+https://github.com/microsoft/onnxruntime/blob/v1.24.3/ThirdPartyNotices.txt
 
 Microsoft Direct3D 12 Agility SDK, DirectML, XAudio 2.9 and DbgHelp
 https://www.nuget.org/packages/Microsoft.Direct3D.D3D12/1.619.3
@@ -30,7 +30,7 @@ Contents
  4. oneTBB 2022.3.0, including tbbmalloc. Also Apache License 2.0 for the Vulkan crash diagnostic layer.
  5. Microsoft WinPixEventRuntime 1.0.240308001
  6. WinPixEventRuntime component notices
- 7. Microsoft ONNX Runtime 1.24.1
+ 7. Microsoft ONNX Runtime 1.24.3
  8. Vulkan Tools, API dump layer
  9. Vulkan validation layer
 10. GFXReconstruct
@@ -945,7 +945,7 @@ END OF NVIDIA PIX PLUGIN NOTICES AND INFORMATION
 ==================================
 
 ========================================================================
-7. Microsoft ONNX Runtime 1.24.1
+7. Microsoft ONNX Runtime 1.24.3
 ========================================================================
 
 MIT License
