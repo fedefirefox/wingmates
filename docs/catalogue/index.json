@@ -8,6 +8,8 @@
   "up": "Y",
   "checksums": "https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/resolve/main/SHA256SUMS",
   "csv_url": "https://fedefirefox.github.io/wingmates/catalogue/assets.csv",
+  "parquet_url": "https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/resolve/main/index/files.parquet",
+  "query_url": "https://fedefirefox.github.io/wingmates/catalogue/query/",
   "files_by_kind": {
     "base": 1572,
     "edge": 223,
@@ -16,7 +18,7 @@
     "action": 2,
     "texture": 40,
     "curve": 3,
-    "shader": 2
+    "shader": 3
   },
   "collections": [
     {
@@ -175,6 +177,17 @@
           "first": "Black Dragon",
           "last": "Golden Dragon",
           "url": "https://fedefirefox.github.io/wingmates/catalogue/data/dragons-01.json"
+        }
+      ]
+    },
+    {
+      "name": "Edge companions",
+      "records": 1,
+      "pages": [
+        {
+          "first": "edge-wear.hlsl",
+          "last": "edge-wear.hlsl",
+          "url": "https://fedefirefox.github.io/wingmates/catalogue/data/edge-companions-01.json"
         }
       ]
     },

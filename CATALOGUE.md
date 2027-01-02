@@ -8,7 +8,7 @@
 
 [Agent instructions](https://fedefirefox.github.io/wingmates/llms.txt) · [JSON collection index](https://fedefirefox.github.io/wingmates/catalogue/index.json) · [Complete CSV on GitHub](docs/catalogue/assets.csv) · [Raw CSV](https://fedefirefox.github.io/wingmates/catalogue/assets.csv) · [Hugging Face files](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/tree/main)
 
-The CSV lists 1,996 downloadable files, including all 1,951 GLBs. Each row includes the parent asset ID, file type, size, SHA-256 and direct Hugging Face URL. Preview images are linked from JSON and excluded from the file counts.
+The CSV lists 1,997 downloadable files, including all 1,951 GLBs. Each row includes the parent asset ID, file type, size, SHA-256 and direct Hugging Face URL. Preview images are linked from JSON and excluded from the file counts.
 
 | File kind | Count | How to use it |
 | --- | ---: | --- |
@@ -18,9 +18,44 @@ The CSV lists 1,996 downloadable files, including all 1,951 GLBs. Each row inclu
 | `rest` | 2 | Load a separate resting dragon. |
 | `action` | 2 | Preview clips on the included rig. |
 | `texture` | 40 | Group by asset ID to collect a full map set. |
-| `shader`, `curve` | 5 | Check `applies_to` in Dragon companions. |
+| `shader` | 3 | Match the material to its dragon or edge texture sets. |
+| `curve` | 3 | Match wingbeats and resting motion to the dragon IDs in `applies_to`. |
 
 For a small context window, choose a collection in `index.json` and fetch one `pages[].url`. Each page has at most 32 records. Read `files[].kind` and `download_url` to select a file. For example, [Dragons](https://fedefirefox.github.io/wingmates/catalogue/data/dragons-01.json) includes named clips and [Village frames](https://fedefirefox.github.io/wingmates/catalogue/data/village-frames-01.json) includes fitted overlays. Use `catalogue_url` for attribution.
+
+## Query with AI
+
+[Search files and copy JSON](https://fedefirefox.github.io/wingmates/catalogue/query/) · [Parquet index](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/resolve/main/index/files.parquet) · [CSV](https://fedefirefox.github.io/wingmates/catalogue/assets.csv) · [Agent guide](https://fedefirefox.github.io/wingmates/llms.txt) · [JSON by collection](https://fedefirefox.github.io/wingmates/catalogue/index.json)
+
+The WingMates file index has **1,997 rows** under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The default Hugging Face viewer covers 1,572 base models. Use the file index for variants and companion files. Credit WingMates, link the source and license, and indicate changes. Original CC0 inputs remain CC0. [License scope](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/blob/main/LICENSE.md).
+
+**Python** · Find Black Dragon, its LODs, its shader and motion. Split `applies_to` on `|` for exact matches. Check the SHA-256 after downloading.
+
+```python
+import csv
+from urllib.request import urlopen
+
+url = "https://fedefirefox.github.io/wingmates/catalogue/assets.csv"
+with urlopen(url, timeout=30) as response:
+    for r in csv.DictReader(line.decode("utf-8") for line in response):
+        if "black-dragon" in r["applies_to"].split("|"):
+            print(r["kind"], r["level"], r["download_url"], r["sha256"])
+```
+
+**DuckDB** · Save [files.parquet](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/resolve/main/index/files.parquet) in your working directory, then run this SQL.
+
+```sql
+SELECT asset_id, kind, level, motion, download_url, sha256
+FROM read_parquet('files.parquet')
+WHERE kind IN ('shader', 'action', 'curve')
+   OR (kind = 'texture' AND texture_map = 'normal')
+   OR (kind = 'lod' AND triangles < 150000)
+ORDER BY kind, bytes;
+```
+
+Use `motion IS NOT NULL` in Parquet or a nonempty `motion` in CSV to include embedded clips and rest poses. Split `clips` on `|` for names. The two action packs include a Blue Dragon preview rig. Filter `kind = 'base'` for standalone models. `surface` and `rigged` describe the parent. Embedded maps stay in their GLB. [Extract dragon textures](https://github.com/fedefirefox/wingmates/blob/main/generators/dragon_maps.py).
+
+To regenerate the Parquet index, run `python tools/build.py` from the repository root. With DuckDB installed, run `python tools/export_files.py files.parquet`. Add `--check` to compare an existing download with the CSV in both directions.
 
 ### Search without downloading any models
 

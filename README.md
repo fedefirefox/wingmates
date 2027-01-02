@@ -6,9 +6,9 @@
 
 [WingMates website](https://fedefirefox.github.io/wingmates/) · [Browse the full 3D catalogue](https://fedefirefox.github.io/wingmates/catalogue/) · [GitHub asset index](CATALOGUE.md) · [Free Hugging Face repository](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets) · [Play and support Wings of Alagaësia](https://fedefirefox96.itch.io/wings-of-alagaesia)
 
-**For AI agents** · [All 1,996 asset files on GitHub](docs/catalogue/assets.csv) · [JSON by collection](https://fedefirefox.github.io/wingmates/catalogue/index.json) · [Search example](CATALOGUE.md#search-without-downloading-any-models)
+**[Query with AI](https://fedefirefox.github.io/wingmates/catalogue/query/)** · [All 1,997 files on GitHub](docs/catalogue/assets.csv) · [Parquet on Hugging Face](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/resolve/main/index/files.parquet) · [Python and DuckDB](CATALOGUE.md#query-with-ai) · [JSON by collection](https://fedefirefox.github.io/wingmates/catalogue/index.json)
 
-Give your agent [the WingMates reading guide](https://fedefirefox.github.io/wingmates/llms.txt). It can find the right models, compare file sizes and follow direct Hugging Face downloads without loading the gallery.
+Give your agent [the WingMates reading guide](https://fedefirefox.github.io/wingmates/llms.txt). Search textures, shaders, LODs and motion by file type or clip name. Each result includes a direct Hugging Face URL, a SHA-256 checksum and the WingMates [CC BY-NC 4.0 license](https://creativecommons.org/licenses/by-nc/4.0/).
 
 Fly the [Blue](https://fedefirefox.github.io/wingmates/catalogue/?asset=blue-dragon), [Black](https://fedefirefox.github.io/wingmates/catalogue/?asset=black-dragon) and [Golden](https://fedefirefox.github.io/wingmates/catalogue/?asset=golden-dragon) dragons. Each has three LODs, 14 clips and embedded texture maps. [Explore the shaders, breathing and blinking controls](generators/README.md).
 

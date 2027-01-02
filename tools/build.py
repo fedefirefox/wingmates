@@ -178,6 +178,8 @@ def chapters(catalog, visible):
                        ('MODELS',len(all_models)), ('MAPS',len(maps))]:
         outputs['index.html'] = outputs['index.html'].replace('{{'+key+'}}', f'{total:,}')
     outputs.update(asset_index.generate(all_models, maps, read(source/'companions.json')))
+    outputs['catalogue/query/index.html'] = (source/'query.html').read_text(encoding='utf8').replace(
+        '{{PARQUET}}', asset_index.PARQUET)
     count = f'{len(all_models):,} models and {len(maps)} texture sets'
     outputs['catalogue/index.html'] = (source/'catalogue.html').read_text(encoding='utf8').replace('{{COUNT}}',count)
     outputs['catalogue/library.js'] = 'window.library = '+json.dumps(library,separators=(',',':'),ensure_ascii=False)+';\n'

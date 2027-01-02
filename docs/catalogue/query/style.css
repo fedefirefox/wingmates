@@ -1,0 +1,46 @@
+body{background:radial-gradient(ellipse 75% 500px at 85% 0,#183538,transparent),var(--ink)}
+.wrap{width:min(92%,990px)}
+.query-bar,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px}
+header .query-bar{padding-block:20px;font-size:15px}
+.wordmark,.resultbar strong,h3{margin-right:auto}
+main a,.presets a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.query-intro{padding:clamp(36px,6vw,66px) 0 28px}
+.label,li span{font:600 12px/1.4 system-ui;text-transform:uppercase;letter-spacing:.14em;color:var(--gold)}
+h1{font-size:clamp(38px,7vw,72px)}
+p{margin:8px 0;max-width:75ch}
+.sources{margin-top:22px}
+.panel{border:1px solid #385654;background:#0d1d1eee;padding:clamp(14px,3vw,32px);border-radius:15px}
+.controls{display:grid;grid-template-columns:1fr auto auto;gap:10px}
+input,select,button{min-width:0;padding:10px 14px;background:var(--ink);border:1px solid #47645f;border-radius:7px}
+input{width:100%}
+input::placeholder{color:#aab9b6}
+button{color:var(--gold);font-size:14px}
+button:enabled:hover,select:hover{border-color:var(--gold)}
+button:disabled{opacity:.55;cursor:default}
+.presets{font-size:14px;color:var(--muted);margin:15px 0 28px;gap:7px 18px}
+.resultbar{padding:14px 0;border-block:1px solid var(--line)}
+#copy{background:var(--gold);color:var(--ink);font-weight:600}
+ul{padding:0;margin:0;list-style:none}
+li{display:grid;grid-template-columns:95px 1fr auto;gap:12px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+li div>a{font:22px/1.3 var(--book);color:var(--text)}
+li a{text-decoration:none}
+li a:hover{text-decoration:underline}
+li>a{text-align:right}
+small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.pager{justify-content:center;margin-top:22px;font-variant-numeric:tabular-nums}
+#examples{padding:58px 0 80px}
+h2{margin:14px 0}
+#examples .query-bar{margin-top:32px}
+pre{background:#061112;border:1px solid var(--line);padding:20px;overflow:auto;border-radius:10px;font-size:14px;color:#b5e2d5}
+@media(max-width:640px){
+.wordmark{width:100%}
+header .query-bar{font-size:14px;gap:14px}
+.controls{grid-template-columns:1fr auto}
+input{grid-column:1/-1}
+li{grid-template-columns:1fr auto;gap:4px 10px}
+li span{grid-column:1/-1;font-size:10px}
+li div>a{font-size:20px}
+.pager{gap:10px}
+.sources{gap:8px 18px;font-size:14px}
+button{padding:9px 10px}
+}

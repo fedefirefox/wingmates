@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Query with AI · WingMates asset catalogue</title>
+<meta name="description" content="Find models, textures, shaders, LODs and motion. Copy matching files as JSON or search WingMates with Python and DuckDB under CC BY-NC 4.0.">
+<link rel="canonical" href="https://fedefirefox.github.io/wingmates/catalogue/query/">
+<link rel="icon" href="../../assets/mark.svg">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="search.js"></script>
+</head>
+<body>
+<header><div class="wrap query-bar"><a class="wordmark" href="../../index.html"><img src="../../assets/mark.svg" width="42" height="42" alt="">WingMates</a>
+<a href="../index.html">3D catalogue</a><a href="https://github.com/fedefirefox/wingmates/blob/main/CATALOGUE.md">GitHub</a><a href="https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets">Hugging Face ↗</a></div></header>
+<main class="wrap">
+<section class="query-intro">
+<div class="label">WingMates &nbsp; / &nbsp; File search</div>
+<h1>Query with AI</h1>
+<p>Find the files you need before downloading a model. Copy a shortlist for your agent or <a href="#examples">run a query</a>.</p>
+<p><a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> · Credit WingMates · Noncommercial use</p>
+<div class="query-bar sources"><a href="../../llms.txt">Agent guide</a><a href="../index.json">JSON index</a><a href="../assets.csv">All files · CSV</a><a href="https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/resolve/main/index/files.parquet">All files · Parquet ↗</a></div>
+</section>
+<section aria-label="Find files" class="panel">
+<div class="controls">
+<input id="q" type="search" aria-label="Search files" placeholder="Try black dragon, oak or wingbeat">
+<select aria-label="File type" id="kind">
+<option value="">All files</option><option value="base">Base models</option><option value="texture">Textures</option>
+<option value="shader">Shaders</option><option value="lod">LODs</option><option value="motion">All motion</option>
+<option value="action">Action packs</option><option value="curve">Motion curves</option><option value="rest">Rest poses</option><option value="edge">Edge overlays</option>
+</select>
+<button id="clear">Reset</button></div>
+<div class="query-bar presets"><span>Try</span>
+<a href="https://fedefirefox.github.io/wingmates/catalogue/query/?q=black-dragon">Black Dragon</a>
+<a href="https://fedefirefox.github.io/wingmates/catalogue/query/?kind=texture&amp;q=normal">Normal maps</a>
+<a href="https://fedefirefox.github.io/wingmates/catalogue/query/?kind=shader">Shaders</a>
+<a href="https://fedefirefox.github.io/wingmates/catalogue/query/?kind=lod">LODs</a>
+<a href="https://fedefirefox.github.io/wingmates/catalogue/query/?kind=motion">Motion</a></div>
+<div class="query-bar resultbar"><strong id="total" role="status">Loading index…</strong><button id="copy" disabled>Copy page as JSON</button></div>
+<noscript>Use the CSV, Parquet and examples below to search without JavaScript.</noscript>
+<ul id="results"></ul>
+<div class="query-bar pager"><button id="prev" disabled>Previous</button><span id="page"></span><button id="next" disabled>Next</button></div>
+</section>
+<section id="examples">
+<div class="label">For agents &amp; developers</div>
+<h2>Search the metadata</h2>
+<p>Match <code>applies_to</code> to include shared files. Split IDs and clip names on <code>|</code>. Filter by <code>kind</code> for standalone maps and shaders. Embedded textures travel with their GLB. <a href="https://github.com/fedefirefox/wingmates/blob/main/generators/dragon_maps.py">Extract dragon maps ↗</a></p>
+<div class="query-bar"><h3>Python · Black Dragon and companions</h3><button data-copy="py">Copy Python</button></div>
+<pre><code id="py">import csv
+from urllib.request import urlopen
+
+url = "https://fedefirefox.github.io/wingmates/catalogue/assets.csv"
+with urlopen(url, timeout=30) as response:
+    for r in csv.DictReader(line.decode("utf-8") for line in response):
+        if "black-dragon" in r["applies_to"].split("|"):
+            print(r["kind"], r["level"], r["download_url"], r["sha256"])</code></pre>
+<div class="query-bar"><h3>DuckDB · maps, shaders, motion and LODs</h3><button data-copy="sql">Copy SQL</button></div>
+<p>Save <a href="https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/resolve/main/index/files.parquet">files.parquet</a> in your working directory. To include all animated models and rest poses, filter with <code>WHERE motion IS NOT NULL</code>.</p>
+<pre><code id="sql">SELECT asset_id, kind, level, motion, download_url, sha256
+FROM read_parquet('files.parquet')
+WHERE kind IN ('shader', 'action', 'curve')
+   OR (kind = 'texture' AND texture_map = 'normal')
+   OR (kind = 'lod' AND triangles &lt; 150000)
+ORDER BY kind, bytes;</code></pre>
+<p>Verify each file’s SHA-256. Credit WingMates, link the source and <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, and note changes. Commercial use requires separate permission. Original CC0 inputs remain CC0. <a href="https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/blob/main/LICENSE.md">Attribution and scope ↗</a></p>
+</section>
+</main></body></html>

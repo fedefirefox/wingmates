@@ -3,7 +3,9 @@
 > 1,572 base models, 15 texture sets and related files. No JavaScript or account required.
 
 - [Start with the JSON index](https://fedefirefox.github.io/wingmates/catalogue/index.json)
-- [All 1,996 files in one CSV](https://fedefirefox.github.io/wingmates/catalogue/assets.csv)
+- [All 1,997 files in one CSV](https://fedefirefox.github.io/wingmates/catalogue/assets.csv)
+- [Same rows in Parquet](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets/resolve/main/index/files.parquet)
+- [Query with AI · Python and DuckDB](https://fedefirefox.github.io/wingmates/catalogue/query/)
 - [Human catalogue](https://fedefirefox.github.io/wingmates/catalogue/)
 - [Setup and credits](https://github.com/fedefirefox/wingmates/blob/main/CATALOGUE.md)
 - [Hugging Face dataset](https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets)
@@ -15,6 +17,10 @@ the chosen download_url. Verify sha256 against the downloaded bytes. GLBs use me
 For full-text searches across collections, filter CSV rows by title, collection, category or asset_id.
 Group variants by asset_id. A lod replaces the base. An edge is a fitted overlay. A rest file
 is a separate pose. An action pack carries a preview rig. Dragon companions list applies_to IDs.
+Split applies_to and clips on | for exact matches. Filter kind=texture by texture_map and width_px,
+kind=shader for HLSL or kind=lod by level and triangles. A nonempty motion finds animated GLBs,
+rest poses and curves. Use kind=action or kind=curve for separate motion files. Surface and rigged
+describe the parent model. Check the dragon guide for extracting embedded textures.
 Use the catalogue_url for a human-readable credit link. Leave preview images out of model counts.
 
 WingMates contributions use [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

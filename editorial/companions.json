@@ -1,5 +1,11 @@
 [
   {
+    "file_name": "edging/edge-wear.hlsl",
+    "bytes": 806,
+    "sha256": "4473e62feefb6f4770315442f24a49bbf4560eba5ec2bf699b1a126f1a004e97",
+    "applies_to": ["map-edgeiron", "map-edgestone", "map-edgewood"]
+  },
+  {
     "file_name": "dragon/black-motion.csv",
     "bytes": 32208,
     "sha256": "798a1425720c10ce4600971c2c0db726935001e80b197ebb8a3e2ef01c3d9bf6"

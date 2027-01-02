@@ -11,6 +11,28 @@ def verify_assets(live):
     with (SITE/'catalogue/assets.csv').open(encoding='utf8', newline='') as f:
         rows = list(csv.DictReader(f))
     files = {r['download_url']:r for r in rows}
+    assert index['parquet_url'] == api.PARQUET and index['query_url'] == api.CAT+'query/'
+    assert len(rows) == len((SITE/'catalogue/assets.csv').read_text(encoding='utf8').splitlines()) - 1
+    ids = {r['asset_id'] for r in rows}
+    for r in rows:
+        assert set(r['applies_to'].split('|')) <= ids
+        assert r['format'] == r['download_url'].split('.')[-1].upper()
+        if r['kind'] == 'texture':
+            assert r['texture_map'] and int(r['width_px']) > 0 and int(r['height_px']) > 0
+        if r['kind'] == 'lod':
+            assert int(r['level']) >= 1 and int(r['triangles']) > 0
+        if r['kind'] in ('action','curve','rest') or r['clips']:
+            assert r['motion']
+    assert {'base','lod','rest','curve','shader'} <= {
+        r['kind'] for r in rows if 'black-dragon' in r['applies_to'].split('|')}
+    import hashlib
+    for r in rows:
+        if r['kind'] == 'shader':
+            shader = ROOT/'generators'/r['download_url'].split('/')[-1]
+            source = shader.read_text(encoding='utf8')
+            # Hugging Face preserves the original line endings. Git normalises text on checkout.
+            assert r['sha256'] in {hashlib.sha256(source.replace('\n', ending).encode()).hexdigest()
+                                   for ending in ('\n', '\r\n')}, shader
     assert len(files) == len(rows) == sum(index['files_by_kind'].values())
     seen = set()
     pages = set()
@@ -89,7 +111,7 @@ def main():
     hero=page.split('<section class="hero"',1)[1].split('</section>',1)[0]
     for url in ('https://github.com/fedefirefox/wingmates',
                 'https://huggingface.co/datasets/fedefirefox96/WingMates-3D-Assets',
-                'catalogue/index.html','catalogue/index.json'):
+                'catalogue/index.html','catalogue/index.json','catalogue/query/index.html'):
         assert f'href="{url}"' in hero, url
     assert '{{' not in hero and 'CC BY-NC 4.0' in hero
     latest = next(r[0] for r in read(ROOT/'editorial/journal.json') if r[1] == 'public')
@@ -222,6 +244,7 @@ def main():
     print(len(files)-1,"files,",total,"bytes,",len(tree["skills"]),"skills,",len(read(ROOT/'editorial/journal.json')),"journal entries")
     if args.live:
         for name in ('llms.txt','catalogue/index.json','catalogue/assets.csv','catalogue/data/dragons-01.json','catalogue/index.html','catalogue/catalogue.js','catalogue/library.js','catalogue/workshop.js','catalogue/landforms.js','catalogue/catalogue.css',
+                     'catalogue/query/index.html','catalogue/query/style.css','catalogue/query/search.js',
                      'index.html','content.js','tree.json','app.js','site.css','journal.js','journal.css',
                      'journal/index.html','journal/flight/index.html','journal/workshop/index.html','skills/index.html','skills/flight/index.html','skills/release/index.html'):
             local=(SITE/name).read_bytes().replace(b'\r\n',b'\n')
